@@ -4,11 +4,13 @@
 
 # Magic Scraper — site &amp; scrape sandbox
 
-**[magicscraper.app](https://magicscraper.app)** — the home page for the Magic Scraper Chrome
-extension, and a practice site anyone is welcome to scrape.
+**[magicscraper.app](https://magicscraper.app)** — the home page for Magic Scraper, a free web
+scraper extension for Chrome, Edge and Firefox, and a practice site anyone is welcome to scrape.
 
 [![Live](https://img.shields.io/badge/live-magicscraper.app-4b3bd0?style=flat-square)](https://magicscraper.app)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-install-1d7a4f?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck)
+[![Edge Add-ons](https://img.shields.io/badge/Edge_Add--ons-install-1d7a4f?style=flat-square)](https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-install-1d7a4f?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/magic-scraper/)
 [![Sandbox](https://img.shields.io/badge/sandbox-open_to_all-0f5c4a?style=flat-square)](https://magicscraper.app/demo/)
 [![License](https://img.shields.io/badge/license-Apache_2.0-5d574a?style=flat-square)](LICENSE)
 
@@ -18,15 +20,34 @@ extension, and a practice site anyone is welcome to scrape.
 
 ## The extension
 
-**[Install free from the Chrome Web Store](https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck)** — works on Chrome, Edge, Brave, Opera,
-Vivaldi, Arc and any other Chromium browser.
+Install free: **[Chrome Web Store](https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck)** (also Brave, Opera, Vivaldi and Arc) ·
+**[Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp)** · **[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/magic-scraper/)**
 
-Magic Scraper finds the table or list on the page you are looking at and exports it to CSV, XLSX
-or JSON. Detection, the manual picker and multi-page crawling are free; drill-down — opening the
-page behind each row and merging its fields back in as extra columns — is the paid feature.
+Magic Scraper is a no-code web scraper. It finds the table or list on the page you are looking
+at (product grids, business directories, search results, tables), names the columns, follows
+Next through every page, and exports to **Excel (XLSX), CSV, JSON** or a new **Google Sheet**.
+
+**What people use it for**
+
+- Building a lead list from a business directory, chamber of commerce or trade show exhibitor
+  list: names, phones, emails and websites
+- Copying a table from a website into Excel or Google Sheets
+- Tracking competitor prices and seeing what changed since the last run
+- A free alternative to Instant Data Scraper, Data Miner or Web Scraper that needs no account
+
+**Free:** detection, picking rows by hand, crawling unlimited pages, and every export format.
+**Pro ($19 once, no subscription):** drill-down on every row (opening the page behind each row
+and merging its fields in as extra columns), one setup over a whole list of pages, scheduled
+runs, comparing a run with the last one or with your own file, and sending rows to Google Sheets
+or a webhook (Zapier, Make, n8n).
 
 Everything runs in your browser. There is no server, no account, and nothing about the pages you
 scrape is transmitted anywhere.
+
+Guides for specific jobs and sites: [magicscraper.app/guides](https://magicscraper.app/guides) ·
+its sister extension for full page screenshots of every page:
+[Magic Snippers](https://magicscraper.app/magic-snippers) ·
+[affiliates earn 50%](https://magicscraper.app/affiliates)
 
 📄 [Privacy policy](https://magicscraper.app/privacy) · [Terms](https://magicscraper.app/terms) ·
 [Support](https://magicscraper.app/support)
