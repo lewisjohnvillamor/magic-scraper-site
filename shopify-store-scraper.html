@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Shopify store scraper: a collection&rsquo;s products to Excel, free</title>
-<meta name="description" content="Scrape a Shopify store&rsquo;s collection page to Excel or CSV, free: product name, link, image and price. Tested on Allbirds: 38 products." />
+<title>Shopify store scraper: products and prices to Excel, free</title>
+<meta name="description" content="Scrape a Shopify store’s collection to Excel or CSV, free. Tested 2 December 2026 on three stores: 24 to 60 products a page with name, price, sale price and rating; SKU, barcode and stock from each product page." />
 <link rel="canonical" href="https://magicscraper.app/shopify-store-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/shopify-store-scraper" />
-<meta property="og:title" content="Shopify store scraper: a collection&rsquo;s products to Excel, free" />
-<meta property="og:description" content="Scrape a Shopify store&rsquo;s collection page to Excel or CSV, free: product name, link, image and price. Tested on Allbirds: 38 products." />
+<meta property="og:title" content="Shopify store scraper: products and prices to Excel, free" />
+<meta property="og:description" content="Scrape a Shopify store’s collection to Excel or CSV, free. Tested 2 December 2026 on three stores: 24 to 60 products a page with name, price, sale price and rating; SKU, barcode and stock from each product page." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Shopify stores scraper?",
+      "name": "Does it work on any Shopify store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Shopify stores pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on Allbirds’ men’s shoes it found 38 rows and 22 columns on the first page."
+        "text": "It reads the collection page as a list on any of them; we ran three with different themes and got 24, 32 and 60 products. What differs is the column names, because each theme marks up its tiles in its own way."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Can it get SKUs and barcodes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Yes, from the product pages with drill-down. Death Wish Coffee’s first product gave SKU 50251G and barcode 851552005025, along with price, currency, brand and stock status."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "How do I get every product in the store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Open /collections/all if the store has it, then crawl: Start crawling where there is a Next link (63 products over 3 pages on Death Wish Coffee), or tick Infinite scroll where products load as you go down."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Shopify stores shows me a check?",
+      "name": "Can it track a competitor’s prices?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "With Pro, run the same collection again later and Compare shows which prices changed, what is new and what has gone. See the guide to tracking price changes."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
-    <h1>Scrape a <i>Shopify store</i> into a spreadsheet.</h1>
-    <p class="standfirst">Open a shop&rsquo;s collection page, click the icon, and every product comes out with its name, link, image and price. We tested Allbirds, which runs on Shopify; collection pages on other Shopify themes are laid out differently, so try yours.</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
+    <h1>Scrape a <i>Shopify</i> store&rsquo;s products into a spreadsheet.</h1>
+    <p class="standfirst">Open a collection on any Shopify store and click the icon. Each product is a row with its name, link, picture and price. Every store has its own theme, so the column names differ from shop to shop; the three we ran show the range, and each product&rsquo;s own page gives the same clean fields on all of them.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/allbirds.mp4" poster="/assets/sites/allbirds.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading Allbirds&rsquo; men&rsquo;s shoes on Shopify stores"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://www.allbirds.com/collections/mens" rel="nofollow noopener" target="_blank">Allbirds&rsquo; men&rsquo;s shoes</a>: <b>38 rows and 22 columns</b> on the first page. <a href="/assets/sites/allbirds.gif" download="magic-scraper-allbirds.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the men&rsquo;s shoes collection on Allbirds, a Shopify store"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://www.allbirds.com/collections/mens" rel="nofollow noopener" target="_blank">Allbirds&rsquo; men&rsquo;s shoes</a>. Run again 2 December 2026 with version 2.1.5: <b>32 rows and 25 columns</b> there, <b>24 rows and 13 columns</b> on Death Wish Coffee (63 over 3 pages), <b>60 rows and 13 columns</b> on Gymshark. <a href="/assets/sites/allbirds.gif" download="magic-scraper-allbirds.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Product link and image</li><li>Product name and colour</li><li>Price</li><li>Badges and colour counts, in plainly named columns you can leave out</li></ul></div>
+    <h2>What a collection page gives, on three stores</h2>
+    <p class="deck">Shopify lets each store design its own product tile, so there is no one set of names. These are the columns that mattered on each of the three.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Link Text (Death Wish Coffee)</td><td>Product name</td><td>Dark Roast Coffee</td></tr><tr><td>Price Item (Death Wish Coffee)</td><td>Price</td><td>$19.99</td></tr><tr><td>Rating and Reviews (Death Wish Coffee)</td><td>Star rating and review count, from the store&rsquo;s review app</td><td>4.8 and (7899)</td></tr><tr><td>Text 15 (Allbirds)</td><td>Product name</td><td>Men&rsquo;s Dasher NZ</td></tr><tr><td>Text 16 (Allbirds)</td><td>Colour</td><td>Blizzard</td></tr><tr><td>Price 3 and Line Through (Allbirds)</td><td>Sale price and the crossed-out original, on discounted products</td><td>$108 and $140 (19 of 32 rows)</td></tr><tr><td>Price (Allbirds)</td><td>Price, on products at full price</td><td>$110 (13 of 32 rows)</td></tr><tr><td>Text 2 to Text 11 (Allbirds)</td><td>The sizes on the tile&rsquo;s quick-add menu, one per column</td><td>8, 8.5, 9, 9.5&hellip;</td></tr><tr><td>N DARd (Gymshark)</td><td>Product name. The header is a generated class name</td><td>Crest Oversized Hoodie</td></tr><tr><td>Price (Gymshark)</td><td>Original price</td><td>$46</td></tr><tr><td>Plp Total Value &hellip; Read (Gymshark)</td><td>The price after discount</td><td>$27.60</td></tr><tr><td>Discount and Reviews.Star Rating (Gymshark)</td><td>Discount label and star rating</td><td>40% Off and 4.3</td></tr><tr><td>Link and Image (all three)</td><td>The product&rsquo;s page and its picture</td><td>deathwishcoffee.com/products/death-wish-coffee</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The three stores we ran</h2>
+    <p class="deck">Three themes, three ways of paging.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.deathwishcoffee.com/collections/coffee" rel="nofollow noopener" target="_blank">Death Wish Coffee: coffee</a></td><td>24 rows, 13 columns; 63 rows over 3 pages</td><td>A Next link, followed automatically to the last page.</td></tr><tr><td><a href="https://www.allbirds.com/collections/mens" rel="nofollow noopener" target="_blank">Allbirds: men&rsquo;s shoes</a></td><td>32 rows, 25 columns</td><td>No Next button. With Infinite scroll ticked the crawl confirmed there were no more: all 32 are on the page.</td></tr><tr><td><a href="https://www.gymshark.com/collections/all-products/mens" rel="nofollow noopener" target="_blank">Gymshark: men&rsquo;s, all products</a></td><td>60 rows, 13 columns</td><td>Numbered page links, found as Next.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a collection to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a collection</h3>
-        <p>Any category or search page in the shop.</p>
+        <p>Any address with /collections/ in it. Most stores also have /collections/all, which lists every product.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Every product on the page, one per row.</p>
+        <p>One row per product tile. Look along the first row in the preview to see which column has the name and which the price; rename them by double-clicking.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Tidy it</h3>
-        <p>This page gave 22 columns, two of them mostly empty; click the headers you do not need.</p>
+        <h3>Crawl the rest</h3>
+        <p>If the status line says it found a Next button, press Start crawling. If the store loads more as you scroll, tick Infinite scroll first.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>Add the product pages if you need SKUs</h3>
+        <p>Tick drill-down and choose the Link column. See the next section for what comes back.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a product&rsquo;s own page adds, much the same on every store</h2>
     <div class="claim">
-      <p>Sizes, stock and descriptions are on each product&rsquo;s page. Drill-down can open each one and add them; free runs it on three rows. Shops ask for email sign-ups in pop-ups; close one before you click the icon.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Collection tiles differ; product pages do not, because most Shopify themes publish each product&rsquo;s facts in a standard form for search engines, and drill-down reads that. On Death Wish Coffee the first product gave 26 fields, among them <b>Name</b>, <b>Description</b>, <b>Brand</b>, <b>SKU</b> (50251G), <b>Gtin12</b>, the barcode (851552005025), <b>Price</b> (19.99) and <b>Currency</b> (USD) as separate plain values, and <b>Availability</b> (InStock).</p>
+      <p>On Allbirds the first product gave 31 fields under the same names, plus the first variant&rsquo;s own <b>SKU</b>, <b>Size</b> and <b>Availability</b>, and a <b>Varies By</b> field saying the product comes in sizes and colours.</p>
+      <p>So for a clean catalogue, use the collection page for the list of links and drill-down for the columns: the names will be the same whichever store you point it at. Three products are free; Pro reads the whole collection.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Shopify data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Column names change with the theme.</b> The product name was Link Text on one store, Text 15 on another and N DARd on a third. Check the preview, rename, and do not expect a setup from one shop to fit the next.</p>
+      <p><b>Sale and full price can sit in different columns.</b> On Allbirds, full-price shoes had their price in Price and discounted ones in Price 3, with the old price in Line Through. Merge them after exporting, or take Price from the product page, which is always in one place.</p>
+      <p><b>Variants are not rows.</b> A tile is one product. Sizes showed up as extra columns on Allbirds, and colours as a &ldquo;+5&rdquo; link on Gymshark. One row per size needs the product pages.</p>
+      <p><b>Only the first variant comes from a product page.</b> Drill-down gave the first variant&rsquo;s SKU, size and stock, not one for every size.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Shopify stores</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Shopify stores scraper?</summary>
-        <p>Yes. Magic Scraper reads Shopify stores pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on Allbirds&rsquo; men&rsquo;s shoes it found 38 rows and 22 columns on the first page.</p>
+        <summary>Does it work on any Shopify store?</summary>
+        <p>It reads the collection page as a list on any of them; we ran three with different themes and got 24, 32 and 60 products. What differs is the column names, because each theme marks up its tiles in its own way.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Can it get SKUs and barcodes?</summary>
+        <p>Yes, from the product pages with drill-down. Death Wish Coffee&rsquo;s first product gave SKU 50251G and barcode 851552005025, along with price, currency, brand and stock status.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>How do I get every product in the store?</summary>
+        <p>Open /collections/all if the store has it, then crawl: Start crawling where there is a Next link (63 products over 3 pages on Death Wish Coffee), or tick Infinite scroll where products load as you go down.</p>
       </details>
       <details>
-        <summary>What if Shopify stores shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can it track a competitor&rsquo;s prices?</summary>
+        <p>With Pro, run the same collection again later and Compare shows which prices changed, what is new and what has gone. See the guide to <a href="/track-website-price-changes">tracking price changes</a>.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/track-website-price-changes">Tracking price changes</a> &middot; <a href="/scrape-list-of-urls">One setup over a list of pages</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

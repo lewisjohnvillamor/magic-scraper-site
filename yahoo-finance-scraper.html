@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Yahoo Finance scraper: stock screener tables to Excel, free</title>
-<meta name="description" content="Scrape Yahoo Finance tables to Excel or CSV, free: symbol, name, price, change, volume, market cap, P/E and 52-week range. Tested: 75 stocks over 3 pages." />
+<title>Yahoo Finance scraper: stock screeners and price history to Excel, free</title>
+<meta name="description" content="Scrape Yahoo Finance to Excel or CSV, free. Tested 2 December 2026: 25 stocks a page with price, change, volume, market cap and P/E; 75 over 3 pages; a year of daily prices from the history page." />
 <link rel="canonical" href="https://magicscraper.app/yahoo-finance-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/yahoo-finance-scraper" />
-<meta property="og:title" content="Yahoo Finance scraper: stock screener tables to Excel, free" />
-<meta property="og:description" content="Scrape Yahoo Finance tables to Excel or CSV, free: symbol, name, price, change, volume, market cap, P/E and 52-week range. Tested: 75 stocks over 3 pages." />
+<meta property="og:title" content="Yahoo Finance scraper: stock screeners and price history to Excel, free" />
+<meta property="og:description" content="Scrape Yahoo Finance to Excel or CSV, free. Tested 2 December 2026: 25 stocks a page with price, change, volume, market cap and P/E; 75 over 3 pages; a year of daily prices from the history page." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Yahoo Finance scraper?",
+      "name": "Can I download historical prices without Yahoo’s download button?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Yahoo Finance pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on Most Active stocks it found 25 rows and 13 columns on the first page."
+        "text": "Yes. Open the stock’s Historical Data page, click the icon, then Wrong list? and Another table. In our run on AAPL that gave 255 daily rows with Date, Open, High, Low, Close, Adj Close and Volume, ready to export."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Why did I get 1,761 rows and one column?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "That is the history page’s first pick, and it is the wrong one: every cell of the table as its own row. Click Wrong list? then Another table and the proper seven-column table comes up."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Does it work on my own screener?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "It reads whatever list Yahoo is showing, so set your filters first and then click the icon. We tested the ready-made Most Active and Gainers lists; both gave the same thirteen columns."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Yahoo Finance shows me a check?",
+      "name": "Can I add fundamentals like EPS and profit margin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Yes, with drill-down on the Symbol Link column. The quote page gave 33 fields for NVDA, including Diluted EPS, Profit Margin, Return on Equity and Revenue. Three rows are free."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Yahoo Finance</i> tables into a spreadsheet.</h1>
-    <p class="standfirst">Open a Yahoo Finance list, such as Most Active, click the icon, and every stock comes out with price, change, volume, market cap and P/E in its own columns. Start crawling follows the next page.</p>
+    <p class="standfirst">Open Most Active, Gainers or any screener, click the icon, and each stock is a row with Yahoo&rsquo;s own column names. The historical prices page works too, with one extra click that this guide shows.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/yahoofinance.mp4" poster="/assets/sites/yahoofinance.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading Most Active stocks on Yahoo Finance"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://finance.yahoo.com/markets/stocks/most-active/" rel="nofollow noopener" target="_blank">Most Active stocks</a>: <b>25 rows and 13 columns</b> on the first page; <b>75 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/yahoofinance.gif" download="magic-scraper-yahoofinance.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the Most Active stocks on Yahoo Finance"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://finance.yahoo.com/markets/stocks/most-active/" rel="nofollow noopener" target="_blank">Most Active</a>. Run again 2 December 2026 with version 2.1.5: <b>25 rows and 13 columns</b> on the first page, <b>75 rows over 3 pages</b> in 8 seconds. <a href="/assets/sites/yahoofinance.gif" download="magic-scraper-yahoofinance.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Symbol and Name, each with its link</li><li>Price, Change and Change %</li><li>Volume and Avg Vol (3M)</li><li>Market Cap and P/E Ratio (TTM)</li><li>52 Wk Change % and 52 Wk Range</li></ul></div>
+    <h2>The thirteen columns of a Yahoo Finance list</h2>
+    <p class="deck">These are Yahoo&rsquo;s table headers, kept as they are. The values are the first row of Most Active when we ran it.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Symbol</td><td>The ticker</td><td>NVDA</td></tr><tr><td>Symbol Link</td><td>The stock&rsquo;s quote page</td><td>finance.yahoo.com/quote/NVDA/</td></tr><tr><td>Name</td><td>Company name</td><td>NVIDIA Corporation</td></tr><tr><td>Link</td><td>The stock&rsquo;s chart page</td><td>finance.yahoo.com/chart/NVDA</td></tr><tr><td>Price</td><td>Last price</td><td>152.90</td></tr><tr><td>Change</td><td>Change today, in dollars</td><td>+0.35</td></tr><tr><td>Change %</td><td>Change today, in percent</td><td>+0.23%</td></tr><tr><td>Volume</td><td>Shares traded today, shortened</td><td>203.003M</td></tr><tr><td>Avg Vol (3M)</td><td>Average daily volume over three months</td><td>189.593M</td></tr><tr><td>Market Cap</td><td>Shortened, as shown</td><td>3.78T</td></tr><tr><td>P/E Ratio (TTM)</td><td>Price to earnings; two dashes when there is none</td><td>16.39</td></tr><tr><td>52 Wk Change %</td><td>Change over a year</td><td>-15.93%</td></tr><tr><td>52 Wk Range</td><td>The year&rsquo;s low and high in one cell</td><td>124.50 243.37</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>Which Yahoo Finance pages we ran</h2>
+    <p class="deck">The lists read straight away. The price history needs you to choose the second table.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://finance.yahoo.com/markets/stocks/most-active/" rel="nofollow noopener" target="_blank">Most Active</a></td><td>25 rows, 13 columns; 75 rows over 3 pages</td><td>Every cell filled on all 25 rows.</td></tr><tr><td><a href="https://finance.yahoo.com/markets/stocks/gainers/" rel="nofollow noopener" target="_blank">Top Gainers</a></td><td>25 rows, 13 columns</td><td>The same thirteen columns.</td></tr><tr><td><a href="https://finance.yahoo.com/quote/AAPL/history/" rel="nofollow noopener" target="_blank">Historical prices for one stock (AAPL)</a></td><td>255 rows, 7 columns, after choosing Another table</td><td>The first pick was wrong: one column of 1,761 loose cells. <b>Wrong list? &rarr; Another table</b> gave Date, Open, High, Low, Close, Adj Close and Volume.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a screener to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a list</h3>
-        <p>Most Active, Gainers, Losers, or a screener you made.</p>
+        <p>Most Active, Gainers, or a screener you have filtered yourself. Yahoo shows 25 rows a page.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Twenty-five rows a page, with Yahoo&rsquo;s own column names.</p>
+        <p>Twenty-five stocks, thirteen columns, already named. The status line says it found a &ldquo;Goto next page&rdquo; button.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. In our test: three pages, 75 stocks. The clip is sped up: the pages arrive slower than that.</p>
+        <h3>Press Start crawling</h3>
+        <p>It pages through for you: three pages and 75 stocks took 8 seconds in our run.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>For price history, switch tables</h3>
+        <p>On a stock&rsquo;s Historical Data page, click <b>Wrong list?</b> then <b>Another table</b> once. You get a row a day: 255 for the year Yahoo shows by default.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a stock&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Quotes are as delayed as Yahoo shows them, and a crawl is a snapshot over its own minute. For prices on a schedule, a saved setup can rerun it (Pro) while your browser is open.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Symbol Link column opens each quote page and adds its figures. On NVDA it found 33 fields, among them <b>Previous Close</b>, <b>Open</b>, <b>Bid</b>, <b>Day&rsquo;s Range</b>, <b>Beta (5Y Monthly)</b>, <b>Earnings Date</b>, <b>Forward Dividend &amp; Yield</b>, <b>1y Target Est</b>, and from the statistics block <b>Profit Margin</b>, <b>Return on Equity (ttm)</b>, <b>Revenue (ttm)</b>, <b>Diluted EPS (ttm)</b>, <b>Total Cash (mrq)</b> and <b>Levered Free Cash Flow (ttm)</b>.</p>
+      <p>It also picked up the latest analyst action on the page (firm, rating, price target). Morningstar&rsquo;s rating came out as the words &ldquo;Rating available with Stock Picks access&rdquo;, because that is what Yahoo shows without a subscription.</p>
+      <p>That turns a 25-row screener into a fundamentals table. Free does it for three rows; Pro for all of them.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Yahoo Finance data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Numbers are shortened.</b> Volume is &ldquo;203.003M&rdquo; and market cap &ldquo;3.78T&rdquo;, as text. To sort or sum in Excel, the quote page&rsquo;s Volume (&ldquo;232,233,063&rdquo;) from drill-down is the full number.</p>
+      <p><b>52 Wk Range is two numbers in one cell,</b> low then high with a space between. Use Excel&rsquo;s Text to Columns to split it.</p>
+      <p><b>The history page picks the wrong list first.</b> You will see 1,761 rows and one column. That is the table&rsquo;s cells read one by one. Another table fixes it in one click.</p>
+      <p><b>Prices are as of your click.</b> During market hours they move; run it after the close if you want the day&rsquo;s final figures.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Yahoo Finance</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Yahoo Finance scraper?</summary>
-        <p>Yes. Magic Scraper reads Yahoo Finance pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on Most Active stocks it found 25 rows and 13 columns on the first page.</p>
+        <summary>Can I download historical prices without Yahoo&rsquo;s download button?</summary>
+        <p>Yes. Open the stock&rsquo;s Historical Data page, click the icon, then Wrong list? and Another table. In our run on AAPL that gave 255 daily rows with Date, Open, High, Low, Close, Adj Close and Volume, ready to export.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Why did I get 1,761 rows and one column?</summary>
+        <p>That is the history page&rsquo;s first pick, and it is the wrong one: every cell of the table as its own row. Click Wrong list? then Another table and the proper seven-column table comes up.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Does it work on my own screener?</summary>
+        <p>It reads whatever list Yahoo is showing, so set your filters first and then click the icon. We tested the ready-made Most Active and Gainers lists; both gave the same thirteen columns.</p>
       </details>
       <details>
-        <summary>What if Yahoo Finance shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can I add fundamentals like EPS and profit margin?</summary>
+        <p>Yes, with drill-down on the Symbol Link column. The quote page gave 33 fields for NVDA, including Diluted EPS, Profit Margin, Return on Equity and Revenue. Three rows are free.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/copy-table-from-website-to-excel">Any table to Excel</a> &middot; <a href="/track-website-price-changes">Tracking changes</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

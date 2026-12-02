@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Stack Overflow scraper: questions, votes and tags to Excel, free</title>
-<meta name="description" content="Scrape Stack Overflow question lists to Excel or CSV, free: title, link, score, answers, views, tags and author. Tested: 45 questions over 3 pages." />
+<meta name="description" content="Scrape Stack Overflow question lists to Excel or CSV, free. Tested 2 December 2026: 15 questions a page with title, votes, answers, views, tags and age; 45 over 3 pages. Which column is which, and the tags page." />
 <link rel="canonical" href="https://magicscraper.app/stack-overflow-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/stack-overflow-scraper" />
 <meta property="og:title" content="Stack Overflow scraper: questions, votes and tags to Excel, free" />
-<meta property="og:description" content="Scrape Stack Overflow question lists to Excel or CSV, free: title, link, score, answers, views, tags and author. Tested: 45 questions over 3 pages." />
+<meta property="og:description" content="Scrape Stack Overflow question lists to Excel or CSV, free. Tested 2 December 2026: 15 questions a page with title, votes, answers, views, tags and age; 45 over 3 pages. Which column is which, and the tags page." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Stack Overflow scraper?",
+      "name": "Which columns hold the votes, answers and views?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Stack Overflow pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on questions tagged python it found 15 rows and 19 columns on the first page."
+        "text": "Upvote Count is the score and Answer Count the answers, each as a plain number. Views are in Post Summary 3 for questions that have answers and in Post Summary 5 for those that have none; combine the two after exporting."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Why is Answer Count empty on some rows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Those questions have no answers yet. Stack Overflow marks up “0 answers” differently from “1 answer”, so the number column stays blank: 7 of our 15 rows."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Can it get more than 15 questions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Yes. Start crawling follows Next: 45 questions over three pages took 9 seconds. Choosing 50 per page at the bottom of Stack Overflow’s list first makes each page bigger."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Stack Overflow shows me a check?",
+      "name": "Can it export the answers to each question?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Not in our run. Signed out, a question’s page gave only its title and an excerpt through drill-down. The list itself has the answer count."
       }
     }
   ]
@@ -110,90 +110,102 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Stack Overflow</i> questions into a spreadsheet.</h1>
-    <p class="standfirst">Open a tag or a search, click the icon, and every question comes out with its score, answers, views, tags and author. Start crawling follows the next page.</p>
+    <p class="standfirst">Open a question list or a tag, click the icon, and each question is a row: title, link, votes, answers, views, an excerpt, the tags and when it was asked. The numbers each arrive twice, once as a bare figure, and this guide says which column to keep.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/stackoverflow.mp4" poster="/assets/sites/stackoverflow.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="Magic Scraper reading questions tagged python on Stack Overflow"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://stackoverflow.com/questions/tagged/python" rel="nofollow noopener" target="_blank">questions tagged python</a>: <b>15 rows and 19 columns</b> on the first page; <b>45 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/stackoverflow.gif" download="magic-scraper-stackoverflow.gif">Download the GIF</a></p>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://stackoverflow.com/questions/tagged/python" rel="nofollow noopener" target="_blank">questions tagged python</a>. Run again 2 December 2026 with version 2.1.5: <b>15 rows and 27 columns</b> on the first page, <b>45 rows over 3 pages</b> in 9 seconds. <a href="/assets/sites/stackoverflow.gif" download="magic-scraper-stackoverflow.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>The question title and its link</li><li>Score, answer count and views</li><li>Tags, with each tag&rsquo;s link</li><li>The asker, with their link and avatar</li><li>Some columns arrive with plain names such as Text 2; double-click a header to rename it</li></ul></div>
+    <h2>Which Stack Overflow column is which</h2>
+    <p class="deck">Stack Overflow&rsquo;s list has no header row, so the names come from its markup. Twelve of the 27 are worth keeping. Values are from the first question tagged python.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Title</td><td>The question</td><td>Controlled, atomic cancellation in sympy</td></tr><tr><td>Url</td><td>The question&rsquo;s page</td><td>stackoverflow.com/questions/80019790/controlled-atom&hellip;</td></tr><tr><td>Upvote Count</td><td>The score as a number; can be negative</td><td>4</td></tr><tr><td>Answer Count</td><td>Number of answers. <b>Blank when there are none</b></td><td>1 (filled on 8 of 15 rows)</td></tr><tr><td>Post Summary 3</td><td><b>Views</b> as a number, on questions that have answers. On questions with none, this cell holds the 0 and the views are in Post Summary 5</td><td>83</td></tr><tr><td>Text 4</td><td>The first lines of the question</td><td>I have a complicated rational expression in sympy that looks&hellip;</td></tr><tr><td>Keywords</td><td>The tags, comma-separated</td><td>python, sympy</td></tr><tr><td>Keywords Link</td><td>Each tag&rsquo;s page</td><td>stackoverflow.com/questions/tagged/python &hellip;</td></tr><tr><td>Relativetime</td><td>When it was asked, as the page words it</td><td>4 hours ago</td></tr><tr><td>Link Text</td><td>The asker&rsquo;s display name</td><td>(a username)</td></tr><tr><td>Todo No Class Here</td><td>The asker&rsquo;s <b>reputation</b>. The odd name is Stack Overflow&rsquo;s own markup</td><td>322</td></tr><tr><td>Text, Text 2, Text 3</td><td>The same three figures with words: &ldquo;Score of 4&rdquo;, &ldquo;1 answer&rdquo;, &ldquo;83 views&rdquo;. Drop them</td><td>Score of 4</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Stack Overflow pages we ran</h2>
+    <p class="deck">Question lists all share one layout. The tags index is a different list and reads as one too.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://stackoverflow.com/questions" rel="nofollow noopener" target="_blank">Newest questions</a></td><td>15 rows, 27 columns; 45 rows over 3 pages</td><td>Follows the Next link; three pages in 9 seconds.</td></tr><tr><td><a href="https://stackoverflow.com/questions/tagged/python" rel="nofollow noopener" target="_blank">Questions tagged python</a></td><td>15 rows, 27 columns</td><td>The same columns. Every tag page works the same way.</td></tr><tr><td><a href="https://stackoverflow.com/tags" rel="nofollow noopener" target="_blank">The tags index</a></td><td>36 rows, 9 columns</td><td>Tag name (in a column called Gps Track), its description, total questions (&ldquo;2521458 questions&rdquo;), asked today and this week.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a tag to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a list</h3>
-        <p>A tag, a search, or the newest questions.</p>
+        <p>Newest, a tag, or a tag with a sort such as Votes or Unanswered. Set the per-page number at the bottom of the page to 50 first and each page gives 50 rows, not 15.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Fifteen questions a page at the default page size.</p>
+        <p>Fifteen questions and 27 columns on the default page size.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. In our test: three pages, 45 questions.</p>
+        <h3>Keep twelve columns</h3>
+        <p>The ones in the table above. Click the other headers to leave them out; they are avatars, labels and repeats.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>Start crawling, then export</h3>
+        <p>Next is followed automatically. Set a page limit unless you really want all of a tag: python alone has more than two million questions.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a question&rsquo;s own page adds: not much, signed out</h2>
     <div class="claim">
-      <p>This reads question lists. For the answers on a question, open it and read again, or use drill-down on the link column. For a large historical dataset, Stack Exchange publishes data dumps.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Url column opened the first question and came back with 7 fields: the page title, its link, an excerpt of the question as the description, and little else. The page&rsquo;s main heading read &ldquo;Join Stack Overflow&rdquo;, the sign-up prompt the site shows to visitors who are not logged in.</p>
+      <p>So in our signed-out run, the answers and the full question body did not come through as fields. The extension reads the page as your browser shows it, so being signed in to Stack Overflow may give a different result; we tested signed out only.</p>
+      <p>For most uses the list is the data: titles, votes, answer counts, views and tags are all there without opening anything.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Stack Overflow data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>No answers means a blank, not a zero.</b> Answer Count was filled on 8 of 15 rows; the other seven questions had no answers. Fill blanks with 0 in your spreadsheet before you average.</p>
+      <p><b>Views sit in two columns.</b> Stack Overflow marks up a question with answers differently from one without, so the columns do not line up: an answered question has its views in Post Summary 3, an unanswered one in Post Summary 5 (and a 0 in Post Summary 3). After exporting, make one Views column from the two. The same goes for the worded versions, Text 3 and Count.</p>
+      <p><b>Every figure arrives twice.</b> Votes are in Text (&ldquo;Score of 4&rdquo;) and Upvote Count (4). Keep the bare numbers.</p>
+      <p><b>Times are relative.</b> &ldquo;4 hours ago&rdquo; is true when you click and wrong tomorrow. Note the date of your run.</p>
+      <p><b>Stack Overflow has an official data route too.</b> For bulk analysis of millions of posts, the Stack Exchange Data Explorer and data dumps are the right tool. The extension is for the list in front of you: a tag&rsquo;s recent questions, a search, the unanswered queue.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Stack Overflow</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Stack Overflow scraper?</summary>
-        <p>Yes. Magic Scraper reads Stack Overflow pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on questions tagged python it found 15 rows and 19 columns on the first page.</p>
+        <summary>Which columns hold the votes, answers and views?</summary>
+        <p>Upvote Count is the score and Answer Count the answers, each as a plain number. Views are in Post Summary 3 for questions that have answers and in Post Summary 5 for those that have none; combine the two after exporting.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Why is Answer Count empty on some rows?</summary>
+        <p>Those questions have no answers yet. Stack Overflow marks up &ldquo;0 answers&rdquo; differently from &ldquo;1 answer&rdquo;, so the number column stays blank: 7 of our 15 rows.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Can it get more than 15 questions?</summary>
+        <p>Yes. Start crawling follows Next: 45 questions over three pages took 9 seconds. Choosing 50 per page at the bottom of Stack Overflow&rsquo;s list first makes each page bigger.</p>
       </details>
       <details>
-        <summary>What if Stack Overflow shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can it export the answers to each question?</summary>
+        <p>Not in our run. Signed out, a question&rsquo;s page gave only its title and an excerpt through drill-down. The list itself has the answer count.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/dev-to-scraper">DEV</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/reddit-scraper">Reddit</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

@@ -29,27 +29,27 @@ FIREFOX = 'https://addons.mozilla.org/firefox/addon/magic-scraper/'
 
 
 def e(s):
-    """Plain text to HTML text, with typographic quotes left as written."""
+    """Plain text to HTML text. The data file's own strings are HTML already and are not passed through this."""
     return html.escape(s, quote=False)
 
 
 def columns_table(site):
     rows = ''.join(
-        '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (e(c), w, e(x))
+        '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (c, w, x)
         for c, w, x in site['columns'])
-    return ('<div class="compare-scroll"><table class="compare">'
+    return ('<table class="compare cols">'
             '<thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead>'
-            '<tbody>%s</tbody></table></div>' % rows)
+            '<tbody>%s</tbody></table>' % rows)
 
 
 def pages_table(site):
     rows = ''.join(
         '<tr><td><a href="%s" rel="nofollow noopener" target="_blank">%s</a></td><td>%s</td><td>%s</td></tr>'
-        % (html.escape(u), e(name), e(result), note)
+        % (html.escape(u), name, result, note)
         for name, u, result, note in site['pages'])
-    return ('<div class="compare-scroll"><table class="compare">'
+    return ('<table class="compare cols">'
             '<thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead>'
-            '<tbody>%s</tbody></table></div>' % rows)
+            '<tbody>%s</tbody></table>' % rows)
 
 
 def steps(site):
@@ -97,7 +97,7 @@ def main_html(site):
     <div class="stage">
       <video src="/assets/sites/%(clip)s.mp4" poster="/assets/sites/%(clip)s.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="%(clip_label)s"></video>
-      <p class="caption">%(caption)s <a href="/assets/sites/%(clip)s.gif" download="magic-scraper-%(clip)s.gif">Download the GIF</a></p>
+      <p class="caption"><span>%(caption)s <a href="/assets/sites/%(clip)s.gif" download="magic-scraper-%(clip)s.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
@@ -155,7 +155,8 @@ def main_html(site):
 def build(site):
     path = os.path.join(ROOT, site['slug'] + '.html')
     s = open(path, encoding='utf8').read()
-    title, desc = html.escape(site['title'], quote=True), html.escape(site['description'], quote=True)
+    title = html.escape(html.unescape(site['title']), quote=True)
+    desc = html.escape(html.unescape(site['description']), quote=True)
     s, n1 = re.subn(r'<title>.*?</title>', lambda m: '<title>%s</title>' % title, s, count=1, flags=re.S)
     s, n2 = re.subn(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), s, count=1)
     s, n3 = re.subn(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), s, count=1)

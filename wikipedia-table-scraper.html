@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Wikipedia table scraper: any table to Excel or CSV, free</title>
-<meta name="description" content="Scrape a Wikipedia table to Excel, CSV or JSON in one click, free. Tested on List of largest cities: 85 rows and 17 columns, links kept as columns." />
+<title>Wikipedia table scraper: any Wikipedia table to Excel, free</title>
+<meta name="description" content="Turn a Wikipedia table into Excel or CSV, free. Tested 2 December 2026 on four articles: 85 to 238 rows with the table’s own headers, two-row headers joined, and what to do when the references are picked first." />
 <link rel="canonical" href="https://magicscraper.app/wikipedia-table-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/wikipedia-table-scraper" />
-<meta property="og:title" content="Wikipedia table scraper: any table to Excel or CSV, free" />
-<meta property="og:description" content="Scrape a Wikipedia table to Excel, CSV or JSON in one click, free. Tested on List of largest cities: 85 rows and 17 columns, links kept as columns." />
+<meta property="og:title" content="Wikipedia table scraper: any Wikipedia table to Excel, free" />
+<meta property="og:description" content="Turn a Wikipedia table into Excel or CSV, free. Tested 2 December 2026 on four articles: 85 to 238 rows with the table’s own headers, two-row headers joined, and what to do when the references are picked first." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Wikipedia scraper?",
+      "name": "It picked the references and not the table. What now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Wikipedia pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on List of largest cities it found 85 rows and 17 columns on the first page."
+        "text": "Click Wrong list? then Another table. The first pick is the list with the most rows, and on a heavily cited article that can be the reference list. On List of tallest buildings one press gave the 98-row table."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "How do I get the second or third table on a page?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "The same button. Each press of Another table moves to the next list; the tallest buildings article offered the 98-row main table, then a 64-row one, then 46, 43 and 32."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Do merged header cells work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Yes. A header that spans two rows is joined into one name, so “City proper” over “Population” becomes City proper Population."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Wikipedia shows me a check?",
+      "name": "Does it work on Wikipedia in other languages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "The reading is the same in any language, since it goes by the table’s structure. We ran these four on English Wikipedia; see the guide to sites in other languages."
       }
     }
   ]
@@ -110,90 +110,100 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape a <i>Wikipedia</i> table into a spreadsheet.</h1>
-    <p class="standfirst">Open the article, click the icon, and the table is already a spreadsheet: its own headers as column names, and every link kept as a column of its own. Pages with several tables offer the others under Wrong list?.</p>
+    <p class="standfirst">Open the article and click the icon. The table comes out with its own headers as column names, headers that span two rows joined into one, and every linked cell&rsquo;s address in a column beside it.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/wikipedia.mp4" poster="/assets/sites/wikipedia.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading List of largest cities on Wikipedia"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://en.wikipedia.org/wiki/List_of_largest_cities" rel="nofollow noopener" target="_blank">List of largest cities</a>: <b>85 rows and 17 columns</b> on the first page. <a href="/assets/sites/wikipedia.gif" download="magic-scraper-wikipedia.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the List of largest cities on Wikipedia"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://en.wikipedia.org/wiki/List_of_largest_cities" rel="nofollow noopener" target="_blank">List of largest cities</a>. Run again 2 December 2026 with version 2.1.5: <b>85 rows and 17 columns</b>. <a href="/assets/sites/wikipedia.gif" download="magic-scraper-wikipedia.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>The table&rsquo;s own headers as column names, joined where a header spans two rows (&ldquo;City proper Population&rdquo;)</li><li>Each linked cell&rsquo;s address as a column beside it: City Link, Country Link</li><li>Flag and thumbnail images as image addresses</li><li>On another article, List of countries by population, 240 rows came out with Location, Population, % of world, Date and Source</li></ul></div>
+    <h2>How Wikipedia&rsquo;s headers become columns</h2>
+    <p class="deck">From List of largest cities, whose table has headers on two rows. The values are Jakarta&rsquo;s row.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>City</td><td>A plain header, kept as it is</td><td>Jakarta</td></tr><tr><td>City Link</td><td>The address of the article the cell links to</td><td>en.wikipedia.org/wiki/Jakarta</td></tr><tr><td>Country</td><td>Text of the cell, without the flag</td><td>Indonesia</td></tr><tr><td>Country Image</td><td>The flag&rsquo;s image address</td><td>thumb.wikimedia.org/&hellip;/Flag_of_Indonesia&hellip;</td></tr><tr><td>UN 2025 Population</td><td>A one-row header</td><td>41,913,860</td></tr><tr><td>City proper Definition</td><td>Two header rows joined: &ldquo;City proper&rdquo; over &ldquo;Definition&rdquo;</td><td>Special region</td></tr><tr><td>City proper Population</td><td>The same group, next column</td><td>10,154,134</td></tr><tr><td>City proper Density (/km2)</td><td>Footnote markers stay in the cell</td><td>15,292[14]</td></tr><tr><td>Urban area Population</td><td>Second group of the two-row header</td><td>33,756,000</td></tr><tr><td>Metropolitan area Area (km2)</td><td>Third group; units stay in the name</td><td>7,063</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The four articles we ran</h2>
+    <p class="deck">Three read correctly at the first click. One needed Another table, and it is worth knowing why.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://en.wikipedia.org/wiki/List_of_largest_cities" rel="nofollow noopener" target="_blank">List of largest cities</a></td><td>85 rows, 17 columns</td><td>Two-row headers joined; every cell filled.</td></tr><tr><td><a href="https://en.wikipedia.org/wiki/List_of_countries_by_population_(United_Nations)" rel="nofollow noopener" target="_blank">Countries by population (United Nations)</a></td><td>238 rows, 10 columns</td><td>The first row is &ldquo;World&rdquo;, the table&rsquo;s own total line.</td></tr><tr><td><a href="https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue" rel="nofollow noopener" target="_blank">Largest companies by revenue</a></td><td>50 rows, 14 columns</td><td>One header came out as &ldquo;Headquarters[note 1]&rdquo;, footnote and all.</td></tr><tr><td><a href="https://en.wikipedia.org/wiki/List_of_tallest_buildings" rel="nofollow noopener" target="_blank">List of tallest buildings</a></td><td>98 rows, 18 columns, after choosing Another table</td><td>The first pick was the article&rsquo;s 218 references. <b>Wrong list? &rarr; Another table</b> gave the buildings.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From an article to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open the article</h3>
-        <p>Any Wikipedia page with a table, in any language.</p>
+        <p>Any Wikipedia article with a table: a list of countries, a filmography, a season&rsquo;s results.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>The biggest table is picked first. Wrong list? &rarr; Another table moves to the next one; this page had 19 others.</p>
+        <p>The list with the most rows is picked first. On most articles that is the table you came for.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Tidy it</h3>
-        <p>Click a header to leave a column out, double-click to rename it.</p>
+        <h3>If it isn&rsquo;t, press Another table</h3>
+        <p>Under <b>Wrong list?</b>. Each press moves to the next list on the page. The tallest buildings article had the main table second and the 64-row &ldquo;by pinnacle height&rdquo; table third.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet.</p>
+        <h3>Tidy and export</h3>
+        <p>Click a header to leave a column out (the image columns, usually), double-click to rename one. Then CSV, Excel, JSON or a new Google Sheet.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>Opening every linked article</h2>
     <div class="claim">
-      <p>Footnote markers such as [1] stay in the text, as Wikipedia writes them. For a whole category of articles, drill-down can open each linked article and add what it finds there; free runs it on three rows.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>A Wikipedia table is a list of links, and drill-down can follow them. On the population table we pointed it at the Country or territory Link column and it read 40 fields from the first linked article (World population), including the page&rsquo;s title, its last-modified date, its main image and the figures in that article&rsquo;s own tables.</p>
+      <p>What comes back depends heavily on the article, because Wikipedia articles are not laid out alike, so the columns from one row may be empty on the next. Try it on the three free rows and keep the columns that are filled on all three.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Wikipedia tables</h2>
     <div class="claim">
-      <p><a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Long reference lists can win.</b> The first pick is the list with the most rows, and an article with 218 citations has a bigger list at the bottom than the table at the top. If your columns are called Jump Up and Citation, you have the references: press Another table.</p>
+      <p><b>Footnote markers stay.</b> &ldquo;15,292[14]&rdquo; and &ldquo;Headquarters[note 1]&rdquo; are what the cells say. In Excel, Find and Replace with <code>[*]</code> as the search removes them all at once.</p>
+      <p><b>Numbers keep their commas,</b> so 41,913,860 arrives as text in some spreadsheet settings. Excel usually converts on open; in Google Sheets, format the column as a number.</p>
+      <p><b>Total rows come too.</b> The population table&rsquo;s first row is World. Remove it in the preview (the &times; on its row) before exporting if you plan to sum the column.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about Wikipedia tables</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Wikipedia scraper?</summary>
-        <p>Yes. Magic Scraper reads Wikipedia pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on List of largest cities it found 85 rows and 17 columns on the first page.</p>
+        <summary>It picked the references and not the table. What now?</summary>
+        <p>Click Wrong list? then Another table. The first pick is the list with the most rows, and on a heavily cited article that can be the reference list. On List of tallest buildings one press gave the 98-row table.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>How do I get the second or third table on a page?</summary>
+        <p>The same button. Each press of Another table moves to the next list; the tallest buildings article offered the 98-row main table, then a 64-row one, then 46, 43 and 32.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Do merged header cells work?</summary>
+        <p>Yes. A header that spans two rows is joined into one name, so &ldquo;City proper&rdquo; over &ldquo;Population&rdquo; becomes City proper Population.</p>
       </details>
       <details>
-        <summary>What if Wikipedia shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Does it work on Wikipedia in other languages?</summary>
+        <p>The reading is the same in any language, since it goes by the table&rsquo;s structure. We ran these four on English Wikipedia; see the guide to <a href="/scrape-websites-in-other-languages">sites in other languages</a>.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/copy-table-from-website-to-excel">Any table to Excel</a> &middot; <a href="/scrape-website-to-google-sheets">Straight to Google Sheets</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

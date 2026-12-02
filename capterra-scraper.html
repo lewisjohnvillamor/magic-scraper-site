@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Capterra scraper: software category lists to Excel, free</title>
-<meta name="description" content="Scrape Capterra category pages to Excel or CSV, free: position, product name and link, page after page. Tested: 125 products over 3 pages." />
+<title>Capterra scraper: software lists with ratings to Excel, free</title>
+<meta name="description" content="Scrape a Capterra category to Excel or CSV, free. Tested 2 December 2026 on CRM software: 25 products with overall rating, review count, four sub-ratings, description and top features. Which column is which, and how to get page 2." />
 <link rel="canonical" href="https://magicscraper.app/capterra-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/capterra-scraper" />
-<meta property="og:title" content="Capterra scraper: software category lists to Excel, free" />
-<meta property="og:description" content="Scrape Capterra category pages to Excel or CSV, free: position, product name and link, page after page. Tested: 125 products over 3 pages." />
+<meta property="og:title" content="Capterra scraper: software lists with ratings to Excel, free" />
+<meta property="og:description" content="Scrape a Capterra category to Excel or CSV, free. Tested 2 December 2026 on CRM software: 25 products with overall rating, review count, four sub-ratings, description and top features. Which column is which, and how to get page 2." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Capterra scraper?",
+      "name": "Does it get the ratings, or only names?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Capterra pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on CRM software it found 25 rows and 3 columns on the first page."
+        "text": "The ratings too. Each row has the overall rating, the review count, and the four sub-ratings Capterra shows: Ease of Use, Customer Service, Features and Value for Money. For Zoho CRM that was 4.3 from 7,010 reviews, then 4.2, 4.1, 4.3 and 4.3."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Why did crawling stop after 25 products?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Because page two of a Capterra category is built differently from page one: 50 products a page, with the name in another place. Open page 2 in your browser and click the icon again; in our run that gave 50 rows and 37 columns."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Which column is the product name?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "On page one, the long one that starts “Product Header Upgraded Link” and ends with the first product’s name. On page two it is Link Text. Double-click the header to rename it."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Capterra shows me a check?",
+      "name": "Can it get pricing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Not from Capterra. The price sits behind a Get Price button on both the list and the product page, and neither gave a price in our run."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Capterra</i> category lists into a spreadsheet.</h1>
-    <p class="standfirst">Open a Capterra category, click the icon, and every product comes out with its position and link. Start crawling follows the pages.</p>
+    <p class="standfirst">Open a Capterra category and click the icon. Each product is a row with its name, its overall rating and review count, the four sub-ratings, its description and the features reviewers value most. The column names need a guide, and this is it.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/capterra.mp4" poster="/assets/sites/capterra.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="Magic Scraper reading CRM software on Capterra"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://www.capterra.com/customer-relationship-management-software/" rel="nofollow noopener" target="_blank">CRM software</a>: <b>25 rows and 3 columns</b> on the first page; <b>125 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/capterra.gif" download="magic-scraper-capterra.gif">Download the GIF</a></p>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://www.capterra.com/customer-relationship-management-software/" rel="nofollow noopener" target="_blank">CRM software</a>, when the extension read 3 columns. Run again 2 December 2026 with version 2.1.5: <b>25 products and 39 columns</b> on the first page. <a href="/assets/sites/capterra.gif" download="magic-scraper-capterra.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Position in the list</li><li>Product name</li><li>The product&rsquo;s Capterra page</li></ul></div>
+    <h2>Which Capterra column is which</h2>
+    <p class="deck">Capterra&rsquo;s cards carry no headers, so most columns arrive with working names such as Text 11. These are the ones worth keeping, with Zoho CRM&rsquo;s values from our run. Double-click a header to rename it.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Product Header Upgraded Link Zoho CRM</td><td>The <b>product name</b>. The header takes the first product&rsquo;s name; rename it to Product</td><td>Zoho CRM</td></tr><tr><td>Link</td><td>The product&rsquo;s page on Capterra</td><td>capterra.com/p/155928/Zoho-CRM/</td></tr><tr><td>Link Text</td><td>Overall rating and review count together</td><td>4.3 (7010)</td></tr><tr><td>Rating</td><td><b>Overall</b> rating on its own</td><td>4.3</td></tr><tr><td>Rating 2</td><td><b>Ease of Use</b></td><td>4.2</td></tr><tr><td>Rating 3</td><td><b>Customer Service</b></td><td>4.1</td></tr><tr><td>Rating 4</td><td><b>Features</b></td><td>4.3</td></tr><tr><td>Rating 5</td><td><b>Value for Money</b></td><td>4.3</td></tr><tr><td>Link 2</td><td>The product&rsquo;s reviews page</td><td>capterra.com/p/155928/Zoho-CRM/reviews/</td></tr><tr><td>Text 11</td><td>The product&rsquo;s <b>description</b></td><td>Zoho CRM is an AI-powered sales CRM that empowers SMBs &amp; enterprises&hellip;</td></tr><tr><td>Text 13 to Text 21</td><td>The nine <b>features reviewers most value</b> in the category, one per column. The same on every row</td><td>Contact Management, Data Import/Export, Email Management, Lead Capture&hellip;</td></tr><tr><td>Elevation 1</td><td>A badge, when the product has one</td><td>Capterra Shortlist (8 of 25 rows)</td></tr><tr><td>Text</td><td>A mixed cell: the share who recommend the product, or on shortlisted ones a note about the Shortlist</td><td>88% recommend this product (filled on 18 of 25 rows)</td></tr><tr><td>Image</td><td>The logo&rsquo;s image address</td><td>gdm-catalog-fmapi-prod.imgix.net/ProductLogo/&hellip;</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Capterra pages we ran</h2>
+    <p class="deck">Two categories gave the same columns. Page two of a category is laid out differently, which matters for crawling.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.capterra.com/customer-relationship-management-software/" rel="nofollow noopener" target="_blank">CRM software, page 1</a></td><td>25 products, 39 columns</td><td>A 26th row is a Capterra promo block with one cell filled; remove it with the &times; on its row.</td></tr><tr><td><a href="https://www.capterra.com/project-management-software/" rel="nofollow noopener" target="_blank">Project management software, page 1</a></td><td>25 products, 39 columns</td><td>Same columns. The name header reads &ldquo;&hellip;Zoho Projec&rdquo;, after that page&rsquo;s first product.</td></tr><tr><td><a href="https://www.capterra.com/customer-relationship-management-software/?page=2" rel="nofollow noopener" target="_blank">CRM software, page 2</a></td><td>50 products, 37 columns</td><td>Fifty to a page here, and the product name moves to the Link Text column.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a category to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a category</h3>
-        <p>Any software category.</p>
+        <p>Any of Capterra&rsquo;s software categories. Sort or filter it on the page first if you want; the extension reads what is showing.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Twenty-five products a page: position, name and link.</p>
+        <p>Twenty-five products and 39 columns. Most of the 39 are labels (&ldquo;Overall&rdquo;, &ldquo;Ease of Use&rdquo;, &ldquo;Visit Website&rdquo;) that repeat on every row.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. In our test: three pages, 125 products.</p>
+        <h3>Keep the columns in the table above</h3>
+        <p>Click a header to leave a column out. Rename the ones you keep: the product name, the five ratings, the description.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>For page two, open it yourself</h3>
+        <p>Start crawling stopped after page one in our run (see below). Go to page 2 in the browser, click the icon again, and export each page.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a product&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Ratings, prices and reviews are on each product&rsquo;s page, not in this read. Drill-down can open each one and add what is there; try it on the three free rows first.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Link column opens each product&rsquo;s Capterra page. On Zoho CRM it found 14 fields: the product <b>Name</b>, a longer <b>Description</b>, the <b>Rating</b> (4.3) and exact <b>Reviews</b> count (6,996), the <b>Application Category</b>, and three feature scores from reviewers (Case Management 86%, Email Sequences 53%, Data Security 51%).</p>
+      <p>Pricing was not among them. Capterra shows price behind a &ldquo;Get Price&rdquo; or &ldquo;Visit Website&rdquo; button, and the extension does not press buttons for you on a detail page.</p>
+      <p>Since the list already carries the ratings and description, drill-down adds less here than on most sites. Try the three free rows before deciding you need it.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Capterra data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Start crawling stops after page one.</b> In our run it read 25 products and then reported that the next page had no matching list. The cause is in the table above: page two shows 50 products in a different card, so it no longer looks like the list it started with. Open each page and export it separately; the two files share the rating columns.</p>
+      <p><b>The name column is named after a product.</b> The cards have no header row, so the extension builds a name from the page&rsquo;s own markup and the first product. Rename it before you export.</p>
+      <p><b>Half the columns are labels.</b> Text 2 says &ldquo;Overall&rdquo; on every row, Text 3 &ldquo;Ease of Use&rdquo;, Text 9 &ldquo;Visit Website&rdquo;, and Text 13 to 21 list the category&rsquo;s nine features on every product alike. They are safe to drop.</p>
+      <p><b>Review counts differ by a few.</b> The list said 7,010 reviews for Zoho CRM and its own page 6,996 on the same day. Capterra counts them in two places; use one source for a whole sheet.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Capterra</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Capterra scraper?</summary>
-        <p>Yes. Magic Scraper reads Capterra pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on CRM software it found 25 rows and 3 columns on the first page.</p>
+        <summary>Does it get the ratings, or only names?</summary>
+        <p>The ratings too. Each row has the overall rating, the review count, and the four sub-ratings Capterra shows: Ease of Use, Customer Service, Features and Value for Money. For Zoho CRM that was 4.3 from 7,010 reviews, then 4.2, 4.1, 4.3 and 4.3.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Why did crawling stop after 25 products?</summary>
+        <p>Because page two of a Capterra category is built differently from page one: 50 products a page, with the name in another place. Open page 2 in your browser and click the icon again; in our run that gave 50 rows and 37 columns.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Which column is the product name?</summary>
+        <p>On page one, the long one that starts &ldquo;Product Header Upgraded Link&rdquo; and ends with the first product&rsquo;s name. On page two it is Link Text. Double-click the header to rename it.</p>
       </details>
       <details>
-        <summary>What if Capterra shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can it get pricing?</summary>
+        <p>Not from Capterra. The price sits behind a Get Price button on both the list and the product page, and neither gave a price in our run.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/best-free-web-scraper-extensions">Free scraper extensions compared</a> &middot; <a href="/scrape-list-of-urls">One setup over a list of pages</a> &middot; <a href="/lead-generation">Lead lists</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

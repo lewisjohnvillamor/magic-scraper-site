@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Yellow Pages scraper: business names, phones and addresses to Excel, free</title>
-<meta name="description" content="Scrape Yellow Pages search results to Excel or CSV, free: name, phone, street, city, postcode, opening hours and rating. Tested: 90 businesses over 3 pages." />
+<meta name="description" content="Scrape Yellow Pages search results to Excel or CSV, free. Tested 2 December 2026: 30 businesses a page with phone, address, hours and rating; 90 over 3 pages in 38 seconds." />
 <link rel="canonical" href="https://magicscraper.app/yellow-pages-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/yellow-pages-scraper" />
 <meta property="og:title" content="Yellow Pages scraper: business names, phones and addresses to Excel, free" />
-<meta property="og:description" content="Scrape Yellow Pages search results to Excel or CSV, free: name, phone, street, city, postcode, opening hours and rating. Tested: 90 businesses over 3 pages." />
+<meta property="og:description" content="Scrape Yellow Pages search results to Excel or CSV, free. Tested 2 December 2026: 30 businesses a page with phone, address, hours and rating; 90 over 3 pages in 38 seconds." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Yellow Pages scraper?",
+      "name": "Does it get email addresses from Yellow Pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Yellow Pages pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on plumbers in Austin, TX it found 30 rows and 11 columns on the first page."
+        "text": "No. The results page has no emails, and the listing page we opened had none among its 35 fields. You get phone, address, hours and rating from the results, and the description, services and payment methods from each listing with drill-down."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "How many businesses can it collect in one go?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Thirty a page, for as many pages as the search has. We stopped at three pages (90 businesses, 38 seconds) because we set that limit. Crawling pages is free and has no cap."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Why do some rows have no address?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Because Yellow Pages shows none for them. Trades that travel to the customer often list a service area and not a street: 7 of our 30 Austin plumbers did."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Yellow Pages shows me a check?",
+      "name": "Can I keep only the businesses I don’t already have?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Yes, with Pro: Compare with a file takes your CRM export or last month’s list and marks the new rows."
       }
     }
   ]
@@ -110,90 +110,102 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Yellow Pages</i> into a lead list.</h1>
-    <p class="standfirst">Search Yellow Pages for a trade and a town, click the icon, and every business comes out with its phone, address, opening hours and rating in columns of their own. Press Start crawling and it follows every page of results.</p>
+    <p class="standfirst">Search Yellow Pages for a trade and a town, click the icon, and each business is a row: name, phone, street, city, state, ZIP, opening hours, rating and review count. Start crawling follows Next through the result pages.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/yellowpages.mp4" poster="/assets/sites/yellowpages.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading plumbers in Austin, TX on Yellow Pages"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://www.yellowpages.com/search?search_terms=plumber&geo_location_terms=Austin%2C+TX" rel="nofollow noopener" target="_blank">plumbers in Austin, TX</a>: <b>30 rows and 11 columns</b> on the first page; <b>90 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/yellowpages.gif" download="magic-scraper-yellowpages.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading plumbers in Austin on Yellow Pages"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://www.yellowpages.com/search?search_terms=plumber&amp;geo_location_terms=Austin%2C+TX" rel="nofollow noopener" target="_blank">plumbers in Austin, TX</a>. Run again 2 December 2026 with version 2.1.5: <b>30 rows and 11 columns</b> on the first page, <b>90 rows over 3 pages</b> in 38 seconds. <a href="/assets/sites/yellowpages.gif" download="magic-scraper-yellowpages.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Name and the listing&rsquo;s link</li><li>Phone</li><li>Street, City, Region (state) and Postal Code</li><li>Opening Hours</li><li>Rating and the number of Reviews</li></ul></div>
+    <h2>The eleven columns of a Yellow Pages search</h2>
+    <p class="deck">The names are the extension&rsquo;s own. The values are from the Austin plumbers run; where a column was not filled on every row, the count says so.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Name</td><td>The business name</td><td>Clarke Kent Plumbing</td></tr><tr><td>Link</td><td>The listing&rsquo;s own page on Yellow Pages</td><td>yellowpages.com/austin-tx/mip/clarke-kent-plumbing-10674347</td></tr><tr><td>Phone</td><td>The number shown on the result</td><td>(512) 766-0970</td></tr><tr><td>Street</td><td>Street address. Businesses that only list a service area have none</td><td>1408 W Ben White Blvd (23 of 30 rows)</td></tr><tr><td>City</td><td>Town</td><td>Austin</td></tr><tr><td>Region</td><td>State, as two letters</td><td>TX</td></tr><tr><td>Postal Code</td><td>ZIP code</td><td>78704</td></tr><tr><td>Country</td><td>The same on every row of a US search</td><td>US</td></tr><tr><td>Opening Hours</td><td>Days and times in short form</td><td>Mo-Fr 09:00-17:00 (24 of 30 rows)</td></tr><tr><td>Rating</td><td>The Yellow Pages star rating, as a number</td><td>2.87 (12 of 30 rows)</td></tr><tr><td>Reviews</td><td>How many reviews the rating is from</td><td>15 (12 of 30 rows)</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The searches we ran</h2>
+    <p class="deck">Two trades in two cities. The columns were the same on both; how many rows have a street, hours or a rating depends on what the businesses told Yellow Pages.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.yellowpages.com/search?search_terms=plumber&amp;geo_location_terms=Austin%2C+TX" rel="nofollow noopener" target="_blank">Plumbers in Austin, TX</a></td><td>30 rows, 11 columns; 90 rows over 3 pages</td><td>Seven of thirty had no street: plumbers who list a service area instead.</td></tr><tr><td><a href="https://www.yellowpages.com/search?search_terms=dentist&amp;geo_location_terms=Chicago%2C+IL" rel="nofollow noopener" target="_blank">Dentists in Chicago, IL</a></td><td>30 rows, 11 columns</td><td>Every row had a street; 25 had hours and 18 a rating.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a search to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Search Yellow Pages</h3>
-        <p>A trade and a place, as you normally would.</p>
+        <h3>Search as you normally would</h3>
+        <p>A trade and a town on yellowpages.com. Thirty results come back on each page.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
-        <h3>Click the icon</h3>
-        <p>Thirty businesses a page, with the columns named for you.</p>
+        <h3>Click the Magic Scraper icon</h3>
+        <p>The thirty businesses are found and the columns named. The status line says it found a Next button.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. In our test it read three pages, 90 businesses, and stopped at the page limit we set.</p>
+        <h3>Press Start crawling</h3>
+        <p>It clicks Next for you. We set a limit of three pages and it read 90 businesses in 38 seconds; leave the limit off and it goes to the last page.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet.</p>
+        <h3>Drop what you don&rsquo;t need, then export</h3>
+        <p>Click the <b>Country</b> header to leave that column out, since it says US on every row. Then CSV, Excel, JSON, or paste into a new Google Sheet.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a listing&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Email addresses and websites are not on the results page. Drill-down can open each listing and add what its own page shows; free runs it on three rows, so you can see what comes back first. See the <a href="/lead-generation">lead generation guide</a> for keeping only leads you do not have yet.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>The results page has no description, no services and no payment methods. Those are on each listing&rsquo;s page, and drill-down opens every row&rsquo;s link and adds what it finds there as more columns.</p>
+      <p>On the first listing in our run, ARS Rescue Rooter, it found 35 fields. The useful ones: <b>General Info</b> (the business&rsquo;s description), <b>Services/Products</b>, <b>Brands</b>, <b>Payment method</b> (Visa, Amex, Master Card), <b>Categories</b>, the full opening hours (Mon - Sun: Open 24 Hours), the logo and photo addresses, and the rating with its review count (3.5 from 113).</p>
+      <p>There was no email address among them. Yellow Pages does not print one on the listing we opened, so don&rsquo;t expect an email column from this site.</p>
+      <p>Free runs drill-down on three rows, which is enough to see which of those fields you want before buying Pro for the rest.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Yellow Pages data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Blank cells are Yellow Pages&rsquo; blanks.</b> In Austin, 18 of 30 plumbers had no rating and 7 had no street. Those businesses have no reviews or list a service area; nothing was missed.</p>
+      <p><b>Hours come in short form.</b> &ldquo;Mo-Fr 09:00-17:00&rdquo; and &ldquo;Mo-Su&rdquo; are how the page states them to search engines, which is what the extension reads. The spelled-out hours are on the listing&rsquo;s own page.</p>
+      <p><b>The same business can appear in two searches.</b> If you run plumbers and then drain cleaning, expect overlap. With Pro, <a href="/lead-generation">Compare with a file</a> marks the rows you don&rsquo;t already have.</p>
+      <p><b>If a &ldquo;verify you&rsquo;re human&rdquo; page appears,</b> the run stops and hands you the tab. Magic Scraper never tries to get past one.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Yellow Pages</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Yellow Pages scraper?</summary>
-        <p>Yes. Magic Scraper reads Yellow Pages pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on plumbers in Austin, TX it found 30 rows and 11 columns on the first page.</p>
+        <summary>Does it get email addresses from Yellow Pages?</summary>
+        <p>No. The results page has no emails, and the listing page we opened had none among its 35 fields. You get phone, address, hours and rating from the results, and the description, services and payment methods from each listing with drill-down.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>How many businesses can it collect in one go?</summary>
+        <p>Thirty a page, for as many pages as the search has. We stopped at three pages (90 businesses, 38 seconds) because we set that limit. Crawling pages is free and has no cap.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Why do some rows have no address?</summary>
+        <p>Because Yellow Pages shows none for them. Trades that travel to the customer often list a service area and not a street: 7 of our 30 Austin plumbers did.</p>
       </details>
       <details>
-        <summary>What if Yellow Pages shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can I keep only the businesses I don&rsquo;t already have?</summary>
+        <p>Yes, with Pro: Compare with a file takes your CRM export or last month&rsquo;s list and marks the new rows.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/business-directory-scraper">Business directories</a> &middot; <a href="/chamber-of-commerce-directory-scraper">Chamber of commerce lists</a> &middot; <a href="/lead-generation">Lead lists</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

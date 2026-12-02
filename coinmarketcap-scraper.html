@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CoinMarketCap scraper: prices and market caps to Excel, free</title>
-<meta name="description" content="Scrape CoinMarketCap to Excel or CSV, free: rank, name, price, 1h, 24h and 7d change, market cap, volume and circulating supply. Tested: 301 coins over 3 pages." />
+<title>CoinMarketCap scraper: coin prices and market caps to Excel, free</title>
+<meta name="description" content="Scrape CoinMarketCap to Excel or CSV, free. Tested 2 December 2026: 100 coins a page with price, 1h, 24h and 7d change, market cap, volume and supply; 300 over 3 pages. Scroll first: here is why." />
 <link rel="canonical" href="https://magicscraper.app/coinmarketcap-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/coinmarketcap-scraper" />
-<meta property="og:title" content="CoinMarketCap scraper: prices and market caps to Excel, free" />
-<meta property="og:description" content="Scrape CoinMarketCap to Excel or CSV, free: rank, name, price, 1h, 24h and 7d change, market cap, volume and circulating supply. Tested: 301 coins over 3 pages." />
+<meta property="og:title" content="CoinMarketCap scraper: coin prices and market caps to Excel, free" />
+<meta property="og:description" content="Scrape CoinMarketCap to Excel or CSV, free. Tested 2 December 2026: 100 coins a page with price, 1h, 24h and 7d change, market cap, volume and supply; 300 over 3 pages. Scroll first: here is why." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free CoinMarketCap scraper?",
+      "name": "Can it read the exchanges ranking?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads CoinMarketCap pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on the front page it found 101 rows and 14 columns on the first page."
+        "text": "Yes, with one extra click. The first pick on that page is a short list of names; Wrong list? then Another table gives the 100-row table with trading volume, liquidity, weekly visits, markets and coins."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Why are most of my rows half empty?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Because you clicked before scrolling. CoinMarketCap fills in each row only as it approaches the screen. Scroll to the bottom of the page once, then click the icon: in our run that took the complete rows from 25 of 100 to all 100."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Can it read more than the top 100?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Yes. Start crawling follows the Next page button; three pages gave 300 coins in 8 seconds, and there is no cap on pages in the free version."
       }
     },
     {
       "@type": "Question",
-      "name": "What if CoinMarketCap shows me a check?",
+      "name": "Does it work on category pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Yes. The DeFi category gave 100 rows and 13 columns, the same as the front page without Sentiment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track prices over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Pro, a scheduled run reads the page while your browser is open and Compare shows what changed since the last run. For exact historical prices, CoinMarketCap’s own historical data page for each coin is the better source."
       }
     }
   ]
@@ -110,90 +118,105 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>CoinMarketCap</i> into a spreadsheet.</h1>
-    <p class="standfirst">Open CoinMarketCap, click the icon, and the coin table comes out with its own column names: price, changes, market cap, volume and supply. Start crawling follows Next page for the next hundred.</p>
+    <p class="standfirst">Open the ranking, scroll to the bottom once, click the icon, and each coin is a row: rank, name, price, the 1-hour, 24-hour and 7-day change, market cap, volume and circulating supply. Start crawling follows Next page.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/coinmarketcap.mp4" poster="/assets/sites/coinmarketcap.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading the front page on CoinMarketCap"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://coinmarketcap.com/" rel="nofollow noopener" target="_blank">the front page</a>: <b>101 rows and 14 columns</b> on the first page; <b>301 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/coinmarketcap.gif" download="magic-scraper-coinmarketcap.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the CoinMarketCap front page"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://coinmarketcap.com/" rel="nofollow noopener" target="_blank">the front page</a>. Run again 2 December 2026 with version 2.1.5: <b>100 rows and 14 columns</b> on the first page, <b>300 rows over 3 pages</b> in 8 seconds. <a href="/assets/sites/coinmarketcap.gif" download="magic-scraper-coinmarketcap.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>#, Name, and each coin&rsquo;s logo and page link</li><li>Price</li><li>1h %, 24h % and 7d %</li><li>Market Cap and Volume(24h)</li><li>Circulating Supply</li></ul></div>
+    <h2>The fourteen columns of the ranking</h2>
+    <p class="deck">The names are CoinMarketCap&rsquo;s own table headers. The values are Bitcoin&rsquo;s row as it stood when we ran it.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>#</td><td>Rank by market cap</td><td>1</td></tr><tr><td>Name</td><td>Coin name, ticker and the word Buy, run together as the page prints them</td><td>BitcoinBTCBuy</td></tr><tr><td>Name Link</td><td>The coin&rsquo;s own page</td><td>coinmarketcap.com/currencies/bitcoin/</td></tr><tr><td>Name Image</td><td>The coin&rsquo;s logo address</td><td>s2.coinmarketcap.com/static/img/coins/64x64/1.gif</td></tr><tr><td>Price</td><td>Price in US dollars</td><td>$59,794.81</td></tr><tr><td>1h %</td><td>Change in the last hour</td><td>0.04%</td></tr><tr><td>24h %</td><td>Change in the last day</td><td>1.24%</td></tr><tr><td>7d %</td><td>Change in the last week</td><td>1.14%</td></tr><tr><td>Market Cap</td><td>Shortened, as shown</td><td>$1.2T</td></tr><tr><td>Volume(24h)</td><td>Traded in the last day</td><td>$26.84B</td></tr><tr><td>Volume(24h) Link</td><td>The coin&rsquo;s markets page</td><td>coinmarketcap.com/currencies/bitcoin/#markets</td></tr><tr><td>Circulating Supply</td><td>Coins in circulation, with the ticker</td><td>20.11M BTC</td></tr><tr><td>Sentiment</td><td>CoinMarketCap&rsquo;s own label</td><td>Neutral</td></tr><tr><td>7d Price%</td><td>The address of the little 7-day chart image</td><td>s3.coinmarketcap.com/generated/sparklines/&hellip;</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>Which CoinMarketCap pages we ran</h2>
+    <p class="deck">The ranking and a category page read the same way. The exchanges page needs one more click.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://coinmarketcap.com/" rel="nofollow noopener" target="_blank">The front page ranking</a></td><td>100 rows, 14 columns; 300 rows over 3 pages</td><td>Without scrolling first, only the top 25 rows had every column filled.</td></tr><tr><td><a href="https://coinmarketcap.com/" rel="nofollow noopener" target="_blank">The same page, scrolled to the bottom first</a></td><td>100 rows, 14 columns, all filled</td><td>Every one of the 100 rows had all 14 columns.</td></tr><tr><td><a href="https://coinmarketcap.com/view/defi/" rel="nofollow noopener" target="_blank">A category: DeFi tokens</a></td><td>100 rows, 13 columns</td><td>Same columns without Sentiment. The same scrolling rule applies.</td></tr><tr><td><a href="https://coinmarketcap.com/rankings/exchanges/" rel="nofollow noopener" target="_blank">Exchanges by volume</a></td><td>100 rows, 11 columns, after choosing Another table</td><td>The first pick was a 4-column list of names. <b>Wrong list? &rarr; Another table</b> gave the real table: Exchange, Trading volume(24h), Avg. Liquidity, Weekly Visits, # Markets, # Coins and Fiat Supported.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From the ranking to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Open the table</h3>
-        <p>The front page, or any ranking or category page.</p>
+        <h3>Open the ranking or a category</h3>
+        <p>The front page, or any category such as DeFi, AI or Memes.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
-        <h3>Click the icon</h3>
-        <p>The table is read with its own headers; prices load as you look, so give the page a second first.</p>
+        <h3>Scroll to the bottom, then back up</h3>
+        <p>CoinMarketCap only fills in a row when it nears the screen. Rows you have not scrolled past carry a name, link and price and nothing else.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. In our test: three pages, 301 rows, stopped at the limit we set.</p>
+        <h3>Click the icon</h3>
+        <p>One hundred coins, fourteen columns. The status line says it found a Next page button.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>Start crawling, then export</h3>
+        <p>Three pages took 8 seconds in our run. Export to CSV, Excel or JSON, or paste into a new Google Sheet.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a coin&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Prices move every few seconds, so a crawl is a snapshot taken over its own minute or two. The first row on the front page can be CoinMarketCap&rsquo;s own index; remove it with the &times; beside it.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down opens each coin&rsquo;s page and adds its fields as columns. On Bitcoin it found 19, including figures the ranking does not show: <b>FDV</b> ($1.25T), <b>Vol/Mkt Cap (24h)</b> (2.22%), <b>Total supply</b> and <b>Max. supply</b> (21M BTC), <b>Treasury Holdings</b> (1.36M BTC), the CertiK rating (4.9) and the first block explorer.</p>
+      <p>The Website field came out as the words &ldquo;Website; Whitepaper&rdquo;, the labels of two buttons, not the addresses behind them. If you need each project&rsquo;s site, that is one this page does not give cleanly.</p>
+      <p>Free runs drill-down on three coins so you can check the fields first.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about CoinMarketCap data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Scroll before you scrape.</b> This is the one that catches people. In our first run 75 of the 100 rows had only Name, Name Link and Price, because the page had not drawn the rest yet. After scrolling to the bottom, all 100 were complete. On pages two and three of a crawl, check the lower rows the same way.</p>
+      <p><b>The Name column needs a tidy.</b> The page prints name, ticker and a Buy button in one cell, so you get &ldquo;BitcoinBTCBuy&rdquo; and &ldquo;EthereumETHBuy&rdquo;. In Excel, remove the trailing &ldquo;Buy&rdquo; with Find and Replace; the ticker is also in Circulating Supply (&ldquo;20.11M BTC&rdquo;) if you need it on its own.</p>
+      <p><b>Figures are shortened.</b> Market cap comes as $1.2T and volume as $26.84B, the way the table shows them. The coin&rsquo;s own page has the same figures to more places.</p>
+      <p><b>Prices are a snapshot</b> of the moment you clicked. For a price history, see Compare a run with the last one, or put the setup on a schedule (both Pro).</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping CoinMarketCap</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free CoinMarketCap scraper?</summary>
-        <p>Yes. Magic Scraper reads CoinMarketCap pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on the front page it found 101 rows and 14 columns on the first page.</p>
+        <summary>Can it read the exchanges ranking?</summary>
+        <p>Yes, with one extra click. The first pick on that page is a short list of names; Wrong list? then Another table gives the 100-row table with trading volume, liquidity, weekly visits, markets and coins.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Why are most of my rows half empty?</summary>
+        <p>Because you clicked before scrolling. CoinMarketCap fills in each row only as it approaches the screen. Scroll to the bottom of the page once, then click the icon: in our run that took the complete rows from 25 of 100 to all 100.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Can it read more than the top 100?</summary>
+        <p>Yes. Start crawling follows the Next page button; three pages gave 300 coins in 8 seconds, and there is no cap on pages in the free version.</p>
       </details>
       <details>
-        <summary>What if CoinMarketCap shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Does it work on category pages?</summary>
+        <p>Yes. The DeFi category gave 100 rows and 13 columns, the same as the front page without Sentiment.</p>
+      </details>
+      <details>
+        <summary>Can I track prices over time?</summary>
+        <p>With Pro, a scheduled run reads the page while your browser is open and Compare shows what changed since the last run. For exact historical prices, CoinMarketCap&rsquo;s own historical data page for each coin is the better source.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/track-website-price-changes">Tracking price changes</a> &middot; <a href="/scrape-website-to-google-sheets">Straight to Google Sheets</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>
