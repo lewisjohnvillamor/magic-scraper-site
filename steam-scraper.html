@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Steam scraper: games, prices and discounts to Excel, free</title>
-<meta name="description" content="Scrape Steam store search results to Excel or CSV, free: title, link, release date, discount, original and final price. Tested: 50 games." />
+<title>Steam scraper: game search results and prices to Excel, free</title>
+<meta name="description" content="Scrape Steam search results to Excel or CSV, free. Tested 2 December 2026: 50 games a load with title, release date, price, discount and original price; 150 after switching on Infinite scroll. What the review column really holds." />
 <link rel="canonical" href="https://magicscraper.app/steam-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/steam-scraper" />
-<meta property="og:title" content="Steam scraper: games, prices and discounts to Excel, free" />
-<meta property="og:description" content="Scrape Steam store search results to Excel or CSV, free: title, link, release date, discount, original and final price. Tested: 50 games." />
+<meta property="og:title" content="Steam scraper: game search results and prices to Excel, free" />
+<meta property="og:description" content="Scrape Steam search results to Excel or CSV, free. Tested 2 December 2026: 50 games a load with title, release date, price, discount and original price; 150 after switching on Infinite scroll. What the review column really holds." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Steam scraper?",
+      "name": "How do I get more than 50 games?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Steam pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on a search for “strategy” it found 50 rows and 15 columns on the first page."
+        "text": "On the Crawl tab, tick Infinite scroll and press Start crawling. Steam loads fifty more each time the page reaches the bottom; the extension scrolled three times and read 150 in 5 seconds."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Does it get the sale price and the original price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Yes, in separate columns: Discount Final Price is what you pay, Discount Original Price is the price before, and Discount Pct the percentage. The last two are filled only for games on sale."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Can it get the review score, like “Very Positive”?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Not as text. The search page shows it only when you hover, and the extension reads the icon’s address instead: user_reviews_positive.png, for example."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Steam shows me a check?",
+      "name": "Are prices in my currency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "They are in whatever currency Steam shows you, which depends on your region. Ours were US dollars."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
-    <h1>Scrape <i>Steam</i> store results into a spreadsheet.</h1>
-    <p class="standfirst">Search the Steam store, click the icon, and every game comes out with its release date, discount and prices in columns of their own.</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
+    <h1>Scrape <i>Steam</i> search results into a spreadsheet.</h1>
+    <p class="standfirst">Run a search or open Top Sellers or Specials on the Steam store and click the icon. Each game is a row with its title, link, release date, price, and when it is on sale the discount and the original price. Steam&rsquo;s results scroll for ever, and one tick box handles that.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/steam.mp4" poster="/assets/sites/steam.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading a search for &ldquo;strategy&rdquo; on Steam"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://store.steampowered.com/search/?term=strategy" rel="nofollow noopener" target="_blank">a search for &ldquo;strategy&rdquo;</a>: <b>50 rows and 15 columns</b> on the first page. <a href="/assets/sites/steam.gif" download="magic-scraper-steam.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading a Steam search for strategy games"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://store.steampowered.com/search/?term=strategy" rel="nofollow noopener" target="_blank">a search for &ldquo;strategy&rdquo;</a>. Run again 2 December 2026 with version 2.1.5: <b>50 rows and 10 columns</b> there; on Top Sellers, <b>150 rows after 3 loads</b> in 5 seconds with Infinite scroll on. <a href="/assets/sites/steam.gif" download="magic-scraper-steam.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Title, the store link and the capsule image</li><li>Release date</li><li>Discount %, original price and final price</li><li>The review summary image</li><li>Platform icons, as image addresses</li></ul></div>
+    <h2>The columns of a Steam search</h2>
+    <p class="deck">Steam&rsquo;s class names make most of these readable. Values are from the first Top Sellers row in our run.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Title</td><td>The game&rsquo;s name</td><td>Warhammer 40,000: Dawn of War IV</td></tr><tr><td>Link</td><td>Its store page</td><td>store.steampowered.com/app/2272360/Warhammer_40000_Dawn_of_War_IV/</td></tr><tr><td>Date</td><td>Release date</td><td>Dec 3, 2026</td></tr><tr><td>Discount Final Price</td><td>The <b>price you pay now</b>, or the word Free</td><td>$53.99 (49 of 50 rows)</td></tr><tr><td>Discount Pct</td><td>The discount, only when the game is on sale</td><td>-10% (24 of 50 rows)</td></tr><tr><td>Discount Original Price</td><td>The price before the discount, only when on sale</td><td>$59.99 (24 of 50 rows)</td></tr><tr><td>Discount Aria Label</td><td>The same three facts as a sentence</td><td>10% off. $59.99 normally, discounted to $53.99</td></tr><tr><td>Image</td><td>The capsule image&rsquo;s address</td><td>shared.fastly.steamstatic.com/store_item_assets/&hellip;</td></tr><tr><td>Search Review Summary Image</td><td>The address of the thumbs-up or thumbs-down icon. <b>Not the review score</b></td><td>&hellip;/user_reviews_positive.png (46 of 50 rows)</td></tr><tr><td>Platform Img</td><td>The address of the first platform icon. Drop it</td><td>&hellip;/icon_platform_win.svg</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Steam pages we ran</h2>
+    <p class="deck">Every search-style page on the store is the same list underneath.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://store.steampowered.com/search/?filter=topsellers" rel="nofollow noopener" target="_blank">Top Sellers</a></td><td>50 rows, 13 columns; 150 rows after 3 loads</td><td>With Infinite scroll ticked. Without it, Start crawling asks for a Next button, because the page has none.</td></tr><tr><td><a href="https://store.steampowered.com/search/?specials=1" rel="nofollow noopener" target="_blank">Specials</a></td><td>50 rows, 13 columns</td><td>Every row has the discount columns here.</td></tr><tr><td><a href="https://store.steampowered.com/search/?term=strategy" rel="nofollow noopener" target="_blank">A search for &ldquo;strategy&rdquo;</a></td><td>50 rows, 10 columns</td><td>Fewer columns because few results were on sale: 10 of 50 had a discount.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a search to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Search the store</h3>
-        <p>Any search or filter.</p>
+        <h3>Search or filter on the store</h3>
+        <p>A term, a tag, a price ceiling, Specials only: set it up with Steam&rsquo;s own filters. The extension reads the list they leave.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>The first fifty results, read in one go.</p>
+        <p>The first fifty results.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>More results</h3>
-        <p>Steam loads more as you scroll; Infinite scroll in the Crawl tab is built for lists like this, though our test read the first fifty.</p>
+        <h3>Tick Infinite scroll, then Start crawling</h3>
+        <p>On the Crawl tab. Steam has no Next button; it adds fifty more each time the page reaches the bottom. With the box ticked the extension scrolls for you: 150 games in 5 seconds. Set the page limit, because a broad search keeps going for a very long time.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <p>CSV, Excel, JSON or a Google Sheet. Keep Discount Final Price as your price column.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a game&rsquo;s own page adds: little, without picking</h2>
     <div class="claim">
-      <p>Prices are in the currency Steam shows you. The review summary comes as an image address rather than words.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Link column opened the first game&rsquo;s page and came back with 5 fields: the page title, the heading, the store <b>description</b>, the main image and the address. Developer, publisher, tags and review counts are on that page, but they did not come out as fields at the first read.</p>
+      <p>The preview offered seven areas of the page to read from, and the one we report here is the default, the whole page. Choosing a narrower area in the drill-down preview may bring out more; we did not go through them for this guide.</p>
+      <p>If the store description for each game is what you are after, the three free rows will show it.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Steam data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>The review column is a picture, not a score.</b> On the store, hovering the thumb shows a summary such as &ldquo;Very Positive&rdquo;. That text lives in a tooltip the extension does not read, so what you get is the icon&rsquo;s address. Its file name gives the gist: ours ended user_reviews_positive.png.</p>
+      <p><b>Prices follow your store region.</b> We saw US dollars. Steam shows prices for the country it thinks you are in, and that is what will be in your file.</p>
+      <p><b>Free and unreleased games.</b> A free game has &ldquo;Free&rdquo; where the price goes. One of fifty Top Sellers had no price at all.</p>
+      <p><b>Ticking Infinite scroll is needed here.</b> Without it, Start crawling stops with &ldquo;Click Locate Next button first, or enable Infinite scroll&rdquo;.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Steam</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Steam scraper?</summary>
-        <p>Yes. Magic Scraper reads Steam pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on a search for &ldquo;strategy&rdquo; it found 50 rows and 15 columns on the first page.</p>
+        <summary>How do I get more than 50 games?</summary>
+        <p>On the Crawl tab, tick Infinite scroll and press Start crawling. Steam loads fifty more each time the page reaches the bottom; the extension scrolled three times and read 150 in 5 seconds.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Does it get the sale price and the original price?</summary>
+        <p>Yes, in separate columns: Discount Final Price is what you pay, Discount Original Price is the price before, and Discount Pct the percentage. The last two are filled only for games on sale.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Can it get the review score, like &ldquo;Very Positive&rdquo;?</summary>
+        <p>Not as text. The search page shows it only when you hover, and the extension reads the icon&rsquo;s address instead: user_reviews_positive.png, for example.</p>
       </details>
       <details>
-        <summary>What if Steam shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Are prices in my currency?</summary>
+        <p>They are in whatever currency Steam shows you, which depends on your region. Ours were US dollars.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/track-website-price-changes">Tracking price changes</a> &middot; <a href="/scraper-only-scrapes-first-page">When only the first page comes out</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

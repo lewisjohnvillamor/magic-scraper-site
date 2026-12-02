@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>We Work Remotely scraper: remote jobs to Excel, free</title>
-<meta name="description" content="Scrape We Work Remotely job lists to Excel or CSV, free: job title, company, headquarters, category, date posted and links. Tested: 18 jobs." />
+<title>We Work Remotely scraper: remote job listings to Excel, free</title>
+<meta name="description" content="Scrape We Work Remotely to Excel or CSV, free. Tested 2 December 2026: 311 full-stack jobs from one category page with title, company, headquarters, job type and region; 206 from the home page with their section." />
 <link rel="canonical" href="https://magicscraper.app/we-work-remotely-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/we-work-remotely-scraper" />
-<meta property="og:title" content="We Work Remotely scraper: remote jobs to Excel, free" />
-<meta property="og:description" content="Scrape We Work Remotely job lists to Excel or CSV, free: job title, company, headquarters, category, date posted and links. Tested: 18 jobs." />
+<meta property="og:title" content="We Work Remotely scraper: remote job listings to Excel, free" />
+<meta property="og:description" content="Scrape We Work Remotely to Excel or CSV, free. Tested 2 December 2026: 311 full-stack jobs from one category page with title, company, headquarters, job type and region; 206 from the home page with their section." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free We Work Remotely scraper?",
+      "name": "How many jobs does it get from one page?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads We Work Remotely pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on remote design jobs it found 18 rows and 17 columns on the first page."
+        "text": "All that the page lists. Full-stack programming gave 311 rows in one click and design gave 40. The home page gave 206 across every category, with a Section column saying which."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Why didn’t the search page work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "The extension picked the page’s filter menus first, and the job results were not in the next four lists it offered. Category pages hold the same jobs and read correctly, so start from one of those."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Can it open each job for the full description?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "We could not confirm it. Drill-down on the company profile links met the site’s “Just a moment…” check on the first page and stopped, as it is meant to."
       }
     },
     {
       "@type": "Question",
-      "name": "What if We Work Remotely shows me a check?",
+      "name": "Can I be told when new jobs appear?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "With Pro you can run the same category again later and Compare with the last run: the new listings are marked. A schedule does that while your browser is open."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>We Work Remotely</i> jobs into a spreadsheet.</h1>
-    <p class="standfirst">Open a We Work Remotely category, click the icon, and every job comes out with its company, headquarters, category, date and links.</p>
+    <p class="standfirst">Open a job category and click the icon. Every listing on the page is a row: title, company, where the company is based, contract type, the region it hires in, how long ago it was posted and the link to the job. A category page holds its whole list, so there is nothing to page through.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/weworkremotely.mp4" poster="/assets/sites/weworkremotely.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="Magic Scraper reading remote design jobs on We Work Remotely"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://weworkremotely.com/categories/remote-design-jobs" rel="nofollow noopener" target="_blank">remote design jobs</a>: <b>18 rows and 17 columns</b> on the first page. <a href="/assets/sites/weworkremotely.gif" download="magic-scraper-weworkremotely.gif">Download the GIF</a></p>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://weworkremotely.com/categories/remote-design-jobs" rel="nofollow noopener" target="_blank">remote design jobs</a>. Run again 2 December 2026 with version 2.1.5: <b>40 rows and 21 columns</b> there, and <b>311 rows and 20 columns</b> on full-stack programming. <a href="/assets/sites/weworkremotely.gif" download="magic-scraper-weworkremotely.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Job title and the listing link</li><li>Company, its profile link and logo</li><li>Company headquarters</li><li>Category</li><li>How long ago it was posted</li></ul></div>
+    <h2>The columns of a We Work Remotely category</h2>
+    <p class="deck">Most of these are the site&rsquo;s own class names, which happen to be readable. The values are from the full-stack programming run.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Title</td><td>The job title</td><td>Senior Shopify Developer (Remote + Flexible)</td></tr><tr><td>Company Name</td><td>Who is hiring</td><td>Storetasker</td></tr><tr><td>Company Headquarters</td><td>Where the company is based</td><td>Brooklyn, NY (296 of 311 rows)</td></tr><tr><td>Category</td><td>Contract type</td><td>Contract, or Full-Time</td></tr><tr><td>Category 2</td><td>The listing&rsquo;s second tag: usually where they hire from, sometimes a salary band</td><td>Anywhere in the World; Asia Only; $75,000 - $99,999 USD (285 of 311 rows)</td></tr><tr><td>Date</td><td>Age of the listing, as the site shows it</td><td>3d, 29d (282 of 311 rows)</td></tr><tr><td>Listing Link</td><td>The job&rsquo;s own page</td><td>weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer&hellip;</td></tr><tr><td>Link</td><td>The company&rsquo;s profile on the site</td><td>weworkremotely.com/company/storetasker</td></tr><tr><td>Category (more)</td><td>Further tags when a listing has them</td><td>Filled on 88 of 311 rows</td></tr><tr><td>Link Text and Tooltiptext</td><td>The words &ldquo;View Company Profile&rdquo; on every row. Drop both</td><td>View Company Profile</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The We Work Remotely pages we ran</h2>
+    <p class="deck">Category pages and the home page read well. The search page did not.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://weworkremotely.com/categories/remote-full-stack-programming-jobs" rel="nofollow noopener" target="_blank">Full-stack programming jobs</a></td><td>311 rows, 20 columns</td><td>The whole category on one page. One row was an advert, with only Company Name filled.</td></tr><tr><td><a href="https://weworkremotely.com/categories/remote-design-jobs" rel="nofollow noopener" target="_blank">Design jobs</a></td><td>40 rows, 21 columns</td><td>Boosted listings are marked: Category says Boosted and a Text column says &ldquo;Boosted listing&rdquo;.</td></tr><tr><td><a href="https://weworkremotely.com/" rel="nofollow noopener" target="_blank">The home page</a></td><td>206 rows, 12 columns</td><td>Adds a <b>Section</b> column naming the category each job sits under, so one export covers every category&rsquo;s latest jobs.</td></tr><tr><td><a href="https://weworkremotely.com/remote-jobs/search?term=python" rel="nofollow noopener" target="_blank">Search results for &ldquo;python&rdquo;</a></td><td>Not read</td><td>The extension picked the filter menus (countries, salary ranges), and the jobs were not among the next four lists either. Use a category page.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a category to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Open a category</h3>
-        <p>Design, programming, marketing or any other.</p>
+        <h3>Open a category, not a search</h3>
+        <p>Programming, design, marketing, customer support and so on. Category pages list every open job; the search page did not read in our run.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Every job on the page, one per row.</p>
+        <p>All the listings at once: 311 on full-stack programming. No Next button, because there are no further pages.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Tidy it</h3>
-        <p>Leave out the logo columns with a click on their headers.</p>
+        <h3>Drop the filler columns</h3>
+        <p>Link Text, Tooltiptext and the Image columns say the same thing on every row. Click their headers to leave them out.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <p>CSV, Excel or JSON, or paste into a new Google Sheet. Sort by Company Name to see who is hiring most.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>Drill-down stops at a check here</h2>
     <div class="claim">
-      <p>Salary and the full description are on each job&rsquo;s page. Drill-down can open each one; free runs it on three rows.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>We pointed drill-down at the company profile links. The first profile page did not load as a profile: We Work Remotely showed its &ldquo;Just a moment&hellip;&rdquo; check, the page that asks a browser to prove it is a person. The extension read the page title and stopped.</p>
+      <p>That is the intended behaviour. Magic Scraper does not try to get past a check; it stops and hands you the tab.</p>
+      <p>So treat this site as a list scrape: the category page already has the title, company, location, type and link, which is what a job tracker needs.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about We Work Remotely data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Dates are relative.</b> &ldquo;3d&rdquo; means three days before you ran it, and 29 of our 311 rows had no date at all. Add a column with today&rsquo;s date after you export if you plan to compare runs.</p>
+      <p><b>Adverts ride along.</b> One row in the full-stack run was a promoted company with a tagline where the headquarters should be and a tracking link in a column named Listing Ad Url. Remove it with the &times; on its row.</p>
+      <p><b>Boosted listings repeat near the top.</b> On design jobs the first rows were boosted ones, marked as such. Sort or filter on that column if you want only organic order.</p>
+      <p><b>Region and salary share a column.</b> Category 2 says &ldquo;Anywhere in the World&rdquo; on one row, &ldquo;Asia Only&rdquo; on another and &ldquo;$75,000 - $99,999 USD&rdquo; on a third, because listings carry their tags in different orders. Filter on the text you are after.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping We Work Remotely</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free We Work Remotely scraper?</summary>
-        <p>Yes. Magic Scraper reads We Work Remotely pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on remote design jobs it found 18 rows and 17 columns on the first page.</p>
+        <summary>How many jobs does it get from one page?</summary>
+        <p>All that the page lists. Full-stack programming gave 311 rows in one click and design gave 40. The home page gave 206 across every category, with a Section column saying which.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Why didn&rsquo;t the search page work?</summary>
+        <p>The extension picked the page&rsquo;s filter menus first, and the job results were not in the next four lists it offered. Category pages hold the same jobs and read correctly, so start from one of those.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Can it open each job for the full description?</summary>
+        <p>We could not confirm it. Drill-down on the company profile links met the site&rsquo;s &ldquo;Just a moment&hellip;&rdquo; check on the first page and stopped, as it is meant to.</p>
       </details>
       <details>
-        <summary>What if We Work Remotely shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can I be told when new jobs appear?</summary>
+        <p>With Pro you can run the same category again later and Compare with the last run: the new listings are marked. A schedule does that while your browser is open.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/scraper-not-working-on-this-site">When a site shows a check</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

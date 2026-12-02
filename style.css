@@ -809,3 +809,18 @@ pre.code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   .plan.seen .ico { animation: jiggle .55s ease-in-out calc(var(--n, 0) * 70ms) both; }
   .plan li:hover .ico { animation: jiggle-hover .55s ease-in-out; }
 }
+
+/* Site guides: three-column tables of columns and pages. Long values (web
+   addresses, class-like column names) wrap inside their cell on any width,
+   so the table never pushes the page sideways. */
+table.compare.cols { table-layout: fixed; }
+table.compare.cols th, table.compare.cols td { overflow-wrap: anywhere; }
+table.compare.cols thead td, table.compare.cols tbody td:first-child { width: 27%; }
+table.compare.cols thead th:nth-child(2) { width: 40%; }
+table.compare.cols tbody td:last-child { color: var(--ink-2); }
+@media (max-width: 640px) {
+  table.compare.cols { display: table; font-size: 13px; }
+  table.compare.cols th, table.compare.cols td { padding-right: 9px; }
+  table.compare.cols thead td, table.compare.cols tbody td:first-child { width: 30%; }
+  table.compare.cols thead th:nth-child(2) { width: 38%; }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Rotten Tomatoes scraper: movies and scores to Excel, free</title>
-<meta name="description" content="Scrape Rotten Tomatoes browse pages to Excel or CSV, free: title, link, poster, critics and audience scores. Tested: 87 movies through Load more." />
+<meta name="description" content="Scrape Rotten Tomatoes browse pages to Excel or CSV, free. Tested 2 December 2026: 28 movies a load with title, Tomatometer, audience score and release date; 88 after two presses of Load more. Director, runtime and genre from each film’s page." />
 <link rel="canonical" href="https://magicscraper.app/rotten-tomatoes-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/rotten-tomatoes-scraper" />
 <meta property="og:title" content="Rotten Tomatoes scraper: movies and scores to Excel, free" />
-<meta property="og:description" content="Scrape Rotten Tomatoes browse pages to Excel or CSV, free: title, link, poster, critics and audience scores. Tested: 87 movies through Load more." />
+<meta property="og:description" content="Scrape Rotten Tomatoes browse pages to Excel or CSV, free. Tested 2 December 2026: 28 movies a load with title, Tomatometer, audience score and release date; 88 after two presses of Load more. Director, runtime and genre from each film’s page." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Rotten Tomatoes scraper?",
+      "name": "Does it get both the Tomatometer and the audience score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Rotten Tomatoes pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on movies in theaters it found 28 rows and 10 columns on the first page."
+        "text": "Yes, as two columns: Percent is the critics’ score and Percent 2 the audience’s. Titles with no score yet are blank in those columns."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "How does it deal with the Load more button?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Start crawling presses it for you. In our run two presses took the list from 28 to 88 titles in 7 seconds."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "I got 11 rows of image names on the TV page. Why?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "That is the row of streaming-service logos, which the extension picked first. Click Wrong list? then Another table and the 28 shows come up with their scores."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Rotten Tomatoes shows me a check?",
+      "name": "Can I add director, runtime and genre?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Yes, with drill-down on the Link column. Each film’s page gave those plus producer, screenwriter, distributor, language and both release dates. Three rows are free."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
-    <h1>Scrape <i>Rotten Tomatoes</i> into a spreadsheet.</h1>
-    <p class="standfirst">Open a Rotten Tomatoes browse page, click the icon, and every movie comes out with its link, poster and scores. Start crawling presses Load more for you.</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
+    <h1>Scrape <i>Rotten Tomatoes</i> lists into a spreadsheet.</h1>
+    <p class="standfirst">Open a browse page such as Movies in Theaters and click the icon. Each title is a row with its critics&rsquo; score, audience score, release date and link. Start crawling presses Load more for you.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/rottentomatoes.mp4" poster="/assets/sites/rottentomatoes.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="Magic Scraper reading movies in theaters on Rotten Tomatoes"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://www.rottentomatoes.com/browse/movies_in_theaters/" rel="nofollow noopener" target="_blank">movies in theaters</a>: <b>28 rows and 10 columns</b> on the first page; <b>87 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/rottentomatoes.gif" download="magic-scraper-rottentomatoes.gif">Download the GIF</a></p>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://www.rottentomatoes.com/browse/movies_in_theaters" rel="nofollow noopener" target="_blank">movies in theaters</a>. Run again 2 December 2026 with version 2.1.5: <b>28 rows and 10 columns</b> on the first load, <b>88 rows after 3 loads</b> in 7 seconds. <a href="/assets/sites/rottentomatoes.gif" download="magic-scraper-rottentomatoes.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Title, link and poster</li><li>The critics and audience percentages</li><li>Whether a score is fresh, or not in yet</li><li>Some columns arrive with plain names such as Text 2; double-click a header to rename it</li></ul></div>
+    <h2>Which Rotten Tomatoes column is which</h2>
+    <p class="deck">The tiles have no headers, so the title is in a column called Text 3. Values are from the row for Spider-Man: Brand New Day, one of the few that week with both scores.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Text 3</td><td>The <b>title</b></td><td>Spider-Man: Brand New Day</td></tr><tr><td>Link</td><td>The title&rsquo;s page</td><td>rottentomatoes.com/m/&hellip;</td></tr><tr><td>Percent</td><td>The <b>Tomatometer</b>, critics&rsquo; score. Blank when there is none yet</td><td>90% (14 of 28 rows)</td></tr><tr><td>Percent 2</td><td>The <b>audience score</b>. Blank when there is none yet</td><td>97% (4 of 28 rows)</td></tr><tr><td>Text</td><td>The critics&rsquo; badge in words</td><td>Certified fresh score. / Fresh score. / No score yet.</td></tr><tr><td>Text 2</td><td>The audience badge in words</td><td>Certified Fresh audience score. / No audience score yet.</td></tr><tr><td>Text 4</td><td>Release wording and date</td><td>Re-releasing Dec 04, 2026; Opened Dec 01, 2026</td></tr><tr><td>Image</td><td>The poster&rsquo;s image address</td><td>resizing.flixster.com/&hellip;</td></tr><tr><td>Critics Score Empty and Text 5</td><td>Placeholders: two dashes, and the word Watchlist. Drop them</td><td>- -</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Rotten Tomatoes pages we ran</h2>
+    <p class="deck">The in-theaters page read at the first click. Pages with a row of streaming services on top needed Another table.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.rottentomatoes.com/browse/movies_in_theaters" rel="nofollow noopener" target="_blank">Movies in theaters</a></td><td>28 rows, 10 columns; 88 rows after 3 loads</td><td>Start crawling pressed Load more twice.</td></tr><tr><td><a href="https://www.rottentomatoes.com/browse/tv_series_browse/sort:popular" rel="nofollow noopener" target="_blank">Popular TV shows</a></td><td>28 rows, 10 columns, after choosing Another table</td><td>The first pick was a list of 11 streaming-service logos. <b>Wrong list? &rarr; Another table</b> gave the shows, with &ldquo;Latest Episode: Nov 25&rdquo; where movies have a release date.</td></tr><tr><td><a href="https://www.rottentomatoes.com/browse/movies_at_home/sort:popular" rel="nofollow noopener" target="_blank">Popular movies at home</a></td><td>The same 11 logos at the first pick</td><td>This page has the same strip of streaming services above the titles, so start with Another table here too.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a browse page to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a browse page</h3>
-        <p>In theaters, at home, coming soon, or any filter.</p>
+        <p>In theaters, at home, or TV, with any of Rotten Tomatoes&rsquo; filters: genre, rating, Certified Fresh, sort order.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>The movies on screen, one per row.</p>
+        <p>Twenty-eight titles. If you see 11 rows of logos, press <b>Wrong list?</b> then <b>Another table</b>.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Load more</h3>
-        <p>Press <b>Start crawling</b>. It presses Load more and waits for each batch: in our test, three rounds and 87 movies.</p>
+        <h3>Press Start crawling</h3>
+        <p>It finds the Load more button and presses it. Three loads gave 88 titles in 7 seconds; raise the page limit for more.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>Rename and export</h3>
+        <p>Rename Text 3 to Title, Percent to Tomatometer and Percent 2 to Audience. Then CSV, Excel, JSON or a Google Sheet.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a film&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Reviews and full credits are on each movie&rsquo;s page. Drill-down can open each one; free runs it on three rows.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Link column opens each title&rsquo;s page, and this is where Rotten Tomatoes is rich. On the first film it found 32 fields: <b>Genre</b>, <b>Director</b>, <b>Producer</b>, <b>Screenwriter</b>, <b>Distributor</b>, <b>Production Co</b>, <b>Original Language</b>, <b>Release Date (Theaters)</b>, <b>Release Date (Streaming)</b> and <b>Runtime</b> (1h 46m), all under those names.</p>
+      <p>It also read names of people attached to the film with links to their pages, and the trailer&rsquo;s title, length and upload date.</p>
+      <p>For a watchlist or a release calendar that is most of what you would type by hand. Free reads three films; Pro reads the whole list.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Rotten Tomatoes data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>New releases have no scores.</b> On the in-theaters page half the titles had a Tomatometer and only four an audience score, because most had opened that week. The cells are blank and the Text columns say &ldquo;No score yet.&rdquo;</p>
+      <p><b>Scores come with the percent sign,</b> as text. Remove the % in your spreadsheet to sort them as numbers.</p>
+      <p><b>The date column carries a word.</b> &ldquo;Opened Dec 01, 2026&rdquo;, &ldquo;Opens Dec 04, 2026&rdquo;, &ldquo;Re-releasing Dec 03, 2026&rdquo;. Useful, but split the word from the date if you want to sort by date.</p>
+      <p><b>On TV and at-home pages the first pick is wrong.</b> A strip of streaming-service logos comes first. Press Another table once.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Rotten Tomatoes</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Rotten Tomatoes scraper?</summary>
-        <p>Yes. Magic Scraper reads Rotten Tomatoes pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on movies in theaters it found 28 rows and 10 columns on the first page.</p>
+        <summary>Does it get both the Tomatometer and the audience score?</summary>
+        <p>Yes, as two columns: Percent is the critics&rsquo; score and Percent 2 the audience&rsquo;s. Titles with no score yet are blank in those columns.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>How does it deal with the Load more button?</summary>
+        <p>Start crawling presses it for you. In our run two presses took the list from 28 to 88 titles in 7 seconds.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>I got 11 rows of image names on the TV page. Why?</summary>
+        <p>That is the row of streaming-service logos, which the extension picked first. Click Wrong list? then Another table and the 28 shows come up with their scores.</p>
       </details>
       <details>
-        <summary>What if Rotten Tomatoes shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Can I add director, runtime and genre?</summary>
+        <p>Yes, with drill-down on the Link column. Each film&rsquo;s page gave those plus producer, screenwriter, distributor, language and both release dates. Three rows are free.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/steam-scraper">Steam</a> &middot; <a href="/wikipedia-table-scraper">Wikipedia tables</a> &middot; <a href="/scraper-only-scrapes-first-page">When only the first page comes out</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hugging Face scraper: models, downloads and likes to Excel, free</title>
-<meta name="description" content="Scrape the Hugging Face model list to Excel or CSV, free: model name, link, task, downloads, likes and last update. Tested: 60 models over 2 pages." />
+<title>Hugging Face scraper: model, dataset and Space lists to Excel, free</title>
+<meta name="description" content="Scrape Hugging Face model lists to Excel or CSV, free. Tested 2 December 2026: 30 models a page with name, task, size, downloads, likes and last update; datasets and Spaces too. Which column is which." />
 <link rel="canonical" href="https://magicscraper.app/hugging-face-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/hugging-face-scraper" />
-<meta property="og:title" content="Hugging Face scraper: models, downloads and likes to Excel, free" />
-<meta property="og:description" content="Scrape the Hugging Face model list to Excel or CSV, free: model name, link, task, downloads, likes and last update. Tested: 60 models over 2 pages." />
+<meta property="og:title" content="Hugging Face scraper: model, dataset and Space lists to Excel, free" />
+<meta property="og:description" content="Scrape Hugging Face model lists to Excel or CSV, free. Tested 2 December 2026: 30 models a page with name, task, size, downloads, likes and last update; datasets and Spaces too. Which column is which." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Hugging Face scraper?",
+      "name": "Can I export a filtered list, such as text-generation models under an Apache licence?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Hugging Face pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on the models list it found 30 rows and 13 columns on the first page."
+        "text": "Yes. Apply the filters on Hugging Face first, then click the icon: the extension reads whatever the list is showing, 30 models a page."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Which column has the download count?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "Text, together with the likes: “265k 7.19k”. Split it at the space after exporting. For the exact figure, drill-down gave Downloads last month as 264,829 from the model’s own page."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Does it read datasets and Spaces as well?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Yes. Datasets gave 30 rows and 10 columns; Spaces gave 24 rows and 14 columns, including each Space’s description and whether it is running."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Hugging Face shows me a check?",
+      "name": "Why did it stop after two pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "It ran out of page links it could follow after page two. That is a limit we found in this test, not something you did. Open page three in the browser and click the icon again."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
-    <h1>Scrape <i>Hugging Face</i> models into a spreadsheet.</h1>
-    <p class="standfirst">Open the model list, sorted and filtered as you like, click the icon, and every model comes out with its link, task, downloads, likes and last update.</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
+    <h1>Scrape <i>Hugging Face</i> model lists into a spreadsheet.</h1>
+    <p class="standfirst">Open the models, datasets or Spaces list, filter it the way you want, and click the icon. Each entry is a row with its name, link, task, size, downloads and likes, and when it was last updated.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/huggingface.mp4" poster="/assets/sites/huggingface.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading the models list on Hugging Face"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://huggingface.co/models" rel="nofollow noopener" target="_blank">the models list</a>: <b>30 rows and 13 columns</b> on the first page; <b>60 rows over 2 pages</b> with Start crawling. <a href="/assets/sites/huggingface.gif" download="magic-scraper-huggingface.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the Hugging Face models list"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://huggingface.co/models" rel="nofollow noopener" target="_blank">the models list</a>. Run again 2 December 2026 with version 2.1.5: <b>30 rows and 13 columns</b> on the first page, <b>60 rows over 2 pages</b>. <a href="/assets/sites/huggingface.gif" download="magic-scraper-huggingface.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>The model name and its link</li><li>The organisation&rsquo;s avatar</li><li>Task, downloads and likes, as Hugging Face shows them on the card</li><li>When it was last updated</li><li>Some columns arrive with plain names such as Text 2; double-click a header to rename it</li></ul></div>
+    <h2>Which Hugging Face column is which</h2>
+    <p class="deck">The model cards have no header row, so apart from Heading, Link and Date the names are working ones. Values are from the first model listed when we ran it.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Heading</td><td>The model&rsquo;s full name: owner, slash, model</td><td>thinkingmachines/Inkling-2-Mini</td></tr><tr><td>Link</td><td>The model&rsquo;s page</td><td>huggingface.co/thinkingmachines/Inkling-2-Mini</td></tr><tr><td>Text</td><td><b>Downloads and likes</b>, in one cell with a space between</td><td>265k 7.19k</td></tr><tr><td>Text 2</td><td>The <b>task</b></td><td>Image-Text-to-Text (26 of 30 rows)</td></tr><tr><td>Text 4</td><td><b>Model size</b> in parameters, when the card shows it</td><td>26B (19 of 30 rows)</td></tr><tr><td>Date</td><td>Last update, as the page words it</td><td>1 day ago</td></tr><tr><td>Image</td><td>The owner&rsquo;s avatar address</td><td>cdn-avatars.huggingface.co/&hellip;</td></tr><tr><td>Text 3, Text 5, Text 7 to 9</td><td>The dot that separates items on the card. Drop them</td><td>&bull;</td></tr><tr><td>Text 6</td><td>The word Updated on every row. Drop it</td><td>Updated</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Hugging Face lists we ran</h2>
+    <p class="deck">Models, datasets and Spaces are three different cards, so the columns differ.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/models" rel="nofollow noopener" target="_blank">Models</a></td><td>30 rows, 13 columns; 60 rows over 2 pages</td><td>Crawling stopped after the second page; see below.</td></tr><tr><td><a href="https://huggingface.co/datasets" rel="nofollow noopener" target="_blank">Datasets</a></td><td>30 rows, 10 columns</td><td>Heading is the dataset name; Text is downloads and likes (&ldquo;131k 2.59k&rdquo;); Date is the last update.</td></tr><tr><td><a href="https://huggingface.co/spaces" rel="nofollow noopener" target="_blank">Spaces</a></td><td>24 rows, 14 columns</td><td>Heading is the Space&rsquo;s title, Text 7 its one-line description, Text 8 the owner, Text 5 the likes, Text whether it is Running.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a filtered list to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Open the list</h3>
-        <p>Models, datasets or Spaces, with any filter or sort.</p>
+        <h3>Filter first</h3>
+        <p>Pick a task, a library, a licence or a sort order on Hugging Face itself. The extension reads the list as you have set it.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>Thirty a page.</p>
+        <p>Thirty models a page. The status line says it found the page links.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>More pages</h3>
-        <p>Press <b>Start crawling</b>. In our test it read two pages, 60 models, and then found no further Next link.</p>
+        <h3>Split Text into two</h3>
+        <p>After exporting, split the Text column at the space (Excel: Text to Columns) to get downloads and likes as separate columns.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
-        <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <h3>Go further page by page</h3>
+        <p>Start crawling read two pages, 60 models, then stopped. For page three onward, open the page yourself and click the icon again.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a model&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Task, downloads and likes can share one cell, the way the card prints them; split it in your spreadsheet. For complete metadata, Hugging Face&rsquo;s own API is the better tool.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Link column opens each model page. On the first one it found 10 fields: <b>Downloads last month</b> as a full number (264,829, where the list says 265k), and from the model card&rsquo;s own details <b>License</b> (Apache 2.0), <b>Languages</b>, <b>Model provider</b> and <b>Date of release</b>.</p>
+      <p>The card details are written by each model&rsquo;s author, so they vary. One card has a tidy list of licence and languages; the next has a long essay and no list. Run the three free rows on the models you care about and see which fields repeat.</p>
+      <p>The page&rsquo;s description line is dependable, though: &ldquo;Image-Text-to-Text model with 26B parameters&rdquo; came from a field Hugging Face fills in itself.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Hugging Face data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/eventbrite-scraper">Eventbrite</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Crawling stopped at two pages.</b> It followed the page links from 1 to 2, read 60 models, and then found no further link to follow. We set a limit of three and got two. Until that is fixed, open later pages by hand; each one reads in one click.</p>
+      <p><b>Downloads and likes share a cell.</b> &ldquo;265k 7.19k&rdquo; is 265 thousand downloads and 7.19 thousand likes. They are shortened figures; the model&rsquo;s own page has the exact download count.</p>
+      <p><b>Not every card has a task or a size.</b> Task was filled on 26 of 30 models and size on 19. Blank means the author did not set it.</p>
+      <p><b>&ldquo;1 day ago&rdquo; ages quickly.</b> The Date column is relative to when you clicked.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Hugging Face</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Hugging Face scraper?</summary>
-        <p>Yes. Magic Scraper reads Hugging Face pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on the models list it found 30 rows and 13 columns on the first page.</p>
+        <summary>Can I export a filtered list, such as text-generation models under an Apache licence?</summary>
+        <p>Yes. Apply the filters on Hugging Face first, then click the icon: the extension reads whatever the list is showing, 30 models a page.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Which column has the download count?</summary>
+        <p>Text, together with the likes: &ldquo;265k 7.19k&rdquo;. Split it at the space after exporting. For the exact figure, drill-down gave Downloads last month as 264,829 from the model&rsquo;s own page.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Does it read datasets and Spaces as well?</summary>
+        <p>Yes. Datasets gave 30 rows and 10 columns; Spaces gave 24 rows and 14 columns, including each Space&rsquo;s description and whether it is running.</p>
       </details>
       <details>
-        <summary>What if Hugging Face shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>Why did it stop after two pages?</summary>
+        <p>It ran out of page links it could follow after page two. That is a limit we found in this test, not something you did. Open page three in the browser and click the icon again.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/arxiv-scraper">arXiv</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/scrape-list-of-urls">One setup over a list of pages</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

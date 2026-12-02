@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Eventbrite scraper: events, dates and venues to Excel, free</title>
-<meta name="description" content="Scrape Eventbrite search results to Excel or CSV, free: event name, start and end, venue, street, city, postcode, coordinates and link. Tested: 40 events." />
+<meta name="description" content="Scrape Eventbrite city listings to Excel or CSV, free. Tested 2 December 2026: 40 events with name, date, venue, full address and map coordinates; organiser, start time and price from each event’s page." />
 <link rel="canonical" href="https://magicscraper.app/eventbrite-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/eventbrite-scraper" />
 <meta property="og:title" content="Eventbrite scraper: events, dates and venues to Excel, free" />
-<meta property="og:description" content="Scrape Eventbrite search results to Excel or CSV, free: event name, start and end, venue, street, city, postcode, coordinates and link. Tested: 40 events." />
+<meta property="og:description" content="Scrape Eventbrite city listings to Excel or CSV, free. Tested 2 December 2026: 40 events with name, date, venue, full address and map coordinates; organiser, start time and price from each event’s page." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,34 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Eventbrite scraper?",
+      "name": "Does it get the venue address?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Eventbrite pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on events in San Francisco it found 40 rows and 15 columns on the first page."
+        "text": "Yes: venue name, street, city, state, ZIP and country in separate columns, plus latitude and longitude. In New York and San Francisco 32 of 40 events had them; the rest had no fixed venue."
       }
     },
     {
       "@type": "Question",
-      "name": "Did you really test it?",
+      "name": "Can it get the organiser and the ticket price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at."
+        "text": "From each event’s own page, with drill-down. Our first event gave the organiser’s name and profile link, the low and high ticket price with currency, and the start time to the minute."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "It says the site refused the page. What happened?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Eventbrite answered with a 429, its too-many-requests response. It happened to us once. Wait a few minutes and reload; our second attempt worked."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Eventbrite shows me a check?",
+      "name": "How do I get more than 40 events?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A “verify you’re human” check stops the run and hands you the tab. Magic Scraper never tries to get past one."
+        "text": "Use Eventbrite’s own pager to go to the next page and click the icon again. The extension did not find the Next button on city pages in our run, so it will not page through them by itself."
       }
     }
   ]
@@ -110,90 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide &middot; tested 4 November 2026</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Eventbrite</i> events into a spreadsheet.</h1>
-    <p class="standfirst">Open Eventbrite&rsquo;s events for a city, click the icon, and every event comes out with its dates, venue address and coordinates, read from the page&rsquo;s own event data.</p>
+    <p class="standfirst">Open a city&rsquo;s events and click the icon. Each event is a row with clean, named columns: name, description, start and end date, venue, street, city, state, ZIP, and the venue&rsquo;s latitude and longitude. Eventbrite publishes these for search engines, and the extension reads that copy.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. No account.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/eventbrite.mp4" poster="/assets/sites/eventbrite.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
              aria-label="Magic Scraper reading events in San Francisco on Eventbrite"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://www.eventbrite.com/d/ca--san-francisco/events/" rel="nofollow noopener" target="_blank">events in San Francisco</a>: <b>40 rows and 15 columns</b> on the first page. <a href="/assets/sites/eventbrite.gif" download="magic-scraper-eventbrite.gif">Download the GIF</a></p>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://www.eventbrite.com/d/ca--san-francisco/events/" rel="nofollow noopener" target="_blank">events in San Francisco</a>. Run again 2 December 2026 with version 2.1.5: <b>40 rows and 16 columns</b> there, and the same in New York. <a href="/assets/sites/eventbrite.gif" download="magic-scraper-eventbrite.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What comes out</h2>
-    <div class="claim"><ul><li>Name and the event&rsquo;s link</li><li>Start and End dates</li><li>Location, Street, City, Region, Postal Code and Country</li><li>Latitude and Longitude</li><li>Whether it is online or in person, and its image</li></ul></div>
+    <h2>The sixteen columns of an Eventbrite city page</h2>
+    <p class="deck">These names are proper ones, because they come from the event data Eventbrite embeds in the page. Values are from the first New York event in our run.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Name</td><td>The event&rsquo;s title</td><td>9th Annual Wallabout Wonderland Holiday Market</td></tr><tr><td>Description</td><td>The short blurb, when the organiser wrote one</td><td>New location. One epic day. Shop local&hellip; (25 of 40 rows)</td></tr><tr><td>Start</td><td>Start date</td><td>2026-12-05</td></tr><tr><td>End</td><td>End date</td><td>2026-12-05</td></tr><tr><td>Link</td><td>The event&rsquo;s page</td><td>eventbrite.com/e/9th-annual-wallabout-wonderland-holiday-market-tickets-&hellip;</td></tr><tr><td>Location</td><td>The venue&rsquo;s name</td><td>Duggal Greenhouse (32 of 40 rows)</td></tr><tr><td>Street</td><td>Street address</td><td>63 Flushing Avenue</td></tr><tr><td>City</td><td>Town or borough</td><td>Brooklyn</td></tr><tr><td>Region</td><td>State</td><td>NY</td></tr><tr><td>Postal Code</td><td>ZIP code</td><td>11205</td></tr><tr><td>Country</td><td>Country code</td><td>US</td></tr><tr><td>Latitude and Longitude</td><td>The venue&rsquo;s map position, two columns</td><td>40.7026083, -73.9774716</td></tr><tr><td>Event Attendance Mode</td><td>In person or online, in schema.org&rsquo;s wording</td><td>OfflineEventAttendanceMode</td></tr><tr><td>Image</td><td>The event picture&rsquo;s address</td><td>img.evbuc.com/&hellip;</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Eventbrite pages we ran</h2>
+    <p class="deck">Two cities gave the same sixteen columns. The online-events page is a slimmer list.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.eventbrite.com/d/ny--new-york/events/" rel="nofollow noopener" target="_blank">Events in New York</a></td><td>40 rows, 16 columns</td><td>The first attempt was refused by Eventbrite as too many requests; see below. A second attempt later read normally.</td></tr><tr><td><a href="https://www.eventbrite.com/d/ca--san-francisco/events/" rel="nofollow noopener" target="_blank">Events in San Francisco</a></td><td>40 rows, 16 columns</td><td>Venue and address filled on 32 of 40; the other eight had no fixed venue.</td></tr><tr><td><a href="https://www.eventbrite.com/d/online/free--events/" rel="nofollow noopener" target="_blank">Free online events</a></td><td>20 rows, 6 columns</td><td>Name, Description, Start, Image, Link and attendance mode. No venue columns, since there is no venue.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a city page to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Open the events</h3>
-        <p>A city, a category or a search.</p>
+        <h3>Search or browse on Eventbrite</h3>
+        <p>A city, a category, a date range, free or paid: set it up on the site. The address bar will read something like /d/ny--new-york/events/.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>The events are read from the structured data Eventbrite publishes for search engines, so every column is named.</p>
+        <p>Forty events, sixteen columns. The status line says &ldquo;Found JSON-LD Event &times;40&rdquo;, which means it is reading Eventbrite&rsquo;s own structured copy of the list.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>More events</h3>
-        <p>Use Eventbrite&rsquo;s own filters to narrow by date or category, then read again.</p>
+        <h3>For the next page, click through yourself</h3>
+        <p>On city pages the extension did not find a Next button in our run. Go to page 2 with Eventbrite&rsquo;s own pager and click the icon again. On the online-events page it did find &ldquo;Next Page&rdquo;.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON.</p>
+        <p>CSV, Excel, JSON, or paste into a new Google Sheet. The latitude and longitude columns drop straight into a map tool.</p>
       </div>
     </div>
   </section>
 
-  <section id="limits">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What an event&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>Ticket prices are on each event&rsquo;s page, not in this list. Drill-down can open each event and add what its page shows; free runs it on three rows.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>The city page has dates without times, and no organiser or price. Drill-down on the Link column opens each event and adds them. On the first New York event it found 30 fields, including <b>Start</b> and <b>End</b> with the hour and time zone (2026-12-05T12:00:00-05:00), the <b>organiser</b> (Brooklyn Navy Yard, in a column called Name 2) with a link to its Eventbrite profile, <b>Low Price</b> and <b>High Price</b> (0.0 for this free event) with the <b>Currency</b>, ticket <b>Availability</b>, when sales start and end, and the <b>Event Status</b>.</p>
+      <p>That is the difference between a list of what is on and a usable events calendar. Three rows are free; Pro opens them all.</p>
+      <p>Go gently here. Eventbrite refused one of our page loads as too many requests (next section), and a drill-down run opens a page per event. Keep the default pacing, or slow it down in the Crawl tab.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>More site guides</h2>
+  <section id="watch">
+    <h2>What to know about Eventbrite data</h2>
     <div class="claim">
-      <p><a href="/wikipedia-table-scraper">Wikipedia</a> &middot; <a href="/yellow-pages-scraper">Yellow Pages</a> &middot; <a href="/coinmarketcap-scraper">CoinMarketCap</a> &middot; <a href="/yahoo-finance-scraper">Yahoo Finance</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/steam-scraper">Steam</a> &middot; <a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a> &middot; <a href="/hugging-face-scraper">Hugging Face</a> &middot; <a href="/capterra-scraper">Capterra</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/we-work-remotely-scraper">We Work Remotely</a> &middot; <a href="/shopify-store-scraper">Shopify stores</a>. Read by name, with their own columns: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results</a> &middot; <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/pubmed-scraper">PubMed</a> &middot; <a href="/arxiv-scraper">arXiv</a>. All of them: <a href="/site-guides">site guides</a>.</p>
+      <p><b>Eventbrite rate-limits.</b> Our first load of the New York page came back as an HTTP 429, &ldquo;too many requests&rdquo;, and we do not know what set it off. The extension said so in plain words (&ldquo;The site refused this page&rdquo;) and read nothing. We tried once more later and it read all 40. If you see that message, wait a few minutes; do not hammer the page.</p>
+      <p><b>No Next button on city pages.</b> Start crawling asked us to point at the Next button or switch on Infinite scroll. Paging by hand and exporting each page is the dependable way for now.</p>
+      <p><b>Eight of forty had no venue.</b> Events without a fixed place leave Location, Street and the coordinates blank.</p>
+      <p><b>Dates are dates, not times,</b> on the list. A start of 2026-12-05 could be noon or midnight; the event&rsquo;s own page has the hour.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Eventbrite</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Eventbrite scraper?</summary>
-        <p>Yes. Magic Scraper reads Eventbrite pages and exports CSV, Excel or JSON for free, with no account and no row cap. In our test on events in San Francisco it found 40 rows and 15 columns on the first page.</p>
+        <summary>Does it get the venue address?</summary>
+        <p>Yes: venue name, street, city, state, ZIP and country in separate columns, plus latitude and longitude. In New York and San Francisco 32 of 40 events had them; the rest had no fixed venue.</p>
       </details>
       <details>
-        <summary>Did you really test it?</summary>
-        <p>Yes, on 4 November 2026, with the released extension, on the page shown in the clip. Sites change; if yours does not come out right, tell us and it gets looked at.</p>
+        <summary>Can it get the organiser and the ticket price?</summary>
+        <p>From each event&rsquo;s own page, with drill-down. Our first event gave the organiser&rsquo;s name and profile link, the low and high ticket price with currency, and the start time to the minute.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>It says the site refused the page. What happened?</summary>
+        <p>Eventbrite answered with a 429, its too-many-requests response. It happened to us once. Wait a few minutes and reload; our second attempt worked.</p>
       </details>
       <details>
-        <summary>What if Eventbrite shows me a check?</summary>
-        <p>A &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab. Magic Scraper never tries to get past one.</p>
+        <summary>How do I get more than 40 events?</summary>
+        <p>Use Eventbrite&rsquo;s own pager to go to the next page and click the icon again. The extension did not find the Next button on city pages in our run, so it will not page through them by itself.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/trade-show-exhibitor-list">Trade show exhibitor lists</a> &middot; <a href="/list-of-businesses-in-an-area">Businesses in an area</a> &middot; <a href="/web-scraper-blocked-captcha">When a site says no</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>
