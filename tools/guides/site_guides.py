@@ -33,10 +33,10 @@ def e(s):
     return html.escape(s, quote=False)
 
 
-def columns_table(site):
+def columns_table(site, key='columns'):
     rows = ''.join(
         '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (c, w, x)
-        for c, w, x in site['columns'])
+        for c, w, x in site[key])
     return ('<table class="compare cols">'
             '<thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead>'
             '<tbody>%s</tbody></table>' % rows)
@@ -81,6 +81,24 @@ def faq_json(site):
     }, indent=2, ensure_ascii=False)
 
 
+def stage(site):
+    """The clip with its caption; a site with no clip has the run as a plain line."""
+    if site.get('clip'):
+        return '''    <div class="stage">
+      <video src="/assets/sites/%(clip)s.mp4" poster="/assets/sites/%(clip)s.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
+             aria-label="%(clip_label)s"></video>
+      <p class="caption"><span>%(caption)s <a href="/assets/sites/%(clip)s.gif" download="magic-scraper-%(clip)s.gif">Download the GIF</a></span></p>
+    </div>''' % site
+    return '    <p class="aside">%s</p>' % site['caption']
+
+
+def columns2(site):
+    """A second kind of row on the same site (a thread's comments, say)."""
+    if not site.get('columns2'):
+        return ''
+    return '\n    <h3 class="tcap">%s</h3>\n    %s' % (site['columns2_h'], columns_table(site, 'columns2'))
+
+
 def main_html(site):
     related = ' &middot; '.join('<a href="/%s">%s</a>' % (slug, e(name)) for slug, name in site['related'])
     return '''<main id="main">
@@ -94,11 +112,7 @@ def main_html(site):
       <a class="btn btn-quiet" href="%(edge)s" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="%(firefox)s" target="_blank" rel="noopener">Install for Firefox</a>
     </div>
-    <div class="stage">
-      <video src="/assets/sites/%(clip)s.mp4" poster="/assets/sites/%(clip)s.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="%(clip_label)s"></video>
-      <p class="caption"><span>%(caption)s <a href="/assets/sites/%(clip)s.gif" download="magic-scraper-%(clip)s.gif">Download the GIF</a></span></p>
-    </div>
+%(stage)s
   </div>
 </div>
 
@@ -106,7 +120,7 @@ def main_html(site):
   <section id="columns">
     <h2>%(columns_h)s</h2>
     <p class="deck">%(columns_deck)s</p>
-    %(columns_table)s
+    %(columns_table)s%(columns2)s
   </section>
 
   <section id="pages">
@@ -148,7 +162,7 @@ def main_html(site):
 
 </main>''' % dict(
         site, tested=TESTED, chrome=CHROME, edge=EDGE, firefox=FIREFOX,
-        columns_table=columns_table(site), pages_table=pages_table(site), steps=steps(site),
+        columns_table=columns_table(site), columns2=columns2(site), stage=stage(site), pages_table=pages_table(site), steps=steps(site),
         detail=paras(site['detail']), watch=paras(site['watch']), faq=faq_html(site), related=related)
 
 

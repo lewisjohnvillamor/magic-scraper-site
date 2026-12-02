@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PubMed scraper: search results with PMID, DOI and authors to Excel, free</title>
-<meta name="description" content="Scrape PubMed search results to Excel, CSV or JSON, free: PMID, title, authors, journal, year, DOI and free full text, page after page." />
+<meta name="description" content="Scrape PubMed search results to Excel or CSV, free. Tested 2 December 2026: PMID, title, authors, journal, year, DOI and article type for every result; 50 a page with PubMed’s own display setting." />
 <link rel="canonical" href="https://magicscraper.app/pubmed-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/pubmed-scraper" />
 <meta property="og:title" content="PubMed scraper: search results with PMID, DOI and authors to Excel, free" />
-<meta property="og:description" content="Scrape PubMed search results to Excel, CSV or JSON, free: PMID, title, authors, journal, year, DOI and free full text, page after page." />
+<meta property="og:description" content="Scrape PubMed search results to Excel or CSV, free. Tested 2 December 2026: PMID, title, authors, journal, year, DOI and article type for every result; 50 a page with PubMed’s own display setting." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,42 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free PubMed scraper?",
+      "name": "Does it export the DOI and PMID?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads PubMed search results with PMID, authors, journal, year and DOI, follows every page and exports CSV, Excel or JSON for free."
+        "text": "Yes, each in its own column. On a 50-result page, 49 had a DOI and all 50 a PMID."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I get the abstracts?",
+      "name": "Can it get more than ten results?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Drill-down opens each paper’s page and adds what it finds there, including the abstract where the page provides it. Free runs it on three rows; Pro on every row."
+        "text": "Yes. Set PubMed’s Display options to 50, 100 or 200 a page, then press Start crawling to follow Next through the rest."
       }
     },
     {
       "@type": "Question",
-      "name": "How many results can it collect?",
+      "name": "Does it get the abstracts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As many as you page through: it is built for the size of sample a person screens. For a dataset of tens of thousands, use NCBI’s E-utilities."
+        "text": "The results page gives a snippet only. Our attempt to open each article for its abstract met PubMed’s cookie notice in a test browser, so we cannot promise it; PubMed’s own Save button exports abstracts for a whole search."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Do my filters carry over?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if PubMed changes its design?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release."
+        "text": "Yes. The extension reads the results PubMed is showing, so article-type, date and free-full-text filters apply. Our reviews-only search gave Type = Review on every row."
       }
     }
   ]
@@ -118,110 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>PubMed</i> search results into a spreadsheet.</h1>
-    <p class="standfirst">Run a search on PubMed, click the icon, and every paper arrives with its PMID, authors, journal, year and DOI in columns of their own, ready for a reference manager or a screening sheet.</p>
+    <p class="standfirst">Run a search on PubMed, click the icon, and each result is a row with its PMID, title, authors, journal, year, DOI, article type and the snippet PubMed shows. The citation line under each title is split into those columns for you.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. PubMed has been read by name since version 1.22; see <a href="/supported-sites">every site read by name</a>.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/pubmed.mp4" poster="/assets/sites/pubmed.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading a search for asthma on PubMed"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://pubmed.ncbi.nlm.nih.gov/?term=asthma" rel="nofollow noopener" target="_blank">a search for asthma</a>: <b>10 rows</b> on the first page; <b>30 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/pubmed.gif" download="magic-scraper-pubmed.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading a PubMed search for asthma"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://pubmed.ncbi.nlm.nih.gov/?term=asthma" rel="nofollow noopener" target="_blank">a search for asthma</a>. Run again 2 December 2026 with version 2.1.5: <b>10 rows and 10 columns</b> on the first page, <b>30 rows over 3 pages</b> in 11 seconds; <b>50 rows</b> a page with the display set to 50. <a href="/assets/sites/pubmed.gif" download="magic-scraper-pubmed.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What you get</h2>
-    <p class="deck">Columns nobody on the page has are left out.</p>
-    <h3 class="tcap">Each paper</h3>
-    <table class="compare">
-      <thead><tr><td>Column</td><th>What it holds</th></tr></thead>
-      <tbody>
-        <tr><td>PMID</td><td>PubMed&rsquo;s id</td></tr>
-        <tr><td>Title</td><td>The paper&rsquo;s title</td></tr>
-        <tr><td>Authors</td><td>The authors, as listed</td></tr>
-        <tr><td>Journal</td><td>The journal</td></tr>
-        <tr><td>Year</td><td>The year of publication</td></tr>
-        <tr><td>DOI</td><td>The DOI, where the citation has one</td></tr>
-        <tr><td>Type</td><td>Review, clinical trial and so on, where shown</td></tr>
-        <tr><td>Snippet</td><td>The text PubMed shows under the result</td></tr>
-        <tr><td>Free Full Text</td><td>Yes when PubMed marks free full text</td></tr>
-        <tr><td>Link</td><td>The paper&rsquo;s PubMed page</td></tr>
-      </tbody>
-    </table>
+    <h2>The ten columns of a PubMed search</h2>
+    <p class="deck">PubMed is read by name, so the column names are fixed. Values are the first result for &ldquo;asthma&rdquo;.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>PMID</td><td>PubMed&rsquo;s identifier</td><td>26335832</td></tr><tr><td>Title</td><td>The article title</td><td>Asthma: definitions and pathophysiology.</td></tr><tr><td>Authors</td><td>As PubMed lists them: surname and initials</td><td>Mims JW</td></tr><tr><td>Journal</td><td>The journal&rsquo;s abbreviated title</td><td>Int Forum Allergy Rhinol</td></tr><tr><td>Year</td><td>Year of publication</td><td>2015</td></tr><tr><td>DOI</td><td>The DOI, when the citation has one</td><td>10.1002/alr.21609</td></tr><tr><td>Type</td><td>Article type, where PubMed shows it</td><td>Review</td></tr><tr><td>Snippet</td><td>The lines of abstract PubMed prints under the result</td><td>BACKGROUND: Asthma is a common condition due to chronic inflammation&hellip;</td></tr><tr><td>Free Full Text</td><td>Yes when PubMed marks the article free</td><td>Yes on 3 of 10 rows</td></tr><tr><td>Link</td><td>The article&rsquo;s PubMed page</td><td>pubmed.ncbi.nlm.nih.gov/26335832/</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The PubMed searches we ran</h2>
+    <p class="deck">One plain search, and one with a filter and a bigger page.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/?term=asthma" rel="nofollow noopener" target="_blank">A search for &ldquo;asthma&rdquo;</a></td><td>10 rows, 10 columns; 30 rows over 3 pages</td><td>PubMed&rsquo;s default of ten a page.</td></tr><tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/?term=crispr&amp;filter=pubt.review&amp;size=50" rel="nofollow noopener" target="_blank">&ldquo;crispr&rdquo;, reviews only, 50 a page</a></td><td>50 rows, 10 columns</td><td>DOI on 49 of 50, Snippet on 48, Free Full Text on 26.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a search to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Search PubMed</h3>
-        <p>Any search, with any filters you like.</p>
+        <h3>Search and filter on PubMed</h3>
+        <p>Your terms, plus any of the filters down the left: article type, date range, free full text.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
-        <h3>Click the icon</h3>
-        <p>One row per paper. The page&rsquo;s year-by-year chart is not mistaken for the list.</p>
+        <h3>Set the page to 50, 100 or 200</h3>
+        <p>Under Display options. The default is ten a page; a bigger page means fewer pages to crawl.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. It follows <b>Show more results</b> through the search, one page of results at a time.</p>
+        <h3>Click the icon, then Start crawling</h3>
+        <p>It follows Next. Three default pages took 11 seconds in our run.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet. Free, no row cap.</p>
+        <p>CSV, Excel, JSON or a Google Sheet. The PMID and DOI columns are what a reference manager needs to look each paper up.</p>
       </div>
     </div>
   </section>
 
-  <section id="further">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>Drill-down met a cookie notice in our test</h2>
     <div class="claim">
-      <p>Need more than the result line? Drill-down opens each paper&rsquo;s page and adds the fields it describes itself with, such as the full author list, publication date, DOI and, where the page provides it, the abstract. Free runs it on three rows. For thousands of records, NCBI&rsquo;s E-utilities exist for exactly that.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>The search results have a snippet, not the full abstract. We pointed drill-down at the Link column to fetch the abstracts, and the first article page came back as PubMed&rsquo;s &ldquo;Cookies must be enabled&rdquo; notice with nothing else on it.</p>
+      <p>That was in a fresh test browser with no browsing history, where the article page was opened in a background tab. Your own browser, where you already use PubMed, may behave differently; we can only report what we saw. Try the three free rows: if the preview shows an Abstract, it works for you.</p>
+      <p>If it does not, PubMed&rsquo;s own Save button exports the full records, abstracts included, for a whole search. Use the extension for the tidy citation table and PubMed&rsquo;s export for abstracts.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>Other sites read by name</h2>
+  <section id="watch">
+    <h2>What to know about PubMed data</h2>
     <div class="claim">
-      <p><a href="/reddit-scraper">Reddit scraper</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results scraper</a> &middot; <a href="/hacker-news-scraper">Hacker News scraper</a> &middot; <a href="/arxiv-scraper">arXiv scraper</a>. Most other sites need nothing special: the ordinary detection finds the list and names its columns. Choosing a tool? See <a href="/best-free-web-scraper-extensions">the best free web scraper extensions</a>, compared on whether they let you export.</p>
+      <p><b>Ten a page is the default.</b> Change Display options to 50 or more before you start and a 500-result search is ten pages, not fifty.</p>
+      <p><b>Snippet is not the abstract.</b> It is the two or three lines PubMed prints under each result, often cut mid-sentence.</p>
+      <p><b>Journal names are abbreviated,</b> as PubMed prints them: &ldquo;Int Forum Allergy Rhinol&rdquo;, &ldquo;Annu Rev Biophys&rdquo;.</p>
+      <p><b>For systematic reviews, keep a record of the search.</b> Note the query, the filters and the date you ran it alongside the export. PubMed&rsquo;s results change as new papers are indexed.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping PubMed</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free PubMed scraper?</summary>
-        <p>Yes. Magic Scraper reads PubMed search results with PMID, authors, journal, year and DOI, follows every page and exports CSV, Excel or JSON for free.</p>
+        <summary>Does it export the DOI and PMID?</summary>
+        <p>Yes, each in its own column. On a 50-result page, 49 had a DOI and all 50 a PMID.</p>
       </details>
       <details>
-        <summary>Can I get the abstracts?</summary>
-        <p>Drill-down opens each paper&rsquo;s page and adds what it finds there, including the abstract where the page provides it. Free runs it on three rows; Pro on every row.</p>
+        <summary>Can it get more than ten results?</summary>
+        <p>Yes. Set PubMed&rsquo;s Display options to 50, 100 or 200 a page, then press Start crawling to follow Next through the rest.</p>
       </details>
       <details>
-        <summary>How many results can it collect?</summary>
-        <p>As many as you page through: it is built for the size of sample a person screens. For a dataset of tens of thousands, use NCBI&rsquo;s E-utilities.</p>
+        <summary>Does it get the abstracts?</summary>
+        <p>The results page gives a snippet only. Our attempt to open each article for its abstract met PubMed&rsquo;s cookie notice in a test browser, so we cannot promise it; PubMed&rsquo;s own Save button exports abstracts for a whole search.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
-      </details>
-      <details>
-        <summary>What happens if PubMed changes its design?</summary>
-        <p>Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release.</p>
+        <summary>Do my filters carry over?</summary>
+        <p>Yes. The extension reads the results PubMed is showing, so article-type, date and free-full-text filters apply. Our reviews-only search gave Type = Review on every row.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/arxiv-scraper">arXiv</a> &middot; <a href="/scrape-website-to-google-sheets">Straight to Google Sheets</a> &middot; <a href="/copy-table-from-website-to-excel">Any table to Excel</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

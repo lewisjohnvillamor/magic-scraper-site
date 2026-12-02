@@ -131,8 +131,8 @@ extension, not in storage the scraped website can read.
   spreadsheet, both Reddit designs, no API key
 - [Amazon search results scraper](https://magicscraper.app/amazon-search-results-scraper): price,
   rating, review count, sponsored, Prime and ASIN from search results on every Amazon site
-- [Hacker News scraper](https://magicscraper.app/hacker-news-scraper): stories with points,
-  author, exact time and comment count, following More
+- [Hacker News scraper](https://magicscraper.app/hacker-news-scraper): stories with rank, points,
+  exact time and comment count, following More
 - [PubMed scraper](https://magicscraper.app/pubmed-scraper): search results with PMID, authors,
   journal, year and DOI; abstracts by drill-down
 - [arXiv scraper](https://magicscraper.app/arxiv-scraper): listings and search results with every

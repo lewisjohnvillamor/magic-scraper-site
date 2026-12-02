@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Amazon search results scraper: prices, ratings and ASINs to Excel, free</title>
-<meta name="description" content="Scrape Amazon search results to Excel, CSV or JSON, free: title, price, rating, review count, sponsored, Prime and ASIN. Every Amazon country site." />
+<meta name="description" content="Scrape Amazon search results to Excel or CSV, free. Tested 2 December 2026 on amazon.com: price, list price, rating, review count, bought-past-month, ASIN and a clean product link; 54 products over 3 pages in 9 seconds." />
 <link rel="canonical" href="https://magicscraper.app/amazon-search-results-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/amazon-search-results-scraper" />
 <meta property="og:title" content="Amazon search results scraper: prices, ratings and ASINs to Excel, free" />
-<meta property="og:description" content="Scrape Amazon search results to Excel, CSV or JSON, free: title, price, rating, review count, sponsored, Prime and ASIN. Every Amazon country site." />
+<meta property="og:description" content="Scrape Amazon search results to Excel or CSV, free. Tested 2 December 2026 on amazon.com: price, list price, rating, review count, bought-past-month, ASIN and a clean product link; 54 products over 3 pages in 9 seconds." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,50 +26,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Amazon scraper?",
+      "name": "Does it get the ASIN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For search results, yes. Magic Scraper reads each result’s title, price, rating, review count, ASIN and link, follows every page and exports CSV, Excel or JSON for free."
+        "text": "Yes, in its own column, and the Link column is the short product address built from it (amazon.com/dp/B08Z6X4NK3) without the search tracking."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it work on amazon.co.uk, amazon.de and the others?",
+      "name": "Are sponsored results included?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. It recognises the results by how they are built, which is the same in every country."
+        "text": "Yes, and marked. The Sponsored column says Yes or No for each row, so you can filter them out or study them."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it scrape Amazon reviews or product pages?",
+      "name": "Does it work on other Amazon country sites?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by name. It reads search results. Drill-down can open each product’s page and add the fields it finds; check the three free rows before relying on it."
+        "text": "The reader is the same for all of them, but in our test amazon.co.uk refused the test browser’s page with a 503 error while amazon.com read normally. In your own browser, where you already shop, you are much less likely to be turned away."
       }
     },
     {
       "@type": "Question",
-      "name": "What if Amazon asks me to prove I am human?",
+      "name": "Can it scrape reviews or product pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The run stops and hands you the tab. Magic Scraper never tries to get past a check like that."
+        "text": "It is a search-results reader. Drill-down can add each product’s specification table (40 fields on our first product, including model number, UPC and dimensions), but it does not collect reviews."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Can I track prices over time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if Amazon changes its design?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release."
+        "text": "With Pro, run the same search again later and Compare shows which prices changed. ASIN is the column to match on. See tracking price changes."
       }
     }
   ]
@@ -126,113 +118,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Amazon</i> search results into a spreadsheet.</h1>
-    <p class="standfirst">Search Amazon, click the icon, and every result arrives with its price, rating, review count, ASIN and a clean product link in columns of their own, sponsored results marked. It works on every Amazon country site and follows Amazon&rsquo;s own pager.</p>
+    <p class="standfirst">Search Amazon, click the icon, and every result is a row with its price, the struck-through list price, rating, review count, Amazon&rsquo;s &ldquo;bought in past month&rdquo; figure, the ASIN and a product link with the tracking stripped off. Start crawling follows Amazon&rsquo;s own Next.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. Amazon has been read by name since version 1.22; see <a href="/supported-sites">every site read by name</a>.</span>
     </div>
+    <p class="aside">Run 2 December 2026 with version 2.1.5 on <a href="https://www.amazon.com/s?k=mechanical+keyboard" rel="nofollow noopener" target="_blank">a search for &ldquo;mechanical keyboard&rdquo; on amazon.com</a>: <b>16 rows and 11 columns</b> on the first page, <b>54 rows over 3 pages</b> in 9 seconds.</p>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What you get</h2>
-    <p class="deck">Columns nobody on the page has are left out: no coupons today means no empty Coupon column.</p>
-    <h3 class="tcap">Each result</h3>
-    <table class="compare">
-      <thead><tr><td>Column</td><th>What it holds</th></tr></thead>
-      <tbody>
-        <tr><td>Title</td><td>The product title</td></tr>
-        <tr><td>Brand</td><td>The brand, where the card shows one</td></tr>
-        <tr><td>Price</td><td>The price shown</td></tr>
-        <tr><td>List Price</td><td>The struck-through price, if any</td></tr>
-        <tr><td>Coupon</td><td>A coupon on the card</td></tr>
-        <tr><td>Rating</td><td>Average stars</td></tr>
-        <tr><td>Reviews</td><td>The review count</td></tr>
-        <tr><td>Bought Past Month</td><td>Amazon&rsquo;s &ldquo;bought in past month&rdquo; figure</td></tr>
-        <tr><td>Sponsored</td><td>Yes for ads, so you can keep or drop them</td></tr>
-        <tr><td>Prime</td><td>Whether it carries the Prime badge</td></tr>
-        <tr><td>Delivery</td><td>The delivery line</td></tr>
-        <tr><td>ASIN</td><td>Amazon&rsquo;s product id</td></tr>
-        <tr><td>Link</td><td>The product&rsquo;s own address, without the search tracking</td></tr>
-        <tr><td>Image</td><td>The largest image the card offers</td></tr>
-      </tbody>
-    </table>
+    <h2>The columns of an Amazon search</h2>
+    <p class="deck">Amazon is read by name, so the column names are fixed. Values are the first result in our run. Columns nobody on the page has are left out: no result showed a coupon that day, so there was no Coupon column.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Title</td><td>The product title</td><td>Logitech G413 SE Full-Size Mechanical Gaming Keyboard, Black Aluminum</td></tr><tr><td>Price</td><td>The price shown</td><td>$49.99</td></tr><tr><td>List Price</td><td>The struck-through price, when there is one</td><td>$89.99 (10 of 16 rows)</td></tr><tr><td>Rating</td><td>Average stars</td><td>4.5 (15 of 16 rows)</td></tr><tr><td>Reviews</td><td>Number of ratings</td><td>1,706</td></tr><tr><td>Bought Past Month</td><td>Amazon&rsquo;s own sales hint</td><td>3K+ (14 of 16 rows)</td></tr><tr><td>Sponsored</td><td>Yes for an ad, No otherwise</td><td>No</td></tr><tr><td>Delivery</td><td>The delivery line for your address</td><td>FREE delivery Tomorrow, Dec 3</td></tr><tr><td>ASIN</td><td>Amazon&rsquo;s product id</td><td>B08Z6X4NK3</td></tr><tr><td>Link</td><td>The product page, as a short clean address</td><td>amazon.com/dp/B08Z6X4NK3</td></tr><tr><td>Image</td><td>The product picture&rsquo;s address</td><td>m.media-amazon.com/images/I/&hellip;</td></tr><tr><td>Brand, Coupon, Prime</td><td>Three more the reader has, shown only when a result on the page carries one</td><td>Not on this page</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Amazon pages we tried</h2>
+    <p class="deck">amazon.com read and paged. amazon.co.uk turned the test browser away.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.amazon.com/s?k=mechanical+keyboard" rel="nofollow noopener" target="_blank">amazon.com: &ldquo;mechanical keyboard&rdquo;</a></td><td>16 rows, 11 columns; 54 rows over 3 pages</td><td>Next followed automatically; three pages in 9 seconds.</td></tr><tr><td><a href="https://www.amazon.co.uk/s?k=desk+lamp" rel="nofollow noopener" target="_blank">amazon.co.uk: &ldquo;desk lamp&rdquo;</a></td><td>Not read: refused</td><td>Amazon answered with its &ldquo;503 - Service Unavailable&rdquo; page. The extension reported that the site had refused the page.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a search to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Search Amazon</h3>
-        <p>On amazon.com, .co.uk, .de or any other Amazon site, in your own browser.</p>
+        <h3>Search Amazon in your own browser</h3>
+        <p>Add Amazon&rsquo;s filters if you like: brand, price range, star rating, Prime. The extension reads the results they leave.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>The results are read by name: one row per product, sponsored ones marked rather than mixed in unannounced.</p>
+        <p>One row per product. Sponsored results are included and marked Yes in the Sponsored column, so you can keep or drop them.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. It follows Amazon&rsquo;s own Next button to the last page of results.</p>
+        <h3>Press Start crawling</h3>
+        <p>It follows Next: 54 products over three pages in 9 seconds. Set a page limit; a broad search runs to many pages.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet. Free, no row cap.</p>
+        <p>CSV, Excel, JSON or a Google Sheet. The ASIN column is the stable key if you compare runs.</p>
       </div>
     </div>
   </section>
 
-  <section id="further">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>What a product&rsquo;s own page adds</h2>
     <div class="claim">
-      <p>This reads Amazon <b>search results</b>, the list a search shows. It is not a product-page or review scraper. Drill-down can open each product&rsquo;s page from the Link column and add what it finds there; try it on the three free rows to see what comes back before relying on it. If Amazon shows a robot check, the run stops and hands you the tab.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>This guide is about search results, but drill-down on the Link column does open each product page. On the first result it read 40 fields from Amazon&rsquo;s specification tables, under Amazon&rsquo;s own labels: <b>Brand</b>, <b>Manufacturer</b>, <b>Model Number</b> (920-010433), <b>UPC</b> (097855168825), <b>Global Trade Identification Number</b>, <b>Product Dimensions</b>, <b>Item Weight</b> (780 g), and category-specific ones such as <b>Switch Type</b>, <b>Number of Keys</b> and <b>Keyboard Layout</b>.</p>
+      <p>Those labels change with the product category: a keyboard has Switch Type, a lamp will not. Within one search they mostly line up, which is what makes a comparison table possible.</p>
+      <p>It did not bring back reviews, and it is not meant to: this is a search-results reader. Three product pages are free to try.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>Other sites read by name</h2>
+  <section id="watch">
+    <h2>What to know about Amazon data</h2>
     <div class="claim">
-      <p><a href="/reddit-scraper">Reddit scraper</a> &middot; <a href="/hacker-news-scraper">Hacker News scraper</a> &middot; <a href="/pubmed-scraper">PubMed scraper</a> &middot; <a href="/arxiv-scraper">arXiv scraper</a>. Most other sites need nothing special: the ordinary detection finds the list and names its columns. Choosing a tool? See <a href="/best-free-web-scraper-extensions">the best free web scraper extensions</a>, compared on whether they let you export.</p>
+      <p><b>Amazon turns some visits away.</b> One of our two page loads came back as a 503 &ldquo;Service Unavailable&rdquo; page, which is how Amazon often answers a browser it does not trust. The extension said the site had refused the page and read nothing. If Amazon shows you a robot check, the run stops and hands you the tab.</p>
+      <p><b>Price and delivery are for you.</b> Amazon tailors both to the delivery address on your account or your location. Another person running the same search can get different figures.</p>
+      <p><b>Sixteen a page here, more elsewhere.</b> The number of results per page varies with the search and the layout Amazon chooses. Count rows, not pages.</p>
+      <p><b>&ldquo;Bought Past Month&rdquo; is a band,</b> not a count: 1K+, 3K+, 8K+. Two of sixteen results had none.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Amazon search results</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Amazon scraper?</summary>
-        <p>For search results, yes. Magic Scraper reads each result&rsquo;s title, price, rating, review count, ASIN and link, follows every page and exports CSV, Excel or JSON for free.</p>
+        <summary>Does it get the ASIN?</summary>
+        <p>Yes, in its own column, and the Link column is the short product address built from it (amazon.com/dp/B08Z6X4NK3) without the search tracking.</p>
       </details>
       <details>
-        <summary>Does it work on amazon.co.uk, amazon.de and the others?</summary>
-        <p>Yes. It recognises the results by how they are built, which is the same in every country.</p>
+        <summary>Are sponsored results included?</summary>
+        <p>Yes, and marked. The Sponsored column says Yes or No for each row, so you can filter them out or study them.</p>
       </details>
       <details>
-        <summary>Does it scrape Amazon reviews or product pages?</summary>
-        <p>Not by name. It reads search results. Drill-down can open each product&rsquo;s page and add the fields it finds; check the three free rows before relying on it.</p>
+        <summary>Does it work on other Amazon country sites?</summary>
+        <p>The reader is the same for all of them, but in our test amazon.co.uk refused the test browser&rsquo;s page with a 503 error while amazon.com read normally. In your own browser, where you already shop, you are much less likely to be turned away.</p>
       </details>
       <details>
-        <summary>What if Amazon asks me to prove I am human?</summary>
-        <p>The run stops and hands you the tab. Magic Scraper never tries to get past a check like that.</p>
+        <summary>Can it scrape reviews or product pages?</summary>
+        <p>It is a search-results reader. Drill-down can add each product&rsquo;s specification table (40 fields on our first product, including model number, UPC and dimensions), but it does not collect reviews.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
-      </details>
-      <details>
-        <summary>What happens if Amazon changes its design?</summary>
-        <p>Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release.</p>
+        <summary>Can I track prices over time?</summary>
+        <p>With Pro, run the same search again later and Compare shows which prices changed. ASIN is the column to match on. See <a href="/track-website-price-changes">tracking price changes</a>.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/shopify-store-scraper">Shopify stores</a> &middot; <a href="/track-website-price-changes">Tracking price changes</a> &middot; <a href="/web-scraper-blocked-captcha">When a site says no</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>
