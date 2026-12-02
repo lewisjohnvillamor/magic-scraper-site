@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hacker News scraper: stories, points and comments to Excel, free</title>
-<meta name="description" content="Scrape Hacker News to Excel, CSV or JSON, free: rank, title, link, points, author, exact time posted and comment count, page after page." />
+<meta name="description" content="Scrape Hacker News to Excel or CSV, free. Tested 2 December 2026: 30 stories a page with rank, title, site, points, exact posting time and comment count; 90 over 3 pages in 9 seconds." />
 <link rel="canonical" href="https://magicscraper.app/hacker-news-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/hacker-news-scraper" />
 <meta property="og:title" content="Hacker News scraper: stories, points and comments to Excel, free" />
-<meta property="og:description" content="Scrape Hacker News to Excel, CSV or JSON, free: rank, title, link, points, author, exact time posted and comment count, page after page." />
+<meta property="og:description" content="Scrape Hacker News to Excel or CSV, free. Tested 2 December 2026: 30 stories a page with rank, title, site, points, exact posting time and comment count; 90 over 3 pages in 9 seconds." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,42 +26,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Hacker News scraper?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Magic Scraper reads stories with their points, author, time and comment count, follows More and exports CSV, Excel or JSON for free."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Does it get the exact time a story was posted?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Next to “3 hours ago” it keeps the exact date and time Hacker News holds for each story."
+        "text": "Yes. Alongside “4 hours ago” the Posted column has the full timestamp, 2026-12-02T03:49:59 in our example. Hacker News keeps it in the page and the extension reads it."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it scrape the comments?",
+      "name": "How many stories can it collect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Story lists are read by name. A comment page is read the ordinary way, which finds the comments as a list."
+        "text": "Thirty a page, following More: 90 over three pages took 9 seconds. Crawling is free and has no cap."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need an account or an API key?",
+      "name": "Does it scrape the comments on a story?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
+        "text": "Only roughly. A comment page is read as an ordinary list, and each comment arrives as a single cell with the author, date and text run together. The story lists are what the extension reads properly."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens if Hacker News changes its design?",
+      "name": "Why does Ask HN have fewer columns?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release."
+        "text": "An Ask post has no outside link, so there is no Site, and its Link is already the discussion page. That leaves eight columns."
       }
     }
   ]
@@ -118,111 +110,101 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Hacker News</i> into a spreadsheet.</h1>
-    <p class="standfirst">Open the front page, Newest, Ask or Show, click the icon, and every story arrives with its points, author, exact time and comment count, including the line under each title that a plain table reading loses.</p>
+    <p class="standfirst">Open the front page, Newest or Ask, click the icon, and every story is a row with its rank, points, comment count and the exact second it was posted. Hacker News lays each story out over two table rows; the extension has a reader written for that, so the line under the title is not lost.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. Hacker News has been read by name since version 1.22; see <a href="/supported-sites">every site read by name</a>.</span>
     </div>
     <div class="stage">
       <video src="/assets/sites/hackernews.mp4" poster="/assets/sites/hackernews.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Magic Scraper reading the front page on Hacker News"></video>
-      <p class="caption"><b>Tested</b> 4 November 2026 on <a href="https://news.ycombinator.com/" rel="nofollow noopener" target="_blank">the front page</a>: <b>30 rows</b> on the first page; <b>90 rows over 3 pages</b> with Start crawling. <a href="/assets/sites/hackernews.gif" download="magic-scraper-hackernews.gif">Download the GIF</a></p>
+             aria-label="Magic Scraper reading the Hacker News front page"></video>
+      <p class="caption"><span>Clip recorded 4 November 2026 on <a href="https://news.ycombinator.com/" rel="nofollow noopener" target="_blank">the front page</a>. Run again 2 December 2026 with version 2.1.5: <b>30 rows and 10 columns</b> on the first page, <b>90 rows over 3 pages</b> in 9 seconds. <a href="/assets/sites/hackernews.gif" download="magic-scraper-hackernews.gif">Download the GIF</a></span></p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What you get</h2>
-    <p class="deck">Job posts have no points or comments, and their cells stay empty rather than guessed.</p>
-    <h3 class="tcap">Each story</h3>
-    <table class="compare">
-      <thead><tr><td>Column</td><th>What it holds</th></tr></thead>
-      <tbody>
-        <tr><td>Rank</td><td>Its position on the page</td></tr>
-        <tr><td>Title</td><td>The story title</td></tr>
-        <tr><td>Link</td><td>Where it points</td></tr>
-        <tr><td>Site</td><td>The site, as Hacker News shows it</td></tr>
-        <tr><td>Points</td><td>Its points</td></tr>
-        <tr><td>User</td><td>Who posted it</td></tr>
-        <tr><td>Age</td><td>&ldquo;3 hours ago&rdquo;, as shown</td></tr>
-        <tr><td>Posted</td><td>The exact time it was posted</td></tr>
-        <tr><td>Comments</td><td>The comment count</td></tr>
-        <tr><td>Discussion</td><td>The address of its comment page</td></tr>
-        <tr><td>ID</td><td>Its item id</td></tr>
-      </tbody>
-    </table>
+    <h2>The ten columns of a Hacker News list</h2>
+    <p class="deck">Hacker News is one of five sites the extension reads by name, so these column names are fixed. Values are the front page&rsquo;s second story when we ran it.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Rank</td><td>Position on the page</td><td>2</td></tr><tr><td>Title</td><td>The story title</td><td>TinyGo 0.45.0 Released</td></tr><tr><td>Link</td><td>Where the title points</td><td>github.com/tinygo-org/tinygo/releases/tag/v0.45.0</td></tr><tr><td>Site</td><td>The site, as Hacker News shortens it</td><td>github.com/tinygo-org</td></tr><tr><td>Points</td><td>Points when you read it</td><td>108</td></tr><tr><td>Age</td><td>The relative time on the page</td><td>4 hours ago</td></tr><tr><td>Posted</td><td>The <b>exact time</b> it was submitted</td><td>2026-12-02T03:49:59</td></tr><tr><td>Comments</td><td>Number of comments</td><td>13</td></tr><tr><td>Discussion</td><td>The story&rsquo;s comment page</td><td>news.ycombinator.com/item?id=50724771</td></tr><tr><td>ID</td><td>The item id</td><td>50724771</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The Hacker News pages we ran</h2>
+    <p class="deck">The story lists all read by name. A single story&rsquo;s comment page does not.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://news.ycombinator.com/" rel="nofollow noopener" target="_blank">The front page</a></td><td>30 rows, 10 columns; 90 rows over 3 pages</td><td>Every cell filled on all 30.</td></tr><tr><td><a href="https://news.ycombinator.com/newest" rel="nofollow noopener" target="_blank">Newest</a></td><td>30 rows, 10 columns</td><td>The same ten columns.</td></tr><tr><td><a href="https://news.ycombinator.com/ask" rel="nofollow noopener" target="_blank">Ask HN</a></td><td>30 rows, 8 columns</td><td>No Site or Discussion column: an Ask post links to its own comment page, so Link is the discussion.</td></tr><tr><td><a href="https://news.ycombinator.com/item?id=1" rel="nofollow noopener" target="_blank">A story&rsquo;s comment page</a></td><td>3 rows, 3 columns</td><td>Read the ordinary way: each comment came out as one cell holding the author, date and text together.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From the front page to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
         <h3>Open a list</h3>
-        <p>The front page, Newest, Ask HN, Show HN or past front pages.</p>
+        <p>The front page, Newest or Ask HN.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Click the icon</h3>
-        <p>One row per story, with the line of points, author, age and comments under each title read into its own columns.</p>
+        <p>Thirty stories. The status line says it found the More link.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Every page</h3>
-        <p>Press <b>Start crawling</b>. It follows <b>More</b> to the end of the list.</p>
+        <h3>Press Start crawling</h3>
+        <p>It follows More: three pages and 90 stories took 9 seconds. The front page runs out after a few hundred stories; Newest goes back much further.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet. Free, no row cap.</p>
+        <p>CSV, Excel, JSON or a Google Sheet. Sort by Points or Comments to see what the day was about.</p>
       </div>
     </div>
   </section>
 
-  <section id="further">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>Opening every linked article</h2>
     <div class="claim">
-      <p>Story lists are read by name; a single story&rsquo;s comment page is read the ordinary way. For a large historical collection, Hacker News&rsquo;s own API is the better source.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>Drill-down on the Link column opens the article each story points to, which is a different website every time. On the top story it read 37 fields from a company blog post: the article&rsquo;s <b>Title</b>, <b>Author</b>, <b>Publisher</b>, <b>Published</b> and <b>Modified</b> timestamps, its description and lead image, and the figures from tables inside the article.</p>
+      <p>Because every row leads to a different site, the columns will not line up from one story to the next. The fields that came from the page&rsquo;s own publishing data (title, author, published date, description) are the ones most likely to repeat across rows.</p>
+      <p>Pointing drill-down at the Discussion column opens the Hacker News comment page, which is read the ordinary way; see the table above for what that gives.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>Other sites read by name</h2>
+  <section id="watch">
+    <h2>What to know about Hacker News data</h2>
     <div class="claim">
-      <p><a href="/reddit-scraper">Reddit scraper</a> &middot; <a href="/amazon-search-results-scraper">Amazon search results scraper</a> &middot; <a href="/pubmed-scraper">PubMed scraper</a> &middot; <a href="/arxiv-scraper">arXiv scraper</a>. Most other sites need nothing special: the ordinary detection finds the list and names its columns. Choosing a tool? See <a href="/best-free-web-scraper-extensions">the best free web scraper extensions</a>, compared on whether they let you export.</p>
+      <p><b>There was no User column in our run.</b> The page shows who submitted each story, and earlier versions of this guide listed it, but the ten columns that came out on 2 December did not include the submitter.</p>
+      <p><b>Posted has no time zone written on it.</b> &ldquo;2026-12-02T03:49:59&rdquo; is the time Hacker News holds for the story, which is UTC.</p>
+      <p><b>Points and ranks move.</b> A front-page snapshot is true for the minute you took it. For a series, run it on a schedule (Pro) and compare runs.</p>
+      <p><b>Comments are not read by name.</b> A thread comes out as one cell per comment with the author and date at the front of the text. For serious work on comments, Hacker News has an official API.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Hacker News</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Hacker News scraper?</summary>
-        <p>Yes. Magic Scraper reads stories with their points, author, time and comment count, follows More and exports CSV, Excel or JSON for free.</p>
-      </details>
-      <details>
         <summary>Does it get the exact time a story was posted?</summary>
-        <p>Yes. Next to &ldquo;3 hours ago&rdquo; it keeps the exact date and time Hacker News holds for each story.</p>
+        <p>Yes. Alongside &ldquo;4 hours ago&rdquo; the Posted column has the full timestamp, 2026-12-02T03:49:59 in our example. Hacker News keeps it in the page and the extension reads it.</p>
       </details>
       <details>
-        <summary>Does it scrape the comments?</summary>
-        <p>Story lists are read by name. A comment page is read the ordinary way, which finds the comments as a list.</p>
+        <summary>How many stories can it collect?</summary>
+        <p>Thirty a page, following More: 90 over three pages took 9 seconds. Crawling is free and has no cap.</p>
       </details>
       <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
+        <summary>Does it scrape the comments on a story?</summary>
+        <p>Only roughly. A comment page is read as an ordinary list, and each comment arrives as a single cell with the author, date and text run together. The story lists are what the extension reads properly.</p>
       </details>
       <details>
-        <summary>What happens if Hacker News changes its design?</summary>
-        <p>Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release.</p>
+        <summary>Why does Ask HN have fewer columns?</summary>
+        <p>An Ask post has no outside link, so there is no Site, and its Link is already the discussion page. That leaves eight columns.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/reddit-scraper">Reddit</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/dev-to-scraper">DEV</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>

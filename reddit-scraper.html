@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Reddit scraper: posts and comments to Excel or CSV, free</title>
-<meta name="description" content="Scrape Reddit posts and comment threads to Excel, CSV or JSON, free: score, author, time, flair, permalinks and reply depth in columns. No API key, no account." />
+<meta name="description" content="Scrape Reddit posts to Excel or CSV, free. Tested 2 December 2026: 27 posts with title, score, comment count, exact time, flair and permalink from a subreddit’s top page. Signed out, Reddit showed a check on other pages; here is what read and what did not." />
 <link rel="canonical" href="https://magicscraper.app/reddit-scraper" />
 <link rel="icon" href="assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/reddit-scraper" />
 <meta property="og:title" content="Reddit scraper: posts and comments to Excel or CSV, free" />
-<meta property="og:description" content="Scrape Reddit posts and comment threads to Excel, CSV or JSON, free: score, author, time, flair, permalinks and reply depth in columns. No API key, no account." />
+<meta property="og:description" content="Scrape Reddit posts to Excel or CSV, free. Tested 2 December 2026: 27 posts with title, score, comment count, exact time, flair and permalink from a subreddit’s top page. Signed out, Reddit showed a check on other pages; here is what read and what did not." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,18 +26,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is there a free Reddit scraper?",
+      "name": "Does it work without a Reddit account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Magic Scraper reads Reddit posts and comments, follows the pages and exports CSV, Excel or JSON for free, with no API key and no account."
+        "text": "Sometimes. Signed out, one of the four pages we tried read normally (27 posts, 13 columns) and three were stopped by Reddit’s “Prove your humanity” check or a login page. In a browser where you are signed in, Reddit shows you the pages as usual and the extension reads what it shows."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it work on new Reddit and old Reddit?",
+      "name": "What does it do when Reddit shows a check?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both. It recognises posts and comments from how each design builds them. Old Reddit pages through next; the current design loads more as you scroll, which Infinite scroll follows."
+        "text": "It tells you, in the status line, that the site is showing a check, and stops. You answer the check yourself in the tab and open the extension again. It never tries to get past one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it get the exact time of each post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Posted is a full UTC timestamp, such as 2026-12-01T14:08:10Z, not “3 days ago”."
       }
     },
     {
@@ -45,7 +53,7 @@
       "name": "Can it scrape the comments of a thread?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A thread opens on its comments: author, text, score, time, reply depth and the parent comment’s id. The post is one Another table away, under Wrong list?."
+        "text": "The extension has a reader for threads that gives author, text, score, time, reply depth and the parent comment’s id. We could not confirm it in this test, because Reddit showed a check on the thread we opened."
       }
     },
     {
@@ -53,23 +61,7 @@
       "name": "Do I need Reddit API access?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads the page your browser is showing, the way you see it. For very large collections, Reddit’s Data API is the right tool."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need an account or an API key?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if Reddit changes its design?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release."
+        "text": "No. It reads the page your browser is showing. For very large collections, Reddit’s Data API is the right tool."
       }
     }
   ]
@@ -126,127 +118,103 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Site guide</p>
+    <p class="eyebrow">Site guide &middot; tested 2 December 2026</p>
     <h1>Scrape <i>Reddit</i> posts and comments into a spreadsheet.</h1>
-    <p class="standfirst">Open a subreddit, your feed or a thread, click the icon, and every post or comment arrives with its score, author, time and permalink in columns of their own. It works on the current design and on old.reddit.com, with no API key and no account.</p>
+    <p class="standfirst">Open a subreddit or a thread, click the icon, and each post is a row with its score, comment count, the exact time it was posted, flair and permalink. Reddit is strict with visitors who are not signed in, and our test shows where that bites.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome &mdash; free</a>
       <a class="btn btn-quiet" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
       <a class="btn btn-quiet" href="https://addons.mozilla.org/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Install for Firefox</a>
-      <span class="aside">Free exports, no paywall on your data. Reddit has been read by name since version 1.22; see <a href="/supported-sites">every site read by name</a>.</span>
     </div>
+    <p class="aside">Run 2 December 2026 with version 2.1.5, signed out, on <a href="https://www.reddit.com/r/dataisbeautiful/top/?t=week" rel="nofollow noopener" target="_blank">r/dataisbeautiful, top of the week</a>: <b>27 rows and 13 columns</b>. Three other Reddit pages showed a check or a login page and were not read.</p>
   </div>
 </div>
 
 <div class="wrap">
   <section id="columns">
-    <h2>What you get</h2>
-    <p class="deck">Columns nobody on the page has are left out, so a subreddit without flair has no empty Flair column.</p>
-    <h3 class="tcap">Posts</h3>
-    <table class="compare">
-      <thead><tr><td>Column</td><th>What it holds</th></tr></thead>
-      <tbody>
-        <tr><td>Title</td><td>The post title</td></tr>
-        <tr><td>Subreddit</td><td>Where it was posted, as r/name</td></tr>
-        <tr><td>Author</td><td>The username</td></tr>
-        <tr><td>Score</td><td>Its score when you read it</td></tr>
-        <tr><td>Comments</td><td>The comment count</td></tr>
-        <tr><td>Posted</td><td>The exact time, as a date and time</td></tr>
-        <tr><td>Flair</td><td>The post flair, if any</td></tr>
-        <tr><td>Type</td><td>Text, link, image and so on</td></tr>
-        <tr><td>Domain</td><td>The site a link post points to</td></tr>
-        <tr><td>Link</td><td>Where a link post goes</td></tr>
-        <tr><td>Permalink</td><td>The post&rsquo;s own address on Reddit</td></tr>
-        <tr><td>Promoted</td><td>Whether it is an ad</td></tr>
-        <tr><td>NSFW</td><td>Whether it is marked NSFW</td></tr>
-        <tr><td>ID</td><td>Reddit&rsquo;s id for the post</td></tr>
-      </tbody>
-    </table>
-    <h3 class="tcap">Comments, on a thread</h3>
-    <table class="compare">
-      <thead><tr><td>Column</td><th>What it holds</th></tr></thead>
-      <tbody>
-        <tr><td>Author</td><td>The username</td></tr>
-        <tr><td>Text</td><td>The comment</td></tr>
-        <tr><td>Score</td><td>Its score</td></tr>
-        <tr><td>Posted</td><td>The exact time</td></tr>
-        <tr><td>Depth</td><td>How deep the reply sits: 0 for top level</td></tr>
-        <tr><td>Permalink</td><td>The comment&rsquo;s own address</td></tr>
-        <tr><td>ID</td><td>Its id</td></tr>
-        <tr><td>Parent</td><td>The id of the comment it replies to, so the thread can be rebuilt</td></tr>
-      </tbody>
-    </table>
+    <h2>The columns of a Reddit post list</h2>
+    <p class="deck">Reddit is read by name, so the column names are fixed. Values are from one post in the run. Columns nobody on the page has are left out: no post was marked NSFW, so there was no NSFW column.</p>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Title</td><td>The post title</td><td>[OC] Measured height of the 378 US men who told a health survey they were exactly 6 feet tall&hellip;</td></tr><tr><td>Subreddit</td><td>Where it was posted</td><td>r/dataisbeautiful</td></tr><tr><td>Author</td><td>The username</td><td>(a username)</td></tr><tr><td>Score</td><td>Its score when you read it</td><td>4949</td></tr><tr><td>Comments</td><td>The comment count</td><td>1672</td></tr><tr><td>Posted</td><td>The <b>exact time</b>, in UTC</td><td>2026-12-01T14:08:10Z</td></tr><tr><td>Flair</td><td>The post&rsquo;s flair, if it has one</td><td>OC (23 of 27 rows)</td></tr><tr><td>Type</td><td>Text, link or image</td><td>image</td></tr><tr><td>Domain</td><td>The site a link or image comes from</td><td>i.redd.it</td></tr><tr><td>Link</td><td>Where the post points</td><td>i.redd.it/&hellip;.png</td></tr><tr><td>Permalink</td><td>The post&rsquo;s own address on Reddit</td><td>reddit.com/r/dataisbeautiful/comments/1ya47wp/&hellip;</td></tr><tr><td>Promoted</td><td>Yes for an ad</td><td>No on all 27</td></tr><tr><td>ID</td><td>Reddit&rsquo;s id for the post</td><td>t3_1ya47wp</td></tr></tbody></table>
+    <h3 class="tcap">A thread&rsquo;s comments (the reader&rsquo;s design; a check stopped this run)</h3>
+    <table class="compare cols"><thead><tr><td>Column</td><th>What it holds</th><th>From our run</th></tr></thead><tbody><tr><td>Author</td><td>The commenter&rsquo;s username</td><td>&mdash;</td></tr><tr><td>Text</td><td>The comment</td><td>&mdash;</td></tr><tr><td>Score</td><td>Its score</td><td>&mdash;</td></tr><tr><td>Posted</td><td>The exact time</td><td>&mdash;</td></tr><tr><td>Depth</td><td>How deep the reply sits: 0 for top level</td><td>&mdash;</td></tr><tr><td>Permalink</td><td>The comment&rsquo;s own address</td><td>&mdash;</td></tr><tr><td>ID and Parent</td><td>Its id, and the id of the comment it replies to, so the thread can be rebuilt</td><td>&mdash;</td></tr></tbody></table>
+  </section>
+
+  <section id="pages">
+    <h2>The four Reddit pages we tried, signed out</h2>
+    <p class="deck">One read. Three were stopped by Reddit before there was a list to read, and the extension said so each time.</p>
+    <table class="compare cols"><thead><tr><td>Page</td><th>Read</th><th>Note</th></tr></thead><tbody><tr><td><a href="https://www.reddit.com/r/dataisbeautiful/top/?t=week" rel="nofollow noopener" target="_blank">r/dataisbeautiful, top of the week</a></td><td>27 rows, 13 columns</td><td>Read by name, every cell filled apart from Flair.</td></tr><tr><td><a href="https://www.reddit.com/r/AskHistorians/" rel="nofollow noopener" target="_blank">r/AskHistorians, front page</a></td><td>Not read: a check</td><td>Reddit showed &ldquo;Prove your humanity&rdquo;. The extension reported the check and stopped.</td></tr><tr><td><a href="https://www.reddit.com/r/dataisbeautiful/comments/1y65q0m/" rel="nofollow noopener" target="_blank">A thread</a></td><td>Not read: a check</td><td>The same check, so the comment columns above are from the reader&rsquo;s design, not from this run.</td></tr><tr><td><a href="https://old.reddit.com/r/AskHistorians/" rel="nofollow noopener" target="_blank">old.reddit.com</a></td><td>Not read: a login page</td><td>Old Reddit sent the signed-out browser to its login page.</td></tr></tbody></table>
   </section>
 
   <section id="how">
-    <h2>How to do it</h2>
+    <h2>From a subreddit to a spreadsheet</h2>
     <div class="steps">
       <div class="step">
         <span class="n">01</span>
-        <h3>Open the page</h3>
-        <p>A subreddit, your home feed, or a single thread. Signed in or not, as you already are.</p>
+        <h3>Open Reddit as you normally use it</h3>
+        <p>In your own browser, signed in if you have an account. Our signed-out test browser was turned away from three pages in four; a browser Reddit already knows is treated differently.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
-        <h3>Click the icon</h3>
-        <p>Posts come out one per row. On a thread you get the comments first; the post itself is under <b>Wrong list?</b> &rarr; <b>Another table</b>.</p>
+        <h3>Go to a subreddit, a sort, or a thread</h3>
+        <p>Hot, New, Top of the week. Then click the icon: one row per post.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Get more than one screen</h3>
-        <p>On old.reddit.com, press <b>Start crawling</b> and it follows <b>next &rsaquo;</b>. On the current design, tick <b>Infinite scroll</b> in the Crawl tab and it scrolls until no new posts arrive.</p>
+        <h3>If the status line says Reddit is showing a check</h3>
+        <p>Answer it yourself in the tab, then open Magic Scraper again. It will not try to get past the check for you.</p>
       </div>
       <div class="step">
         <span class="n">04</span>
         <h3>Export</h3>
-        <p>CSV, Excel or JSON, or paste into a new Google Sheet. Free, no row cap.</p>
+        <p>CSV, Excel, JSON or a Google Sheet. Posted is a full timestamp, so the sheet sorts by time correctly.</p>
       </div>
     </div>
   </section>
 
-  <section id="further">
-    <h2>Going further, and the limits</h2>
+  <section id="detail">
+    <h2>Getting more than one screen of posts</h2>
     <div class="claim">
-      <p>For research, it suits the sample a person collects while looking: a few subreddits, a few threads. For a dataset of millions, Reddit&rsquo;s own Data API exists for exactly that. Usernames and comments are personal data: ethics boards generally expect usernames replaced and quotations paraphrased, since a quoted comment can be searched back to its author.</p>
-      <p>Whether you may collect from a site is between you and that site: its terms, its robots.txt and data-protection law. Magic Scraper reads only what your browser already shows you, paces itself gently by default, and a &ldquo;verify you&rsquo;re human&rdquo; check stops the run and hands you the tab; it never tries to get past one.</p>
+      <p>In our run, Start crawling found a &ldquo;Next page&rdquo; link on the top-of-the-week page and followed it three times, and each time the page it reached repeated the 27 posts it already had. It stopped and reported that: 27 rows, no more.</p>
+      <p>The current Reddit design adds posts as you scroll down. Scrolling the page yourself until the posts you want are on it, and then clicking the icon, reads everything that has loaded. The Infinite scroll box on the Crawl tab is meant to do that scrolling for you; it was not on offer in this run, because the extension had settled on the Next link instead.</p>
+      <p>For a thread, the comments are the first list and the post itself is one <b>Another table</b> away under <b>Wrong list?</b>. That is how the reader is built; a check stopped us confirming it on 2 December.</p>
     </div>
   </section>
 
-  <section id="more">
-    <h2>Other sites read by name</h2>
+  <section id="watch">
+    <h2>What to know about Reddit data</h2>
     <div class="claim">
-      <p><a href="/amazon-search-results-scraper">Amazon search results scraper</a> &middot; <a href="/hacker-news-scraper">Hacker News scraper</a> &middot; <a href="/pubmed-scraper">PubMed scraper</a> &middot; <a href="/arxiv-scraper">arXiv scraper</a>. Most other sites need nothing special: the ordinary detection finds the list and names its columns. Choosing a tool? See <a href="/best-free-web-scraper-extensions">the best free web scraper extensions</a>, compared on whether they let you export.</p>
+      <p><b>Signed-out visitors get checks.</b> Three of our four pages were refused before any post was shown. That is Reddit&rsquo;s choice about automated-looking browsers, and Magic Scraper respects it: it names the check and stops.</p>
+      <p><b>Scores and comment counts move</b> by the minute on a busy post. Note when you ran it.</p>
+      <p><b>Usernames and comments are personal data.</b> If this is for research, ethics boards generally expect usernames replaced and quotations paraphrased, because a quoted comment can be searched back to its author.</p>
+      <p><b>For a large dataset, use Reddit&rsquo;s Data API.</b> The extension suits the sample a person collects while reading: a few subreddits, a week&rsquo;s top posts.</p>
     </div>
   </section>
 
   <section id="faq">
-    <h2>Reasonable questions</h2>
+    <h2>Questions about scraping Reddit</h2>
     <div class="qa">
       <details>
-        <summary>Is there a free Reddit scraper?</summary>
-        <p>Yes. Magic Scraper reads Reddit posts and comments, follows the pages and exports CSV, Excel or JSON for free, with no API key and no account.</p>
+        <summary>Does it work without a Reddit account?</summary>
+        <p>Sometimes. Signed out, one of the four pages we tried read normally (27 posts, 13 columns) and three were stopped by Reddit&rsquo;s &ldquo;Prove your humanity&rdquo; check or a login page. In a browser where you are signed in, Reddit shows you the pages as usual and the extension reads what it shows.</p>
       </details>
       <details>
-        <summary>Does it work on new Reddit and old Reddit?</summary>
-        <p>Both. It recognises posts and comments from how each design builds them. Old Reddit pages through next; the current design loads more as you scroll, which Infinite scroll follows.</p>
+        <summary>What does it do when Reddit shows a check?</summary>
+        <p>It tells you, in the status line, that the site is showing a check, and stops. You answer the check yourself in the tab and open the extension again. It never tries to get past one.</p>
+      </details>
+      <details>
+        <summary>Does it get the exact time of each post?</summary>
+        <p>Yes. Posted is a full UTC timestamp, such as 2026-12-01T14:08:10Z, not &ldquo;3 days ago&rdquo;.</p>
       </details>
       <details>
         <summary>Can it scrape the comments of a thread?</summary>
-        <p>Yes. A thread opens on its comments: author, text, score, time, reply depth and the parent comment&rsquo;s id. The post is one Another table away, under Wrong list?.</p>
+        <p>The extension has a reader for threads that gives author, text, score, time, reply depth and the parent comment&rsquo;s id. We could not confirm it in this test, because Reddit showed a check on the thread we opened.</p>
       </details>
       <details>
         <summary>Do I need Reddit API access?</summary>
-        <p>No. It reads the page your browser is showing, the way you see it. For very large collections, Reddit&rsquo;s Data API is the right tool.</p>
-      </details>
-      <details>
-        <summary>Do I need an account or an API key?</summary>
-        <p>No. It reads the page you are looking at, in your own browser. Nothing is sent to us; there is no server of ours to send it to.</p>
-      </details>
-      <details>
-        <summary>What happens if Reddit changes its design?</summary>
-        <p>Magic Scraper falls back to reading the page the ordinary way, which usually still finds the list. Tell us and the site reading is updated in the next release.</p>
+        <p>No. It reads the page your browser is showing. For very large collections, Reddit&rsquo;s Data API is the right tool.</p>
       </details>
     </div>
+    <p class="aside">Related: <a href="/hacker-news-scraper">Hacker News</a> &middot; <a href="/web-scraper-blocked-captcha">When a site shows a check</a> &middot; <a href="/stack-overflow-scraper">Stack Overflow</a> &middot; <a href="/site-guides">every site guide</a>. Whether you may collect from a site is between you and that site; see <a href="/is-it-legal-to-scrape-a-business-directory">what the law and the terms say</a>.</p>
   </section>
 
 </div>
