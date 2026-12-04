@@ -194,6 +194,9 @@ extension, not in storage the scraped website can read.
     schema.org JSON-LD and microdata, the two agreeing exactly
   - [Customer reviews](https://magicscraper.app/demo/reviews): a Load more button — 12 on
     load, 48 after three clicks
+  - [Export test](https://magicscraper.app/demo/synthetic_catalog): five rows behind a Load more
+    button with euro prices (1.234,56 €), a comma in a name, an accent and a zero; the correct
+    CSV is at https://magicscraper.app/demo/synthetic_catalog-expected.csv
   - [Warehouse stock](https://magicscraper.app/demo/stock): an ARIA data grid built from divs
     — 30 rows, 6 columns (7 with the product link), no table element on the page
   - [Returns log](https://magicscraper.app/demo/returns): deliberately dirty data — 24 rows,
