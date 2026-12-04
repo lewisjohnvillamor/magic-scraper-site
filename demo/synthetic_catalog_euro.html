@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The five-row export test, with a euro sign in each price</title><meta name="robots" content="noindex, follow"><link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="store.css"><style>
+table.inv{border-collapse:collapse;width:100%;max-width:620px;font-size:16px}
+table.inv caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}
+table.inv th{text-align:left;padding:9px 12px;border-bottom:2px solid #17150f}
+table.inv td{padding:9px 12px;border-bottom:1px solid #e0dbd0}
+table.inv th:last-child,table.inv td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#more{margin:16px 0 0;padding:10px 18px;font:inherit;font-weight:600;border:1px solid #17150f;border-radius:8px;background:#17150f;color:#fff;cursor:pointer}
+#loaded{color:#5d574a;font-size:14px;margin:10px 0 0}
+.practice-notes{max-width:780px;margin:44px 0 56px;padding:24px 28px;background:#fffefb;border:1px solid #e0dbd0;border-radius:12px;color:#2a2720;font-size:15.5px;line-height:1.6}
+.practice-notes .kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#b4491f;margin:0 0 10px}
+.practice-notes h2{font-size:21px;margin:22px 0 6px}.practice-notes h2:first-of-type{margin-top:4px}.practice-notes p{margin:0 0 10px}
+.practice-notes pre{background:#17150f;color:#f3efe6;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5}
+.practice-notes code{font-size:.92em}.practice-notes .cta{margin-top:16px;font-weight:600}
+.practice-notes ul{margin:0 0 10px;padding-left:20px}.practice-notes li{margin:0 0 4px}
+</style></head><body><div class="sandbox"><div class="shell"><span class="tag">Sandbox</span><b>Practice site for Magic Scraper.</b> Five rows behind a Load more button, with the correct export shown below. <a href="index.html">All sandbox pages</a> &middot; <a href="../index.html"><b>Get Magic Scraper free</b></a> &middot; <a href="../privacy.html">Privacy</a></div></div>
+<header class="site"><div class="shell bar"><a class="brand" href="../" title="Magic Scraper home">Magic <b>Scraper</b> <span>Sandbox</span></a><nav><a href="catalogue.html">Catalogue</a><a href="table.html">Trade list</a><a href="reviews.html">Reviews</a><a href="synthetic_catalog_euro.html" aria-current="page">Export test</a></nav></div></header>
+<div class="shell"><p class="crumbs"><a href="index.html">Sandbox</a> / Export test</p><div class="head"><h1>Load more table with a euro sign in each price</h1><p>Five rows in three batches. Prices in euros, written the European way, with the sign.</p></div><table class="inv" id="inventory"><caption>Inventory</caption><thead><tr><th scope="col">SKU</th><th scope="col">Item</th><th scope="col">Price (EUR)</th></tr></thead><tbody></tbody></table><button id="more" type="button">Load more</button><p id="loaded" role="status"></p><script>(function () {
+  var batches = [[["MS-01", "Blue folder", "12,50 €"], ["MS-02", "Tape, small", "1.234,56 €"]], [["MS-03", "Café cup", "9,00 €"], ["MS-04", "Binder", "0,00 €"]], [["MS-05", "Final batch marker", "24,95 €"]]];
+  var body = document.querySelector('#inventory tbody');
+  var more = document.getElementById('more');
+  var loaded = document.getElementById('loaded');
+  var next = 0;
+  function addBatch() {
+    batches[next++].forEach(function (cells) {
+      var tr = body.insertRow();
+      cells.forEach(function (text) { tr.insertCell().textContent = text; });
+    });
+    loaded.textContent = body.rows.length + ' rows loaded';
+    if (next >= batches.length) more.remove();
+  }
+  more.addEventListener('click', addBatch);
+  addBatch();
+})();</script><!-- practice-notes --><aside class="practice-notes" id="practice-notes" aria-label="About this practice page"><p class="kicker">About this practice page</p>
+<h2>The same five rows, with the sign</h2>
+<p>This is the <a href="synthetic_catalog.html">five-row export test</a> with one thing changed: every price cell carries a euro sign, <code>1.234,56 &euro;</code>, the way most shops in Europe print it. The rows, the batches and the button are the same.</p>
+<h2>How to do it</h2>
+<p>Open Magic Scraper on this page, go to <b>Crawl</b> and press <b>Start</b>. It finds the Load more button,
+presses it until there is nothing left to load, and keeps each row once. Then press <b>Export CSV</b>, or the
+arrow beside it for Excel.</p>
+<h2>What you should get</h2>
+<p>Five rows and three columns, every SKU once. The CSV holds the table as the page shows it, euro sign included, with the
+name that contains a comma inside quotes (<a href="synthetic_catalog_euro-expected.csv" download>download this as a file</a>):</p>
+<pre>SKU,Item,Price (EUR)
+MS-01,Blue folder,&quot;12,50 €&quot;
+MS-02,&quot;Tape, small&quot;,&quot;1.234,56 €&quot;
+MS-03,Café cup,&quot;9,00 €&quot;
+MS-04,Binder,&quot;0,00 €&quot;
+MS-05,Final batch marker,&quot;24,95 €&quot;</pre>
+<p>Read as numbers, the prices are these, and the column adds up to <code>1281.01</code>:</p>
+<ul><li><code>12,50 €</code> &rarr; <code>12.50</code></li><li><code>1.234,56 €</code> &rarr; <code>1234.56</code></li><li><code>9,00 €</code> &rarr; <code>9.00</code></li><li><code>0,00 €</code> &rarr; <code>0.00</code></li><li><code>24,95 €</code> &rarr; <code>24.95</code></li></ul>
+<p>If a tool gives you <code>1.23456</code> for the second row, or four rows, or <code>Tape</code> and
+<code>small</code> in two columns, it has failed the case this page is here for.</p>
+<p>The sign is what this page is for. A spreadsheet reads <code>12,50 &euro;</code> as text, and text does not add up. From version 2.1.7, Magic Scraper&rsquo;s Excel file holds each of these prices as a number with the euro sign in the cell&rsquo;s format, so the cell still reads <code>12.50 &euro;</code> and the column sums to <code>1281.01</code>. Earlier versions keep the cell as text.</p>
+<p class="cta">Try it yourself: <a href="../">get Magic Scraper free</a> and open it on this page. The same table without the sign: <a href="synthetic_catalog.html">the five-row export test</a>.</p></aside><!-- /practice-notes --></div></body></html>

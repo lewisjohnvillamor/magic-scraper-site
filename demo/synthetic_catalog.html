@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load more table with euro prices: a five-row export test</title><meta name="description" content="Sandbox table of five rows behind a Load more button, with euro prices written 1.234,56 €, a comma in a name, an accent and a zero. The correct CSV is on the page to compare with."><link rel="canonical" href="https://magicscraper.app/demo/synthetic_catalog"><link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="store.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load more table with European prices: a five-row export test</title><meta name="description" content="Sandbox table of five rows behind a Load more button, with prices written 1.234,56, a comma in a name, an accent and a zero. The correct CSV is on the page to compare with."><link rel="canonical" href="https://magicscraper.app/demo/synthetic_catalog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Magic Scraper">
 <meta property="og:url" content="https://magicscraper.app/demo/synthetic_catalog">
-<meta property="og:title" content="Load more table with euro prices: a five-row export test">
-<meta property="og:description" content="Sandbox table of five rows behind a Load more button, with euro prices written 1.234,56 €, a comma in a name, an accent and a zero. The correct CSV is on the page to compare with.">
+<meta property="og:title" content="Load more table with European prices: a five-row export test">
+<meta property="og:description" content="Sandbox table of five rows behind a Load more button, with prices written 1.234,56, a comma in a name, an accent and a zero. The correct CSV is on the page to compare with.">
 <meta property="og:image" content="https://magicscraper.app/assets/screenshot.png">
-<meta name="twitter:card" content="summary_large_image"><style>
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="store.css"><style>
 table.inv{border-collapse:collapse;width:100%;max-width:620px;font-size:16px}
 table.inv caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}
 table.inv th{text-align:left;padding:9px 12px;border-bottom:2px solid #17150f}
@@ -22,8 +22,8 @@ table.inv th:last-child,table.inv td:last-child{text-align:right;font-variant-nu
 .practice-notes ul{margin:0 0 10px;padding-left:20px}.practice-notes li{margin:0 0 4px}
 </style></head><body><div class="sandbox"><div class="shell"><span class="tag">Sandbox</span><b>Practice site for Magic Scraper.</b> Five rows behind a Load more button, with the correct export shown below. <a href="index.html">All sandbox pages</a> &middot; <a href="../index.html"><b>Get Magic Scraper free</b></a> &middot; <a href="../privacy.html">Privacy</a></div></div>
 <header class="site"><div class="shell bar"><a class="brand" href="../" title="Magic Scraper home">Magic <b>Scraper</b> <span>Sandbox</span></a><nav><a href="catalogue.html">Catalogue</a><a href="table.html">Trade list</a><a href="reviews.html">Reviews</a><a href="synthetic_catalog.html" aria-current="page">Export test</a></nav></div></header>
-<div class="shell"><p class="crumbs"><a href="index.html">Sandbox</a> / Export test</p><div class="head"><h1>Load more table with euro prices</h1><p>Five rows in three batches. Prices in euros, written the European way.</p></div><table class="inv" id="inventory"><caption>Inventory</caption><thead><tr><th scope="col">SKU</th><th scope="col">Item</th><th scope="col">Price (EUR)</th></tr></thead><tbody></tbody></table><button id="more" type="button">Load more</button><p id="loaded" role="status"></p><script>(function () {
-  var batches = [[["MS-01", "Blue folder", "12,50 €"], ["MS-02", "Tape, small", "1.234,56 €"]], [["MS-03", "Café cup", "9,00 €"], ["MS-04", "Binder", "0,00 €"]], [["MS-05", "Final batch marker", "24,95 €"]]];
+<div class="shell"><p class="crumbs"><a href="index.html">Sandbox</a> / Export test</p><div class="head"><h1>Load more table with European prices</h1><p>Five rows in three batches. Prices in euros, written the European way.</p></div><table class="inv" id="inventory"><caption>Inventory</caption><thead><tr><th scope="col">SKU</th><th scope="col">Item</th><th scope="col">Price (EUR)</th></tr></thead><tbody></tbody></table><button id="more" type="button">Load more</button><p id="loaded" role="status"></p><script>(function () {
+  var batches = [[["MS-01", "Blue folder", "12,50"], ["MS-02", "Tape, small", "1.234,56"]], [["MS-03", "Café cup", "9,00"], ["MS-04", "Binder", "0,00"]], [["MS-05", "Final batch marker", "24,95"]]];
   var body = document.querySelector('#inventory tbody');
   var more = document.getElementById('more');
   var loaded = document.getElementById('loaded');
@@ -40,30 +40,23 @@ table.inv th:last-child,table.inv td:last-child{text-align:right;font-variant-nu
   addBatch();
 })();</script><!-- practice-notes --><aside class="practice-notes" id="practice-notes" aria-label="About this practice page"><p class="kicker">About this practice page</p>
 <h2>Five rows with a known right answer</h2>
-<p>Most of the sandbox is there to practise on. This page is there to check an export against. It is a
-three-column inventory table that opens with two rows; <b>Load more</b> adds two, then one, and then the
-button goes away. Each row is one that exports get wrong: a comma inside a name, an accented letter, a price
-of zero, a price in the thousands written the European way, and a last row that arrives alone and is easy to
-miss.</p>
+<p>Most of the sandbox is there to practise on. This page is there to check an export against. It is a three-column inventory table that opens with two rows; <b>Load more</b> adds two, then one, and then the button goes away. Each row is one that exports get wrong: a comma inside a name, an accented letter, a price of zero, a price in the thousands written the European way, and a last row that arrives alone and is easy to miss.</p>
 <h2>How to do it</h2>
 <p>Open Magic Scraper on this page, go to <b>Crawl</b> and press <b>Start</b>. It finds the Load more button,
 presses it until there is nothing left to load, and keeps each row once. Then press <b>Export CSV</b>, or the
 arrow beside it for Excel.</p>
 <h2>What you should get</h2>
-<p>Five rows and three columns. The CSV holds the table as the page shows it, euro sign included, with the
+<p>Five rows and three columns, every SKU once. The CSV holds the table as the page shows it, with the
 name that contains a comma inside quotes (<a href="synthetic_catalog-expected.csv" download>download this as a file</a>):</p>
 <pre>SKU,Item,Price (EUR)
-MS-01,Blue folder,&quot;12,50 €&quot;
-MS-02,&quot;Tape, small&quot;,&quot;1.234,56 €&quot;
-MS-03,Café cup,&quot;9,00 €&quot;
-MS-04,Binder,&quot;0,00 €&quot;
-MS-05,Final batch marker,&quot;24,95 €&quot;</pre>
+MS-01,Blue folder,&quot;12,50&quot;
+MS-02,&quot;Tape, small&quot;,&quot;1.234,56&quot;
+MS-03,Café cup,&quot;9,00&quot;
+MS-04,Binder,&quot;0,00&quot;
+MS-05,Final batch marker,&quot;24,95&quot;</pre>
 <p>Read as numbers, the prices are these, and the column adds up to <code>1281.01</code>:</p>
-<ul><li><code>12,50 €</code> &rarr; <code>12.50</code></li><li><code>1.234,56 €</code> &rarr; <code>1234.56</code></li><li><code>9,00 €</code> &rarr; <code>9.00</code></li><li><code>0,00 €</code> &rarr; <code>0.00</code></li><li><code>24,95 €</code> &rarr; <code>24.95</code></li></ul>
+<ul><li><code>12,50</code> &rarr; <code>12.50</code></li><li><code>1.234,56</code> &rarr; <code>1234.56</code></li><li><code>9,00</code> &rarr; <code>9.00</code></li><li><code>0,00</code> &rarr; <code>0.00</code></li><li><code>24,95</code> &rarr; <code>24.95</code></li></ul>
 <p>If a tool gives you <code>1.23456</code> for the second row, or four rows, or <code>Tape</code> and
 <code>small</code> in two columns, it has failed the case this page is here for.</p>
-<p>The Excel file from Magic Scraper holds the same five rows. A price that carries a currency sign is kept
-there as the page wrote it, so today those cells are text; the same table with no sign in the cells comes
-through as numbers.</p>
-<p class="cta">Try it yourself: <a href="../">get Magic Scraper free</a> and open it on this page. The same
-button on a longer list: <a href="reviews.html">customer reviews</a>.</p></aside><!-- /practice-notes --></div></body></html>
+<p>In Magic Scraper&rsquo;s Excel file the Price column holds those numbers, not text, so it adds up as it is. The same table with a euro sign in every price cell is on <a href="synthetic_catalog_euro.html">a second page</a>.</p>
+<p class="cta">Try it yourself: <a href="../">get Magic Scraper free</a> and open it on this page. The same button on a longer list: <a href="reviews.html">customer reviews</a>.</p></aside><!-- /practice-notes --></div></body></html>
