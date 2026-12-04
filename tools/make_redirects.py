@@ -38,6 +38,10 @@ for base, folder in (("/", "."), ("/demo/", "demo"), ("/docs/", "docs")):
         lines.append(f"{clean}.html {clean} 301")
         lines.append(f"{clean}/ {clean} 301")
 
+# Spellings people have typed for a page, sent to the page.
+lines.append("/demo/synthetic_cataglog /demo/synthetic_catalog 301")
+lines.append("/demo/synthetic-catalog /demo/synthetic_catalog 301")
+
 with open(os.path.join(ROOT, "_redirects"), "w") as f:
     f.write("\n".join(lines) + "\n")
 print(f"_redirects: {len(lines) - 1} rules")
