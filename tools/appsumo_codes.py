@@ -10,6 +10,11 @@ Writes two things:
 - a short fingerprint of each code, added to src/appsumo_codes.js, which is
   how the Worker behind /redeem knows a code is one of ours.
 
+The code is itself the buyer's Pro licence: they paste it into the extension,
+which checks it against its own copy of these fingerprints. So after adding a
+batch, run tools/appsumo_codes.py in the extension's repository too and
+release it -- a code the shipped extension does not know will not unlock Pro.
+
 The codes never enter the repository: this one is public, and a code is
 worth a Pro licence until it is used. The fingerprints are the first 128 bits
 of each code's SHA-256, and a code holds 100 random bits, so the list cannot

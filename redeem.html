@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Redeem your AppSumo code — Magic Scraper</title>
-<meta name="description" content="Turn your AppSumo code into a Magic Scraper Pro licence key." />
+<meta name="description" content="Your AppSumo code is your Magic Scraper Pro licence: paste it into the extension." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://magicscraper.app/redeem" />
 <link rel="icon" href="assets/icon.png" />
@@ -34,11 +34,15 @@
   .redeem .msg.err { color: #a3361a; }
   .done { border: 1.5px solid var(--ink); border-radius: 12px; padding: 18px 20px; margin: 0 0 30px; max-width: 60ch; }
   .done h2 { margin-top: 0; }
+  .done .code { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 4px 0 14px; }
+  .done .code code { font-size: 19px; letter-spacing: .05em; padding: 8px 12px; border: 1px dashed var(--ink); border-radius: 8px; background: var(--paper); }
+  .done .code .btn { font-family: inherit; cursor: pointer; }
+  .done ol.steps-n { margin-bottom: 6px; }
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://magicscraper.app/redeem" />
 <meta property="og:title" content="Redeem your AppSumo code — Magic Scraper" />
-<meta property="og:description" content="Turn your AppSumo code into a Magic Scraper Pro licence key." />
+<meta property="og:description" content="Your AppSumo code is your Magic Scraper Pro licence: paste it into the extension." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,45 +76,45 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Redeem your AppSumo code.</h1>
-  <p class="dateline">Your code becomes a Magic Scraper Pro licence key, the same one a buyer on this site gets.</p>
+  <p class="dateline">Your code is your Magic Scraper Pro licence. There is nothing to buy and no account to make.</p>
 
   <form class="redeem" id="rd" novalidate>
     <label for="rdCode">Your AppSumo code</label>
     <div class="row">
       <input id="rdCode" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"
              placeholder="MS-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40" required />
-      <button class="btn" type="submit" id="rdGo">Redeem</button>
+      <button class="btn" type="submit" id="rdGo">Check my code</button>
     </div>
     <p class="msg" id="rdMsg" role="status" hidden></p>
   </form>
 
   <div class="done" id="rdDone" hidden>
-    <h2>Your code is good. One more step.</h2>
-    <p>Gumroad, which issues every Magic Scraper licence, opens with Pro at <b>$0</b>. Enter your
-      email there and press the button to get it; no card is asked for. Your licence key arrives
-      by email within a minute or two.</p>
-    <p><a class="btn" id="rdLink" href="#" rel="noopener">Get my licence key on Gumroad</a></p>
-    <p>Closed the tab before finishing? Come back and redeem the same code: you get the same link.</p>
+    <h2>Your code is good. Paste it into Magic Scraper.</h2>
+    <div class="code"><code id="rdShow"></code> <button class="btn btn-quiet" type="button" id="rdCopy">Copy</button></div>
+    <ol class="steps-n">
+      <li>Install Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
+        <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
+        <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, if you have not yet.</li>
+      <li>Open any ordinary web page, click the <b>Magic Scraper</b> icon, then <b>Upgrade to Pro</b> at the bottom of the panel.</li>
+      <li>Paste your code into the key box and press <b>Activate</b>. Pro is on at once.</li>
+    </ol>
   </div>
 
-  <h2>Then switch Pro on</h2>
-  <ol class="steps-n">
-    <li>Install Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
-      <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
-      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, if you have not yet.</li>
-    <li>Open the receipt from Gumroad and copy the <b>licence key</b>.</li>
-    <li>Click the <b>Magic Scraper</b> icon on any ordinary web page, then <b>Upgrade to Pro</b> at the
-      bottom of the panel. Paste the key and press <b>Activate</b>.</li>
-  </ol>
-  <p>The same key works in every browser you use, with no device limit and nothing to deactivate.
-    It includes every future update.</p>
+  <h2>How it works</h2>
+  <p>You do not need a separate licence key: the AppSumo code is the key. The extension checks it
+    on your own computer, without sending it anywhere, and remembers that Pro is on. Paste the same
+    code in every browser you use; there is no device limit and nothing to deactivate. It includes
+    every future update.</p>
+  <p>You need Magic Scraper <b>2.1.8 or later</b>. If the extension says the code is not recognised,
+    update it: in Chrome or Edge open <code>chrome://extensions</code>, turn on Developer mode and
+    press <b>Update</b>, or wait a day for the update to arrive by itself.</p>
 
   <h2>If something goes wrong</h2>
   <p>Email <a href="mailto:support@magicscraper.app?subject=AppSumo%20code">support@magicscraper.app</a>
-    with your code and your AppSumo receipt, and I will sort it out by hand. Refunds of an AppSumo
-    purchase go through AppSumo.</p>
-  <p>Redeeming stores your code and when it was redeemed, nothing else. Gumroad keeps your email,
-    as it does for every sale. <a href="/privacy">Privacy policy</a>.</p>
+    with your code and your AppSumo receipt, and I will sort it out. Refunds of an AppSumo purchase
+    go through AppSumo.</p>
+  <p>Checking a code here stores the code and when it was first checked, nothing else.
+    <a href="/privacy">Privacy policy</a>.</p>
 
   <footer><a href="/">Magic Scraper</a> <a href="/privacy">Privacy</a>
     <a href="/terms">Terms</a> <a href="/support">Support</a></footer>

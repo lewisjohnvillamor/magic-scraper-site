@@ -28,8 +28,8 @@
  * Moderation: a new request is stored as "pending" and is not shown until it
  * is approved on /requests/admin, which needs the ADMIN_TOKEN secret.
  *
- * And /api/redeem, behind the /redeem page: an AppSumo code turned into a Pro
- * licence through Gumroad (src/redeem.js).
+ * And /api/redeem, behind the /redeem page: whether an AppSumo code is one of
+ * ours. The code is itself the Pro licence, checked by the extension (src/redeem.js).
  */
 
 import { toMarkdown, wantsMarkdown } from './markdown.js';
@@ -92,7 +92,7 @@ function schema(db) {
         site TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)`),
       db.prepare(`CREATE TABLE IF NOT EXISTS submits (
         voter TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (voter, day))`),
-      // AppSumo codes that have been redeemed, and the Gumroad offer code each was given (src/redeem.js).
+      // AppSumo codes and when each was first redeemed (src/redeem.js). `offer` is unused since codes stopped going through Gumroad.
       db.prepare(`CREATE TABLE IF NOT EXISTS redemptions (
         code TEXT PRIMARY KEY, offer TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)`),
       db.prepare(`CREATE INDEX IF NOT EXISTS requests_status ON requests (status, votes)`),
