@@ -1,10 +1,11 @@
 /* Tests /api/redeem (src/redeem.js) through the Worker's own fetch handler,
- * with an in-memory SQLite standing in for D1 and a stand-in for Gumroad.
+ * with an in-memory SQLite standing in for D1.
  *
  *     node tools/test_redeem.mjs
  *
  * The real codes are not in this repository, so the test makes one of its own
- * and adds its fingerprint to the list for the length of the run.
+ * and adds its fingerprint to the list for the length of the run. Nothing may
+ * be fetched from anywhere: AppSumo's rule is no checkout of any kind.
  */
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/index.js';
@@ -26,19 +27,12 @@ function d1() {
   return { prepare: (sql) => stmt(sql), batch: async (list) => { for (const s of list) await s.run(); return []; }, raw: db };
 }
 
-// Gumroad: records each offer code asked for, and can be told to fail.
-const gumroad = { calls: [], fail: false };
-globalThis.fetch = async (url, init) => {
-  if (!String(url).startsWith('https://api.gumroad.com/')) throw new Error('unexpected fetch ' + url);
-  const form = new URLSearchParams(init.body);
-  gumroad.calls.push({ url: String(url), form: Object.fromEntries(form) });
-  if (gumroad.fail) return new Response(JSON.stringify({ success: false, message: 'nope' }), { status: 500 });
-  return new Response(JSON.stringify({ success: true, offer_code: { name: form.get('name') } }), { status: 200 });
-};
+const fetched = [];
+globalThis.fetch = async (url) => { fetched.push(String(url)); throw new Error('no fetch expected: ' + url); };
 
 const CODE = 'MS-ABCDE-FGHJK-MNPQR-STVWX';
 CODES.add(await fingerprint(CODE));
-const env = { DB: d1(), GUMROAD_TOKEN: 'test-token', ASSETS: { fetch: async () => new Response('') } };
+const env = { DB: d1(), ASSETS: { fetch: async () => new Response('') } };
 const ask = async (code, e = env, method = 'POST') => {
   const res = await worker.fetch(new Request('https://magicscraper.app/api/redeem', {
     method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
@@ -46,58 +40,36 @@ const ask = async (code, e = env, method = 'POST') => {
   }), e);
   return { status: res.status, body: await res.json() };
 };
+const rows = () => env.DB.raw.prepare('SELECT * FROM redemptions').all();
 
 console.log('normalising what a buyer pastes');
 check(normalise(' ms-abcde fghjk-mnpqr-stvwx ') === CODE, 'lower case, spaces and a missing dash are forgiven');
 check(normalise('ABCDEFGHJKMNPQRSTVWX') === CODE, 'the prefix can be left off');
 check(normalise('MS-0BCDE-FGHJK-MNPQR-STVWX') === normalise('MS-OBCDE-FGHJK-MNPQR-STVWX'), 'O reads as 0');
 check(normalise('MS-ABCDE') === null && normalise('MS-ABCDE-FGHJK-MNPQR-STVWU') === null && normalise('') === null, 'too short, a U, or nothing is not a code');
+check(normalise('ABCD1234-ABCD1234-ABCD1234-ABCD1234') === null, 'a Gumroad key is not a code');
 
 console.log('redeeming');
-let r = await ask(CODE);
-check(r.status === 200 && /^https:\/\/magicscraper\.gumroad\.com\/l\/magicscraper\/AS[0-9A-Z]{16}$/.test(r.body.url), `a good code gets a Gumroad link -- ${r.status} ${r.body.url || r.body.error}`);
-const first = r.body.url;
-const call = gumroad.calls[0];
-check(gumroad.calls.length === 1 && call.url.endsWith('/v2/products/5RJAH-foQ1gNQTP11ue_2A%3D%3D/offer_codes'), 'one offer code was made, on the Pro product');
-check(call && call.form.offer_type === 'percent' && call.form.amount_off === '100' && call.form.max_purchase_count === '1' && call.form.access_token === 'test-token',
-  'and it is 100% off, usable once, made with the token');
-check(call && first.endsWith('/' + call.form.name), 'the link carries that offer code');
-
-r = await ask(' ms abcde fghjk mnpqr stvwx ');
-check(r.status === 200 && r.body.url === first && gumroad.calls.length === 1, 'the same code again, typed loosely: the same link, no second offer code');
+let r = await ask(' ms abcde fghjk mnpqr stvwx ');
+check(r.status === 200 && r.body.ok === true && r.body.code === CODE, `a good code, typed loosely: good, and given back as written -- ${r.status} ${r.body.code || r.body.error}`);
+check(!('url' in r.body), 'no link to a checkout of any kind');
+check(rows().length === 1 && rows()[0].code === CODE && Object.keys(rows()[0]).join() === 'code,offer,at', 'its first redemption is recorded: the code and when, nothing about the person');
+const at = rows()[0].at;
+r = await ask(CODE);
+check(r.status === 200 && rows().length === 1 && rows()[0].at === at, 'the same code again: still good, and the first time is kept');
 
 r = await ask('MS-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ');
-check(r.status === 404 && /not recognised/.test(r.body.error), 'a well-formed code that is not ours is refused');
+check(r.status === 404 && /not recognised/.test(r.body.error) && rows().length === 1, 'a well-formed code that is not ours is refused and not recorded');
 r = await ask('hello');
 check(r.status === 400 && /MS-/.test(r.body.error), 'something that is not a code says what a code looks like');
 r = await ask(CODE, env, 'GET');
 check(r.status === 405, 'only POST');
 
-console.log('when Gumroad or the setup fails');
-const CODE2 = 'MS-22222-33333-44444-55555';
-CODES.add(await fingerprint(CODE2));
-gumroad.fail = true;
-r = await ask(CODE2);
-check(r.status === 502 && /still good/.test(r.body.error), 'Gumroad failing: an error that says the code still works');
-check(!env.DB.raw.prepare('SELECT 1 FROM redemptions WHERE code = ?').get(CODE2), 'and the code is not left claimed');
-gumroad.fail = false;
-r = await ask(CODE2);
-check(r.status === 200 && r.body.url && r.body.url !== first, 'trying again once Gumroad is back works, with its own link');
+const broken = { ...env, DB: { ...env.DB, prepare: (sql) => (/redemptions/.test(sql) && /INSERT/.test(sql) ? { bind: () => ({ run: async () => { throw new Error('d1 down'); } }) } : env.DB.prepare(sql)) } };
+r = await ask(CODE, broken);
+check(r.status === 200 && r.body.ok, 'a good code is still good when the count cannot be written');
 
-const CODE3 = 'MS-66666-77777-88888-99999';
-CODES.add(await fingerprint(CODE3));
-r = await ask(CODE3, { ...env, GUMROAD_TOKEN: '' });
-check(r.status === 503 && /email/i.test(r.body.error), 'no Gumroad token yet: a valid code is told to email support');
-
-env.DB.raw.prepare(`INSERT INTO redemptions (code, offer, at) VALUES (?, '', ?)`).run(CODE3, new Date().toISOString());
-r = await ask(CODE3);
-check(r.status === 409, 'a code being redeemed this moment is not redeemed twice');
-env.DB.raw.prepare(`UPDATE redemptions SET at = ? WHERE code = ?`).run(new Date(Date.now() - 10 * 60 * 1000).toISOString(), CODE3);
-r = await ask(CODE3);
-check(r.status === 200 && r.body.url, 'a claim left behind ten minutes ago is released and the code redeems');
-
-const stored = env.DB.raw.prepare('SELECT * FROM redemptions').all();
-check(stored.length === 3 && stored.every((s) => Object.keys(s).join() === 'code,offer,at'), 'stored per redemption: the code, its offer code and when -- nothing else');
+check(fetched.length === 0, `nothing was fetched from anywhere -- ${fetched.join(' ') || 'none'}`);
 
 if (fails.length) { console.log('\nFAILED ' + fails.length); process.exit(1); }
 console.log('\nALL PASSED');
