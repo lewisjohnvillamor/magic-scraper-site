@@ -39,6 +39,7 @@ Allow: /demo/bulk$
 Allow: /demo/pagers$
 Allow: /demo/wholesale-prices$
 Disallow: /thanks
+Disallow: /redeem
 Disallow: /admin-requests
 Disallow: /goodbye
 Disallow: /welcome
@@ -94,6 +95,7 @@ Allow: /demo/bulk$
 Allow: /demo/pagers$
 Allow: /demo/wholesale-prices$
 Disallow: /thanks
+Disallow: /redeem
 Disallow: /admin-requests
 Disallow: /goodbye
 Disallow: /welcome

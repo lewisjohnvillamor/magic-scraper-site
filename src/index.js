@@ -27,9 +27,13 @@
  *
  * Moderation: a new request is stored as "pending" and is not shown until it
  * is approved on /requests/admin, which needs the ADMIN_TOKEN secret.
+ *
+ * And /api/redeem, behind the /redeem page: an AppSumo code turned into a Pro
+ * licence through Gumroad (src/redeem.js).
  */
 
 import { toMarkdown, wantsMarkdown } from './markdown.js';
+import { redeem } from './redeem.js';
 
 const STATUSES = ['pending', 'open', 'planned', 'building', 'shipped', 'declined'];
 const PUBLIC = ['open', 'planned', 'building', 'shipped', 'declined'];
@@ -88,6 +92,9 @@ function schema(db) {
         site TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)`),
       db.prepare(`CREATE TABLE IF NOT EXISTS submits (
         voter TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (voter, day))`),
+      // AppSumo codes that have been redeemed, and the Gumroad offer code each was given (src/redeem.js).
+      db.prepare(`CREATE TABLE IF NOT EXISTS redemptions (
+        code TEXT PRIMARY KEY, offer TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)`),
       db.prepare(`CREATE INDEX IF NOT EXISTS requests_status ON requests (status, votes)`),
       // the goodbye answers are counted per day and blanked by age
       db.prepare(`CREATE INDEX IF NOT EXISTS feedback_at ON feedback (at)`),
@@ -328,7 +335,7 @@ async function allowed(request, env) {
 
 // Pages that are not for agents or search engines: robots.txt keeps them out,
 // and they are not offered as Markdown.
-const NOT_FOR_AGENTS = /^\/(admin-requests|thanks|report)(\.html|\.md)?$/;
+const NOT_FOR_AGENTS = /^\/(admin-requests|thanks|report|redeem)(\.html|\.md)?$/;
 
 // A page as Markdown, when the request asks for it. Null when it does not, or
 // when there is no HTML page at that address -- the caller then serves the
@@ -393,6 +400,7 @@ export default {
       if (parts[0] === 'requests') return await requests(request, env, parts.slice(1));
       if (parts[0] === 'roadmap') return await roadmap(request, env);
       if (parts[0] === 'feedback') return await feedback(request, env);
+      if (parts[0] === 'redeem') return await redeem(request, env);
       if (parts[0] === 'admin') return await admin(request, env, parts.slice(1));
       return json({ error: 'not found' }, 404);
     } catch (e) {

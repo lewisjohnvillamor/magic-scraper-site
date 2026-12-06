@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Redeem your AppSumo code — Magic Scraper</title>
+<meta name="description" content="Turn your AppSumo code into a Magic Scraper Pro licence key." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://magicscraper.app/redeem" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-var.woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  ol.steps-n { counter-reset: s; list-style: none; margin: 0 0 26px; padding: 0; max-width: 60ch; }
+  ol.steps-n li {
+    counter-increment: s; position: relative; padding: 0 0 18px 46px; font-size: 17px;
+  }
+  ol.steps-n li::before {
+    content: counter(s); position: absolute; left: 0; top: -1px;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper);
+    font-family: var(--mono); font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps-n b { font-variation-settings: 'wght' 600; }
+  .redeem { margin: 8px 0 30px; max-width: 60ch; }
+  .redeem label { display: block; font-variation-settings: 'wght' 600; margin: 0 0 8px; }
+  .redeem .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .redeem input { flex: 1 1 260px; min-width: 0; font: inherit; font-family: var(--mono); font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  .redeem .btn { flex: 0 0 auto; font-family: inherit; cursor: pointer; }
+  .redeem .btn:disabled { opacity: .6; cursor: progress; }
+  .redeem .msg { margin: 12px 0 0; }
+  .redeem .msg.err { color: #a3361a; }
+  .done { border: 1.5px solid var(--ink); border-radius: 12px; padding: 18px 20px; margin: 0 0 30px; max-width: 60ch; }
+  .done h2 { margin-top: 0; }
+</style>
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://magicscraper.app/redeem" />
+<meta property="og:title" content="Redeem your AppSumo code — Magic Scraper" />
+<meta property="og:description" content="Turn your AppSumo code into a Magic Scraper Pro licence key." />
+<meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <div class="masthead">
+    <a class="logo" href="/">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--paper)"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20 L14 10" /><path d="M18 3 v5 M15.5 5.5 h5" />
+        </svg>
+      </span>
+      <span class="wordmark">Magic Scraper</span>
+    </a>
+    <button class="burger" type="button" aria-label="Menu"
+            aria-expanded="false" aria-controls="site-nav"><span class="bars"></span></button>
+    <nav id="site-nav">
+      <a href="/guides">Guides</a>
+      <a href="/desktop">Desktop</a>
+      <a href="/#price">Pricing</a>
+      <a href="/demo/">Sandbox</a>
+      <a href="/services">Services</a>
+      <a href="/support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow doc">
+  <h1>Redeem your AppSumo code.</h1>
+  <p class="dateline">Your code becomes a Magic Scraper Pro licence key, the same one a buyer on this site gets.</p>
+
+  <form class="redeem" id="rd" novalidate>
+    <label for="rdCode">Your AppSumo code</label>
+    <div class="row">
+      <input id="rdCode" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"
+             placeholder="MS-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40" required />
+      <button class="btn" type="submit" id="rdGo">Redeem</button>
+    </div>
+    <p class="msg" id="rdMsg" role="status" hidden></p>
+  </form>
+
+  <div class="done" id="rdDone" hidden>
+    <h2>Your code is good. One more step.</h2>
+    <p>Gumroad, which issues every Magic Scraper licence, opens with Pro at <b>$0</b>. Enter your
+      email there and press the button to get it; no card is asked for. Your licence key arrives
+      by email within a minute or two.</p>
+    <p><a class="btn" id="rdLink" href="#" rel="noopener">Get my licence key on Gumroad</a></p>
+    <p>Closed the tab before finishing? Come back and redeem the same code: you get the same link.</p>
+  </div>
+
+  <h2>Then switch Pro on</h2>
+  <ol class="steps-n">
+    <li>Install Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
+      <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
+      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, if you have not yet.</li>
+    <li>Open the receipt from Gumroad and copy the <b>licence key</b>.</li>
+    <li>Click the <b>Magic Scraper</b> icon on any ordinary web page, then <b>Upgrade to Pro</b> at the
+      bottom of the panel. Paste the key and press <b>Activate</b>.</li>
+  </ol>
+  <p>The same key works in every browser you use, with no device limit and nothing to deactivate.
+    It includes every future update.</p>
+
+  <h2>If something goes wrong</h2>
+  <p>Email <a href="mailto:support@magicscraper.app?subject=AppSumo%20code">support@magicscraper.app</a>
+    with your code and your AppSumo receipt, and I will sort it out by hand. Refunds of an AppSumo
+    purchase go through AppSumo.</p>
+  <p>Redeeming stores your code and when it was redeemed, nothing else. Gumroad keeps your email,
+    as it does for every sale. <a href="/privacy">Privacy policy</a>.</p>
+
+  <footer><a href="/">Magic Scraper</a> <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a> <a href="/support">Support</a></footer>
+</main>
+<script src="nav.js" defer></script>
+<script src="redeem.js" defer></script>
+</body>
+</html>
