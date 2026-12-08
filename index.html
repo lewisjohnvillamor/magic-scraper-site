@@ -10,6 +10,21 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-var.woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
 <script>document.documentElement.classList.add('js');</script>
+<script>
+/* AppSumo's "Redeem now" can open the home page instead of /redeem. A code in
+   the address (?code=, ?license_key=) goes straight there, before anything is
+   drawn; arriving from appsumo.com without one shows a bar pointing to it. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var code = q.get('code') || q.get('license_key') || q.get('license') || q.get('redemption_code');
+    if (code) { location.replace('/redeem?code=' + encodeURIComponent(code.slice(0, 60))); return; }
+    if (/(^|\.)appsumo\.com$/i.test(document.referrer ? new URL(document.referrer).hostname : '')) {
+      document.documentElement.classList.add('from-appsumo');
+    }
+  } catch (e) { /* the page works as usual */ }
+})();
+</script>
 <link rel="canonical" href="https://magicscraper.app/" />
 <meta name="msvalidate.01" content="4EA0AE032F6C6CBC00B51FFF124CDA6C" />
 <meta property="og:type" content="website" />
@@ -228,6 +243,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<a class="appsumo-bar" href="/redeem">Bought on AppSumo? <b>Redeem your code &rarr;</b></a>
 
 <header class="wrap">
   <div class="masthead">
@@ -272,6 +288,8 @@
         <b>Brave, Opera, Vivaldi and Arc</b> &mdash; any Chromium&nbsp;browser. New work
         reaches you as a <b>store update</b> your browser installs on its own, once each batch
         clears store review.</p>
+      <p class="aside appsumo-line">Bought Magic Scraper on AppSumo? <a href="/redeem"><b>Redeem your code</b></a> &mdash;
+        or paste it straight into <b>Upgrade to Pro</b> in the extension.</p>
     </div>
 
     <div class="stage">
