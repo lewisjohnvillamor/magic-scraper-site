@@ -341,6 +341,33 @@ footer {
 footer a { color: var(--ink-2); }
 footer .sep { margin-left: auto; }
 
+/* The links above every footer (tools/site_links.py): every guide, site
+   guide, comparison and fix, one link from every page. Columns as many as
+   fit, so the narrow long-form pages get three and a phone two. Written with
+   .site-links in front so the long-form pages' own list and paragraph rules
+   (.doc ul, .doc p) do not reach in. */
+.site-links {
+  border-top: 1px solid var(--rule); padding: 34px 0 10px; margin-top: 20px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 28px;
+  font-size: 14px; line-height: 1.35;
+}
+nav.site-links p.sl-h {
+  margin: 0 0 10px; max-width: none; color: var(--ink);
+  font-size: 12px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+nav.site-links ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+nav.site-links li { margin: 0; }
+.site-links a, .site-links span { display: inline-block; padding: 4px 0; }
+.site-links a { color: var(--ink-2); text-decoration: none; }
+.site-links a:hover { color: var(--ink); text-decoration: underline; }
+.site-links span[aria-current] { color: var(--ink); font-variation-settings: 'wght' 600; }
+.site-links + footer { border-top: 0; padding-top: 18px; }
+@media (max-width: 620px) {
+  .site-links { gap: 22px 18px; padding-top: 28px; }
+  /* Rows a thumb can hit: 32px each, with the column gap between. */
+  .site-links a, .site-links span { padding: 7px 0; }
+}
+
 /* ---------- long-form pages (privacy, terms) ---------- */
 
 .doc { padding: 60px 0 40px; }
