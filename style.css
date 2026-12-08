@@ -331,6 +331,16 @@ h2 {
 .qa details[open] summary::after { content: "\2212"; }
 .qa p { color: var(--ink-2); margin: 14px 0 0; max-width: 62ch; }
 
+/* AppSumo buyers sent to the home page instead of /redeem (index.html marks
+   them with .from-appsumo): a bar across the top that takes them there. */
+.appsumo-bar { display: none; }
+.from-appsumo .appsumo-bar {
+  display: block; background: #ffbc2a; color: #17150f; text-align: center;
+  padding: 14px 20px; font-size: 16px; text-decoration: none; position: relative; z-index: 30;
+}
+.from-appsumo .appsumo-bar b { text-decoration: underline; }
+.appsumo-line { margin-top: 10px; }
+
 /* ---------- footer ---------- */
 
 footer {
