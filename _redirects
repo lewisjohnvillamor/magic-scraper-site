@@ -6,6 +6,8 @@
 /admin-requests/ /admin-requests 301
 /affiliates.html /affiliates 301
 /affiliates/ /affiliates 301
+/ai-assistants.html /ai-assistants 301
+/ai-assistants/ /ai-assistants 301
 /amazon-search-results-scraper.html /amazon-search-results-scraper 301
 /amazon-search-results-scraper/ /amazon-search-results-scraper 301
 /arxiv-scraper.html /arxiv-scraper 301

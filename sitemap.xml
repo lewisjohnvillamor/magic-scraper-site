@@ -97,6 +97,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://magicscraper.app/ai-assistants</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://magicscraper.app/support</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
