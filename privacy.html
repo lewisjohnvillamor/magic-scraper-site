@@ -48,7 +48,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Magic Scraper — Privacy Policy</h1>
-  <p class="sub">Last updated 21 November 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
+  <p class="sub">Last updated 11 December 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
 
   <p class="lead"><b>Magic Scraper is built for privacy.</b> It has no servers of its own, no
   account, no analytics and no telemetry. What it reads stays in your browser, and what it
@@ -137,8 +137,9 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
   only the pages you start it on: when a site paginates by URL, it fetches the next page of that
   same site directly, exactly as your browser would if you clicked the link, and drill-down or a
   list of pages opens the pages your rows link to and the addresses you added. Your rows, your columns, the pages you visit and the files you export never leave your
-  machine &mdash; unless you press <b>Send to Google Sheets</b> or <b>Send to webhook</b> (Pro), and then
-  only the rows you send, to the place you chose, as described below. Nothing ever goes to us.</p>
+  machine &mdash; unless you press <b>Send to Google Sheets</b> or <b>Send to webhook</b> (Pro), or
+  your own AI assistant asks for them through <a href="#ai-assistants">AI assistants</a> (Pro), and then
+  only those rows, to the place you chose, as described below. Nothing ever goes to us.</p>
 
   <p><strong>One exception, and only if you buy Pro: activating your licence.</strong> When you
   paste a licence key and press Activate, the extension sends <em>that key and the product ID</em>
@@ -220,6 +221,27 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
   and never send to a website. The report page shows the address in a box you can edit, and
   nothing reaches this website unless you press <b>Send</b>.</p>
 
+  <h2 id="ai-assistants">AI assistants (Pro, from version 2.1.9)</h2>
+  <p><strong>Off until you switch it on.</strong> With <i>Settings &rarr; AI assistants</i> on, an
+  AI assistant you run yourself (such as Claude Desktop, Claude Code, Cursor or VS Code) can ask
+  Magic Scraper to read a list from a web page. The assistant starts a small helper program,
+  <code>magic-scraper-mcp</code>, on your computer; the extension connects to it at
+  <code>127.0.0.1</code>, on your computer, and to nothing else.</p>
+  <ul>
+    <li><b>What is sent:</b> the rows of the list the assistant asked for, with the page&rsquo;s
+      address and title, to the helper on your computer, which passes them to your assistant. What
+      your assistant does with them, including sending them to its AI service, is governed by that
+      assistant&rsquo;s own terms and privacy policy. Nothing passes through a server of ours.</li>
+    <li><b>You decide which sites:</b> the first time an assistant asks for a site, a window asks
+      you. Only sites you allow are read, and the extension only reads them: it never clicks,
+      types, submits forms or signs in. Each page opens as a tab you can see.</li>
+    <li><b>Pairing:</b> the extension only talks to a helper that has the pairing code shown in its
+      settings. The code and the sites you allowed are kept in the extension&rsquo;s own storage on
+      your computer, not synced and not sent to us.</li>
+    <li><b>Turning it off:</b> untick <i>Allow AI assistants</i>; the connection closes at once.
+      Allowed sites can be removed one by one on the same screen.</li>
+  </ul>
+
   <h2>Permissions, and why each one exists</h2>
   <table>
     <tr><th>Permission</th><th>Why</th></tr>
@@ -267,7 +289,7 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
     <b>Send to Google Sheets is not available in Firefox yet</b> (Paste into a new Google Sheet is). And
     Firefox asks for your consent before data leaves the browser: the add-on declares that it
     collects nothing by default, and asks for <i>website content</i> when you save a webhook
-    address and for <i>authentication information</i> when you activate a Pro licence key with
+    address or switch on AI assistants, and for <i>authentication information</i> when you activate a Pro licence key with
     Gumroad. You can withdraw either in Firefox&rsquo;s add-on settings.</p>
 
   <h2>Scheduled runs</h2>
