@@ -95,6 +95,7 @@ GROUPS = [
         ('/web-scraper-sitios-en-espanol', 'Español'),
         ('/scraper-japanese-websites', '日本語'),
         ('/desktop', 'Desktop app'),
+        ('/ai-assistants', 'Use it from Claude or Cursor'),
         ('/docs/api', 'Desktop API'),
         ('/magic-snippers', 'Magic Snippers'),
         ('/services', 'Done for you'),

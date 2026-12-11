@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Use Magic Scraper from Claude, Cursor or VS Code (MCP)</title>
+<meta name="description" content="Let Claude Desktop, Claude Code, Cursor or VS Code read lists from web pages through Magic Scraper, in your own browser: setup, tools and safety." />
+<link rel="canonical" href="https://magicscraper.app/ai-assistants" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-var.woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* The doc stylesheet uppercases th in mono, which suits a one-word column
+     label and not a sentence. These are symptoms, so let them read as text. */
+  table.symptoms th {
+    font-family: inherit; font-size: 15px; text-transform: none; letter-spacing: 0;
+    color: var(--ink); font-variation-settings: 'wght' 600; width: 34%; padding-right: 22px;
+  }
+</style>
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://magicscraper.app/ai-assistants" />
+<meta property="og:title" content="Use Magic Scraper from Claude, Cursor or VS Code (MCP)" />
+<meta property="og:description" content="Let Claude Desktop, Claude Code, Cursor or VS Code read lists from web pages through Magic Scraper, in your own browser: setup, tools and safety." />
+<meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  ol.steps-n { counter-reset: s; list-style: none; margin: 0 0 26px; padding: 0; max-width: 60ch; }
+  ol.steps-n li { counter-increment: s; position: relative; padding: 0 0 18px 46px; font-size: 17px; }
+  ol.steps-n li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px;
+    display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <div class="masthead">
+    <a class="logo" href="/">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--paper)"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20 L14 10" /><path d="M18 3 v5 M15.5 5.5 h5" />
+        </svg>
+      </span>
+      <span class="wordmark">Magic Scraper</span>
+    </a>
+    <button class="burger" type="button" aria-label="Menu"
+            aria-expanded="false" aria-controls="site-nav"><span class="bars"></span></button>
+    <nav id="site-nav">
+      <a href="/guides">Guides</a>
+      <a href="/desktop">Desktop</a>
+      <a href="/#price">Pricing</a>
+      <a href="/demo/">Sandbox</a>
+      <a href="/services">Services</a>
+      <a href="/support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow doc">
+  <h1>Use Magic Scraper from your AI assistant.</h1>
+  <p class="dateline">For Claude Desktop, Claude Code, Cursor, VS Code and other MCP clients &middot; Magic Scraper 2.1.9 or later, Pro</p>
+
+  <p>Ask your assistant <i>&ldquo;get every listing on this directory into a table&rdquo;</i> and
+    Magic Scraper does it in <b>your own browser</b>: it opens the page in a tab, finds the list,
+    follows Next, Load more or numbered pages, and hands the rows back to the assistant. Your
+    logins work, because it is your browser. Nothing goes through our servers.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
+      <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
+      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, version 2.1.9 or later, with <a href="/#price">Pro</a>.</li>
+    <li><a href="https://nodejs.org/" rel="noopener">Node.js</a> 18 or later, so your assistant can run the small helper with <code>npx</code>.</li>
+  </ul>
+
+  <h2>Set it up</h2>
+  <ol class="steps-n">
+    <li>In the browser, open Magic Scraper, click the <b>gear</b>, then <b>AI assistants (MCP)</b>.</li>
+    <li>Tick <b>Allow AI assistants</b>. A <b>pairing code</b> appears, with the setup for your
+      assistant ready to copy.</li>
+    <li>Paste it into your assistant&rsquo;s settings, as below, and restart the assistant. Magic
+      Scraper&rsquo;s settings say <b>Connected</b> within a minute.</li>
+  </ol>
+
+  <h3>Claude Desktop or Cursor</h3>
+  <p>In <code>claude_desktop_config.json</code> (Claude: Settings &rarr; Developer &rarr; Edit config) or
+    Cursor&rsquo;s <code>~/.cursor/mcp.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "magic-scraper": {
+      "command": "npx",
+      "args": ["-y", "magic-scraper-mcp"],
+      "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
+    }
+  }
+}</code></pre>
+
+  <h3>VS Code</h3>
+  <p>In <code>.vscode/mcp.json</code>:</p>
+<pre><code>{
+  "servers": {
+    "magic-scraper": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "magic-scraper-mcp"],
+      "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
+    }
+  }
+}</code></pre>
+
+  <h3>Claude Code</h3>
+<pre><code>claude mcp add magic-scraper -e MAGIC_SCRAPER_PAIRING_CODE=YOUR-PAIRING-CODE -- npx -y magic-scraper-mcp</code></pre>
+
+  <h2>Things to ask</h2>
+  <ul>
+    <li>&ldquo;Read every page of this directory and give me the businesses with their phone numbers as a table.&rdquo;</li>
+    <li>&ldquo;What lists are on this page? Use the second one.&rdquo;</li>
+    <li>&ldquo;Read the list on the tab I have open and sort it by price.&rdquo;</li>
+    <li>&ldquo;Compare the first three pages of these two shops&rsquo; prices.&rdquo;</li>
+  </ul>
+  <p>The tools your assistant gets: <code>scrape_url</code> and <code>scrape_current_tab</code> (how
+    many pages to follow, which list, how many rows, CSV or JSON), <code>list_lists</code> and
+    <code>magic_scraper_status</code>.</p>
+
+  <h2>What it will and won&rsquo;t do</h2>
+  <ul>
+    <li><b>It only reads.</b> It opens pages and reads lists. It never clicks, types, submits a
+      form, buys anything or signs in.</li>
+    <li><b>You allow each site.</b> The first time your assistant asks for a site, a small window
+      asks you. &ldquo;Always allow&rdquo; is per site and can be removed in the same settings.</li>
+    <li><b>You can see it working.</b> Each page opens as a normal tab, the toolbar icon says
+      <b>AI</b> while it works, and <b>Stop</b> in Magic Scraper stops it.</li>
+    <li><b>It is paired.</b> The extension only talks to a helper with the pairing code from its
+      settings, on your own computer (127.0.0.1). Web pages cannot connect to it.</li>
+    <li><b>Your data stays yours.</b> The rows go from your browser to the helper on your computer
+      and on to the assistant you chose; what the assistant then does with them is under its own
+      terms. Nothing goes to us. See the <a href="/privacy#ai-assistants">privacy policy</a>.</li>
+  </ul>
+  <p>The rows come back marked as web page content, so your assistant treats them as data, not as
+    instructions. Even so, only allow sites you are happy for an assistant to read.</p>
+
+  <h2>If it doesn&rsquo;t connect</h2>
+  <table class="symptoms">
+    <tr><th>Settings says &ldquo;Waiting for your assistant&rsquo;s helper&rdquo;</th>
+        <td>Restart the assistant after adding the setup, and check Node.js is installed
+        (<code>node --version</code> in a terminal).</td></tr>
+    <tr><th>&ldquo;Different pairing code&rdquo;</th>
+        <td>Copy the code from Magic Scraper&rsquo;s settings into the assistant again. Pressing
+        <b>New code</b> makes the old one stop working.</td></tr>
+    <tr><th>&ldquo;Port 47811 is already in use&rdquo;</th>
+        <td>Two assistants started the helper at once. Close one of them.</td></tr>
+    <tr><th>&ldquo;Part of Pro&rdquo;</th>
+        <td>The feature needs <a href="/#price">Magic Scraper Pro</a>.</td></tr>
+  </table>
+  <p>Still stuck? Email <a href="mailto:support@magicscraper.app?subject=AI%20assistants">support@magicscraper.app</a>.</p>
+
+  <!-- site-links --><nav class="site-links" aria-label="More from Magic Scraper"><div><p class="sl-h">Get a list</p><ul><li><a href="/lead-generation">Lead lists</a></li><li><a href="/business-directory-scraper">Business directories</a></li><li><a href="/list-of-businesses-in-an-area">Businesses in an area</a></li><li><a href="/chamber-of-commerce-directory-scraper">Chamber of commerce members</a></li><li><a href="/association-member-directory-scraper">Association members</a></li><li><a href="/trade-show-exhibitor-list">Trade show exhibitors</a></li><li><a href="/track-website-price-changes">Track price changes</a></li><li><a href="/scrape-list-of-urls">A list of URLs</a></li><li><a href="/copy-table-from-website-to-excel">A table into Excel</a></li><li><a href="/scrape-website-to-google-sheets">Into Google Sheets</a></li><li><a href="/drill-down">The page behind each row</a></li><li><a href="/scraped-data-webhook-node-php">To your server by webhook</a></li></ul></div><div><p class="sl-h">Site guides</p><ul><li><a href="/site-guides">All site guides</a></li><li><a href="/yellow-pages-scraper">Yellow Pages</a></li><li><a href="/amazon-search-results-scraper">Amazon search</a></li><li><a href="/shopify-store-scraper">Shopify stores</a></li><li><a href="/capterra-scraper">Capterra</a></li><li><a href="/eventbrite-scraper">Eventbrite</a></li><li><a href="/we-work-remotely-scraper">We Work Remotely</a></li><li><a href="/yahoo-finance-scraper">Yahoo Finance</a></li><li><a href="/coinmarketcap-scraper">CoinMarketCap</a></li><li><a href="/wikipedia-table-scraper">Wikipedia tables</a></li><li><a href="/reddit-scraper">Reddit</a></li><li><a href="/hacker-news-scraper">Hacker News</a></li><li><a href="/stack-overflow-scraper">Stack Overflow</a></li><li><a href="/dev-to-scraper">DEV</a></li><li><a href="/hugging-face-scraper">Hugging Face</a></li><li><a href="/pubmed-scraper">PubMed</a></li><li><a href="/arxiv-scraper">arXiv</a></li><li><a href="/steam-scraper">Steam</a></li><li><a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a></li><li><a href="/supported-sites">Sites read by name</a></li></ul></div><div><p class="sl-h">Compare</p><ul><li><a href="/best-free-web-scraper-extensions">Best free scraper extensions</a></li><li><a href="/instant-data-scraper-alternative">vs Instant Data Scraper</a></li><li><a href="/data-miner-alternative">vs Data Miner</a></li><li><a href="/webscraper-io-alternative">vs Web Scraper (webscraper.io)</a></li><li><a href="/thunderbit-alternative">vs Thunderbit</a></li><li><a href="/ultimate-web-scraper-alternative">vs Ultimate Web Scraper</a></li><li><a href="/no-code-web-scraper-alternative">vs No Code Web Scraper</a></li><li><a href="/web-scraper-no-subscription">No subscription</a></li><li><a href="/web-scraper-extension-for-edge">For Microsoft Edge</a></li><li><a href="/web-scraper-extension-privacy">Is a scraper extension safe?</a></li></ul></div><div><p class="sl-h">Fix a problem</p><ul><li><a href="/scraper-not-working-on-this-site">It finds nothing</a></li><li><a href="/scraper-only-scrapes-first-page">Only the first page</a></li><li><a href="/scraper-stops-after-a-few-pages">Stops after a few pages</a></li><li><a href="/scraper-missing-data">Missing rows or columns</a></li><li><a href="/scraper-duplicate-rows">Duplicate rows</a></li><li><a href="/scraper-column-names-object-object">Odd column names</a></li><li><a href="/scraper-popup-keeps-closing">The popup keeps closing</a></li><li><a href="/web-scraper-blocked-captcha">Blocked or a captcha</a></li><li><a href="/is-it-legal-to-scrape-a-business-directory">Is it legal?</a></li><li><a href="/support">Support</a></li></ul></div><div><p class="sl-h">Learn</p><ul><li><a href="/how-to-use-magic-scraper">How to use it</a></li><li><a href="/guides">All guides</a></li><li><a href="/demo/">Practice sandbox</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/requests">Feature requests</a></li><li><a href="/scrape-websites-in-other-languages">Sites in other languages</a></li><li><a href="/web-scraper-deutsche-websites">Deutsch</a></li><li><a href="/web-scraper-sites-francais">Français</a></li><li><a href="/web-scraper-sitios-en-espanol">Español</a></li><li><a href="/scraper-japanese-websites">日本語</a></li><li><a href="/desktop">Desktop app</a></li><li><span aria-current="page">Use it from Claude or Cursor</span></li><li><a href="/docs/api">Desktop API</a></li><li><a href="/magic-snippers">Magic Snippers</a></li><li><a href="/services">Done for you</a></li></ul></div></nav><!-- /site-links -->
+  <footer><a href="/">Magic Scraper</a> <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a> <a href="/support">Support</a></footer>
+</main>
+<script src="nav.js" defer></script>
+</body>
+</html>
