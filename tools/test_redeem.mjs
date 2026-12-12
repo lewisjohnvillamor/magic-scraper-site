@@ -53,7 +53,7 @@ console.log('redeeming');
 let r = await ask(' ms abcde fghjk mnpqr stvwx ');
 check(r.status === 200 && r.body.ok === true && r.body.code === CODE, `a good code, typed loosely: good, and given back as written -- ${r.status} ${r.body.code || r.body.error}`);
 check(!('url' in r.body), 'no link to a checkout of any kind');
-check(rows().length === 1 && rows()[0].code === CODE && Object.keys(rows()[0]).join() === 'code,offer,at', 'its first redemption is recorded: the code and when, nothing about the person');
+check(rows().length === 1 && rows()[0].code === await fingerprint(CODE) && rows()[0].code !== CODE && Object.keys(rows()[0]).join() === 'code,offer,at', 'its first redemption is recorded: a fingerprint of the code (never the code, a working licence) and when, nothing about the person');
 const at = rows()[0].at;
 r = await ask(CODE);
 check(r.status === 200 && rows().length === 1 && rows()[0].at === at, 'the same code again: still good, and the first time is kept');
