@@ -125,10 +125,19 @@ async function vote(db, id, voter) {
   return { ok: true, already: !inserted, count: (res[2].results[0] || {}).votes || 0 };
 }
 
+// Our pages send JSON with its content type, which a browser only lets another
+// site do after asking (CORS). A plain text/plain or form post from someone
+// else's page -- which would vote or file things from its visitors' addresses,
+// past the per-address limit -- is refused.
+export function jsonBody(request) {
+  return /^application\/json\b/i.test(request.headers.get('content-type') || '');
+}
+
 async function saveEmail(db, id, email) {
   const has = await db.prepare('SELECT COUNT(*) AS n FROM emails WHERE request_id = ?').bind(id).first();
   if (has && has.n >= MAX_EMAILS) return false;
   await db.prepare('INSERT OR IGNORE INTO emails (request_id, email, at) VALUES (?, ?, ?)').bind(id, email, now()).run();
+  return true;
 }
 
 async function visible(db, id) {
@@ -149,6 +158,7 @@ async function requests(request, env, parts) {
   }
   if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
   let body;
+  if (!jsonBody(request)) return json({ error: 'send JSON' }, 415);
   try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
 
   if (parts.length === 0) {                                   // a new request
@@ -211,6 +221,7 @@ async function roadmap(request, env) {
   }
   if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
   let body;
+  if (!jsonBody(request)) return json({ error: 'send JSON' }, 415);
   try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
   const row = await db.prepare('SELECT id, status, merged_into FROM requests WHERE slug = ?').bind(String(body.item || '')).first();
   if (!row || row.merged_into != null || !PUBLIC.includes(row.status)) return json({ error: 'unknown item' }, 400);
@@ -227,6 +238,7 @@ async function roadmap(request, env) {
 async function feedback(request, env) {
   if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
   let body;
+  if (!jsonBody(request)) return json({ error: 'send JSON' }, 415);
   try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
   const reason = String(body.reason || '');
   if (!REASONS.has(reason)) return json({ error: 'unknown reason' }, 400);
