@@ -107,7 +107,7 @@ extension, not in storage the scraped website can read.
 - [Data Miner alternative](https://magicscraper.app/data-miner-alternative) and
   [Thunderbit alternative](https://magicscraper.app/thunderbit-alternative): honest comparisons
 - [Use it from an AI assistant (MCP)](https://magicscraper.app/ai-assistants): Claude Desktop, Claude
-  Code, Cursor or VS Code read lists through Magic Scraper in the user's own browser, via the
+  Code, ChatGPT (Codex), Cursor or VS Code read lists through Magic Scraper in the user's own browser, via the
   magic-scraper-mcp helper (Pro, from 2.1.9). Read-only, each site approved by the user, nothing
   sent to us.
 - [Magic Scraper Desktop](https://magicscraper.app/desktop): coming soon for Windows and Linux;
