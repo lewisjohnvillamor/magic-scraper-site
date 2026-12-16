@@ -54,6 +54,7 @@ export async function fingerprint(code) {
 export async function redeem(request, env) {
   if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
   let body;
+  if (!/^application\/json\b/i.test(request.headers.get('content-type') || '')) return json({ error: 'send JSON' }, 415);
   try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
   const code = normalise(body && body.code);
   if (!code) {
@@ -62,11 +63,12 @@ export async function redeem(request, env) {
   if (!CODES.has(await fingerprint(code))) {
     return json({ error: `That code was not recognised. Copy it again from AppSumo, or email ${SUPPORT} with your AppSumo receipt.` }, 404);
   }
-  // The first redemption of each code, for a count. A failure here must not
-  // stop a buyer whose code is good.
+  // The first redemption of each code, for a count. Only the code's
+  // fingerprint is kept: a code is a working licence, so a copy of the table
+  // must not hand any out. A failure here must not stop a good code.
   try {
     await env.DB.prepare(`INSERT OR IGNORE INTO redemptions (code, offer, at) VALUES (?, '', ?)`)
-      .bind(code, new Date().toISOString()).run();
+      .bind(await fingerprint(code), new Date().toISOString()).run();
   } catch (e) { /* the answer below still stands */ }
   return json({ ok: true, code });
 }
