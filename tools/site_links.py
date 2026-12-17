@@ -61,6 +61,7 @@ GROUPS = [
     ]),
     ('Compare', [
         ('/best-free-web-scraper-extensions', 'Best free scraper extensions'),
+        ('/scraper-challenge', 'The scraper challenge'),
         ('/instant-data-scraper-alternative', 'vs Instant Data Scraper'),
         ('/data-miner-alternative', 'vs Data Miner'),
         ('/webscraper-io-alternative', 'vs Web Scraper (webscraper.io)'),

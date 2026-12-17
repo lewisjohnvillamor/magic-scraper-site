@@ -82,6 +82,8 @@
 /scrape-websites-in-other-languages/ /scrape-websites-in-other-languages 301
 /scraped-data-webhook-node-php.html /scraped-data-webhook-node-php 301
 /scraped-data-webhook-node-php/ /scraped-data-webhook-node-php 301
+/scraper-challenge.html /scraper-challenge 301
+/scraper-challenge/ /scraper-challenge 301
 /scraper-column-names-object-object.html /scraper-column-names-object-object 301
 /scraper-column-names-object-object/ /scraper-column-names-object-object 301
 /scraper-duplicate-rows.html /scraper-duplicate-rows 301
@@ -680,6 +682,8 @@
 /demo/parts-hinges/ /demo/parts-hinges 301
 /demo/parts-shelf-supports.html /demo/parts-shelf-supports 301
 /demo/parts-shelf-supports/ /demo/parts-shelf-supports 301
+/demo/price-list.html /demo/price-list 301
+/demo/price-list/ /demo/price-list 301
 /demo/rates.html /demo/rates 301
 /demo/rates/ /demo/rates 301
 /demo/report-2025-903.html /demo/report-2025-903 301

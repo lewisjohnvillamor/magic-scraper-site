@@ -161,6 +161,10 @@ extension, not in storage the scraped website can read.
   directories, chambers, associations and exhibitor lists; keeping only leads not in your CRM
 - [Association member directory scraper](https://magicscraper.app/association-member-directory-scraper):
   a trade association or professional body's member list into Excel, A-Z pages and profiles included
+- [The scraper challenge](https://magicscraper.app/scraper-challenge): twelve sandbox pages
+  (paged lists, infinite scroll, Load more, shadow DOM, an iframe, two tables, a lead list with
+  emails on profile pages, a PDF) run through Magic Scraper, Instant Data Scraper, webclaw and
+  Claude's web fetch, with the losses, the method and the raw results
 - [Instant Data Scraper alternative](https://magicscraper.app/instant-data-scraper-alternative):
   an honest feature comparison. Both tools auto-detect tables and crawl pagination; the
   difference is per-row detail-page collection.

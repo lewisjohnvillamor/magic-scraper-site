@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The scraper challenge: 12 obstacles, 4 tools, honest results</title>
+<meta name="description" content="Twelve practice pages, each built around one thing that trips scrapers up. Magic Scraper, Instant Data Scraper, webclaw and Claude ran through them, and the losses are published too." />
+<link rel="canonical" href="https://magicscraper.app/scraper-challenge" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-var.woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
+<script>document.documentElement.classList.add('js');</script>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://magicscraper.app/scraper-challenge" />
+<meta property="og:title" content="The scraper challenge: 12 obstacles, 4 tools, honest results" />
+<meta property="og:description" content="Twelve practice pages, each built around one thing that trips scrapers up. Magic Scraper, Instant Data Scraper, webclaw and Claude ran through them, and the losses are published too." />
+<meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Magic Scraper",
+      "item": "https://magicscraper.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "The scraper challenge",
+      "item": "https://magicscraper.app/scraper-challenge"
+    }
+  ]
+}
+</script>
+<style>
+table.challenge td small, table.compare td small { color: var(--ink-2); font-size: 13px; }
+table.challenge tbody td:first-child { width: 22%; }
+table.challenge td { font-size: 14px; }
+ul.method li { margin: 0 0 12px; }
+ul.method { padding-left: 20px; }
+ul.method code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap">
+  <div class="masthead">
+    <a class="logo" href="/">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--paper)"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20 L14 10" /><path d="M18 3 v5 M15.5 5.5 h5" />
+        </svg>
+      </span>
+      <span class="wordmark">Magic Scraper</span>
+    </a>
+    <button class="burger" type="button" aria-label="Menu"
+            aria-expanded="false" aria-controls="site-nav"><span class="bars"></span></button>
+    <nav id="site-nav">
+      <a href="/guides">Guides</a>
+      <a href="/desktop">Desktop</a>
+      <a href="/#price">Pricing</a>
+      <a href="/demo/">Sandbox</a>
+      <a href="/services">Services</a>
+      <a href="/support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Challenge<span class="sep">/</span>Run on 17 December 2026</p>
+    <h1>The scraper <i>challenge</i>.</h1>
+    <p class="standfirst">Twelve practice pages, each built around one thing that trips scrapers up.
+      Four tools went through them the way a person would use each one, and we counted what came
+      back. Including where we lost.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="short">
+    <h2>The short version</h2>
+    <div class="claim">
+      <p><b>Magic Scraper 2.1.10</b> got every row, as a table, on 11 of the 12. It lost the
+        PDF outright, and it did not offer infinite scroll by itself.</p>
+      <p><b>Instant Data Scraper</b> got 8, and was twice as fast on the 2,000-row list.
+        <b>webclaw</b> got 2 as tables, and most of the rest as page text, the PDF included.
+        <b>Claude</b>, with only its web fetch, got 5.</p>
+      <p><b>We wrote the sandbox</b>, so read this with that in mind. It is why the method and
+        the raw results are below, and why we added a page we knew we would fail.</p>
+    </div>
+  </section>
+
+  <section id="obstacles">
+    <h2>The twelve obstacles</h2>
+    <p class="deck">All on our practice sandbox. Open any of them and try your own scraper. The
+      correct answers were counted from each page by hand, fully expanded.</p>
+    <div class="compare-scroll">
+    <table class="compare">
+      <thead><tr><th>Page</th><th>What makes it hard</th><th>Correct answer</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/demo/table">A plain table</a></td><td>The easy one, as a baseline.</td><td>50 rows × 7 columns</td></tr>
+        <tr><td><a href="/demo/catalogue">A paged card grid</a></td><td>Six pages behind a Next link; cards, not a table.</td><td>54 products over 6 pages</td></tr>
+        <tr><td><a href="/demo/pager-ja-1">A Japanese pager</a></td><td>The Next link says 次へ.</td><td>30 over 3 pages</td></tr>
+        <tr><td><a href="/demo/scroll">Infinite scroll</a></td><td>More rows arrive only as you scroll.</td><td>40 (8 on load)</td></tr>
+        <tr><td><a href="/demo/reviews">A Load more button</a></td><td>A button, not a link, adds rows in place.</td><td>48 (12 on load)</td></tr>
+        <tr><td><a href="/demo/bulk">A long one</a></td><td>Forty pages.</td><td>2,000 rows</td></tr>
+        <tr><td><a href="/demo/shadow">A shadow root</a></td><td>The products are inside a web component.</td><td>12</td></tr>
+        <tr><td><a href="/demo/iframe">A table in an iframe</a></td><td>The table is a separate document inside the page.</td><td>24</td></tr>
+        <tr><td><a href="/demo/stock">A grid with no table</a></td><td>Looks like a table, built from divs.</td><td>30 rows × 6 columns</td></tr>
+        <tr><td><a href="/demo/rates">Two tables</a></td><td>The task asks for the smaller one.</td><td>8 rows × 5 columns</td></tr>
+        <tr><td><a href="/demo/directory">A lead list</a></td><td>The email is on each business's own page, not the list.</td><td>24 businesses, 24 emails</td></tr>
+        <tr><td><a href="/demo/price-list.pdf">A PDF price list</a></td><td>There is no web page with the rows in it at all.</td><td>30 rows × 7 columns</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <p class="deck"><span aria-hidden="true">✓</span> every row, as rows and columns.
+      <span aria-hidden="true">·</span> every row is there, but as page text you still have to split
+      into columns, or some of the rows. <span aria-hidden="true">—</span> none, or nearly none.</p>
+    <div class="compare-scroll">
+    <table class="compare challenge">
+      <thead><tr><td></td><th>Magic Scraper 2.1.10</th><th>Instant Data Scraper 1.10.2</th><th>webclaw 0.7.7</th><th>Claude, web fetch only</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/demo/table">A plain table</a><br><small>50 rows × 7 columns</small></td><td class="y">50</td><td class="y">50</td><td class="y">50 with <code style="white-space:nowrap">--tables</code></td><td class="y">50</td></tr>
+        <tr><td><a href="/demo/catalogue">A paged card grid</a><br><small>54 products over 6 pages</small></td><td class="y">54</td><td class="y">54, after one “Try another table”</td><td class="q">54 as page text, with <code style="white-space:nowrap">--crawl</code></td><td class="y">54, fetching all 6 pages</td></tr>
+        <tr><td><a href="/demo/pager-ja-1">A Japanese pager</a><br><small>30 over 3 pages</small></td><td class="y">30</td><td class="y">30</td><td class="q">30 as page text</td><td class="y">30</td></tr>
+        <tr><td><a href="/demo/scroll">Infinite scroll</a><br><small>40 (8 on load)</small></td><td class="y">40 with Infinite scroll ticked; 8 if you only press what it offers</td><td class="y">40 with Infinite scroll ticked</td><td class="q">40 as page text, with <code style="white-space:nowrap">--scroll</code></td><td class="n">0: the rows are drawn by script</td></tr>
+        <tr><td><a href="/demo/reviews">A Load more button</a><br><small>48 (12 on load)</small></td><td class="y">48</td><td class="y">48</td><td class="q">12 on screen; the rest only from data the page embeds</td><td class="q">12: Load more cannot be pressed</td></tr>
+        <tr><td><a href="/demo/bulk">A long one</a><br><small>2,000 rows</small></td><td class="y">2,000 in 124 s</td><td class="y">2,000 in 58 s</td><td class="q">2,000 as page text</td><td class="q">50, then stopped: 40 pages was too many to fetch</td></tr>
+        <tr><td><a href="/demo/shadow">A shadow root</a><br><small>12</small></td><td class="y">12</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td><a href="/demo/iframe">A table in an iframe</a><br><small>24</small></td><td class="y">24</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td><a href="/demo/stock">A grid with no table</a><br><small>30 rows × 6 columns</small></td><td class="y">30</td><td class="y">30</td><td class="q">30 as page text</td><td class="y">30</td></tr>
+        <tr><td><a href="/demo/rates">Two tables</a><br><small>8 rows × 5 columns</small></td><td class="y">8, from Wrong list? › Another table</td><td class="y">8, after two “Try another table”</td><td class="y">8, and the other table, with <code style="white-space:nowrap">--tables</code></td><td class="y">8</td></tr>
+        <tr><td><a href="/demo/directory">A lead list</a><br><small>24 businesses, 24 emails</small></td><td class="y">24 with all 24 emails, by drill-down</td><td class="q">24, no emails: it does not open profile pages</td><td class="q">24 emails as the text of 24 pages, not joined to the list</td><td class="n">no emails: stopped after the first page</td></tr>
+        <tr><td><a href="/demo/price-list.pdf">A PDF price list</a><br><small>30 rows × 7 columns</small></td><td class="n">0: “No repeated data found”</td><td class="n">0</td><td class="q">30 as text; <code style="white-space:nowrap">--tables</code> finds none</td><td class="n">0: web fetch returned compressed bytes</td></tr>
+        <tr><td><b>Every row, as a table</b></td><td><b>11 of 12</b></td><td><b>8 of 12</b></td><td><b>2 of 12</b></td><td><b>5 of 12</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="aside">webclaw is a command-line tool that turns pages into text and Markdown for AI
+      pipelines, so page text is often exactly what it is for. It is marked · because the task was a
+      table. Claude with its full set of tools, not just web fetch, can do more: it could run a
+      browser, or read a PDF it has saved. This run gave it web fetch only.</p>
+  </section>
+
+  <section id="losses">
+    <h2>Where we lost, and what we did about it</h2>
+    <h3>The PDF: 0 of 30</h3>
+    <p>A supplier price list that only exists as a PDF. Magic Scraper read the browser's PDF viewer,
+      found no list in it and said so. webclaw read the text out of the file; Instant Data Scraper and
+      Claude's web fetch got nothing.</p>
+    <p><b>Fixed in the next version.</b> When the tab is a PDF, Magic Scraper now reads the file in that
+      tab, with pdf.js bundled into the extension, and rebuilds its tables from how the text lines up:
+      the header, the columns, cells that wrap onto a second line, a table that runs over several
+      pages. The same price list: 30 of 30, all 7 columns. A scanned PDF is a picture of text with
+      nothing in it to read, and it says so.</p>
+    <h3>Infinite scroll: 8 of 40 unless you knew to tick it</h3>
+    <p>The feed has no Next button, and the panel did not say that scrolling was the way on. With
+      <i>Infinite scroll</i> ticked it got all 40, and so did Instant Data Scraper, which needs the
+      same tick. Getting 8 is still a loss for anyone who doesn't know.</p>
+    <p><b>Fixed in the next version.</b> Where a list runs past the screen and there is no Next
+      button, the panel offers <i>Try scrolling for more</i>. Pressing it gets all 40.</p>
+    <h3>Two bugs the runs turned up</h3>
+    <p>Running every page in one browser, two things went wrong that a clean start hid.
+      <i>Infinite scroll</i>, once ticked on the feed, was remembered for the whole site, so the
+      next page scrolled instead of following its Next button: 12 of 48 reviews, 50 of 2,000 rows,
+      while the panel said it had found a Next button. And the lead list's drill-down details were
+      exported again from the PDF, a page with no list on it.</p>
+    <p><b>Both fixed in the next version.</b> Infinite scroll is remembered for the page it was ticked
+      on, and saved drill-down details stay with the list they came from. Fixing the first turned up
+      a third: on the <i>Fast</i> setting, a feed that took a moment to load ended after the first
+      screen. Also fixed. Each has a test.</p>
+    <h3>Speed: 124 s against 58 s on 2,000 rows</h3>
+    <p>Instant Data Scraper moves to the next page as soon as it changes. Magic Scraper's
+      <i>Normal</i> speed waits 1 to 5 seconds between pages, on purpose, so a crawl looks less like a
+      robot and is less likely to be blocked. <i>Fast</i> waits up to a second. We have left the default
+      as it is.</p>
+    <h3>The next version, through the same twelve</h3>
+    <p>12 of 12, every page in one browser one after another, with no clean starts. It is in
+      development and not in the stores yet; this page will say when it is.</p>
+    <div class="compare-scroll">
+    <table class="compare">
+      <thead><tr><td></td><th>2.1.10, in the stores</th><th>Next version</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/demo/scroll">Infinite scroll</a></td><td class="q">8 as offered, 40 with the tick</td><td class="y">40: offers “Try scrolling for more”</td></tr>
+        <tr><td><a href="/demo/price-list.pdf">A PDF price list</a></td><td class="n">0: “No repeated data found”</td><td class="y">30 × 7</td></tr>
+        <tr><td>The other ten</td><td class="y">every row</td><td class="y">every row</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>How it was run</h2>
+    <ul class="method">
+      <li><b>As a person would.</b> Each tool used the way its own instructions describe: the buttons
+        it offers, its documented options, no hand-written selectors or code.</li>
+      <li><b>Defaults.</b> Default speed and delays for every tool. Magic Scraper with Pro on, which
+        only matters for the lead list, where free drill-down stops at three rows.</li>
+      <li><b>Counted by key.</b> Rows were counted by each one's own key, such as the SKU, so a
+        duplicate does not count twice and a row split in two is not two rows. Reviews were counted by
+        the whole review, because some reviewers share a name.</li>
+      <li><b>Magic Scraper 2.1.10</b> (Chrome): open the page, open the panel, press what its status
+        bar offers (<i>Start crawling</i>), then export JSON. On the two-table page, <i>Wrong list? ›
+        Another table</i>. On the lead list, drill-down on the business link. These are clean starts:
+        the pages the first bug spoiled were run again in a fresh browser profile, as Instant Data
+        Scraper's all were.</li>
+      <li><b>Instant Data Scraper 1.10.2</b> (Chrome Web Store build): open it on the page; if its table
+        was not the one asked for, <i>Try another table</i> until it was; <i>Locate “Next” button</i> and
+        click the page's Next or Load more; <i>Infinite scroll</i> on the feed; <i>Start crawling</i>; then
+        CSV. A fresh profile for each page.</li>
+      <li><b>webclaw 0.7.7</b>: its documented flags, one command per page, for example
+        <code>webclaw https://magicscraper.app/demo/table --tables</code>, <code>--crawl</code> for
+        paged lists, <code>--render always --scroll</code> for the feed. Pages that need a browser used
+        webclaw built from its v0.7.7 tag with its documented <code>browser</code> feature, which the
+        release download does not include. <code>--ignore-robots</code> was used for the crawls, because
+        the site's robots.txt keeps every crawler out of the sandbox's inner pages (pages 2 to 40 of
+        the long list, the business profiles) so they stay out of search results.</li>
+      <li><b>Claude</b> in Claude Code, with only its web fetch tool, asked for each page in plain
+        words (“Get every product in this catalogue, all pages”) and told it may follow Next links and
+        profile pages, and must not guess.</li>
+    </ul>
+    <p>Everything each tool returned, page by page, is in
+      <a href="/demo/challenge-results.json">the raw results</a> (JSON).</p>
+  </section>
+
+  <section id="yours">
+    <h2>Run it yourself</h2>
+    <p>Every page above is public and free to scrape. If you make a scraper, or use one we did not try,
+      run it through the twelve and
+      <a href="mailto:support@magicscraper.app?subject=Scraper%20challenge%20results">send us what you
+      got</a>, with the version and how you ran it. We will add it here, including if it beats us. If we
+      got your tool wrong, tell us the same way and we will run it again.</p>
+    <p class="aside">Instant Data Scraper is published by Flavr Technology, LP; webclaw is by its own
+      authors on GitHub; Claude is made by Anthropic. We are not affiliated with any of them, and this
+      is our test, not theirs.</p>
+  </section>
+
+</div>
+
+</main>
+
+<div class="wrap">
+  <!-- site-links --><nav class="site-links" aria-label="More from Magic Scraper"><div><p class="sl-h">Get a list</p><ul><li><a href="/lead-generation">Lead lists</a></li><li><a href="/business-directory-scraper">Business directories</a></li><li><a href="/list-of-businesses-in-an-area">Businesses in an area</a></li><li><a href="/chamber-of-commerce-directory-scraper">Chamber of commerce members</a></li><li><a href="/association-member-directory-scraper">Association members</a></li><li><a href="/trade-show-exhibitor-list">Trade show exhibitors</a></li><li><a href="/track-website-price-changes">Track price changes</a></li><li><a href="/scrape-list-of-urls">A list of URLs</a></li><li><a href="/copy-table-from-website-to-excel">A table into Excel</a></li><li><a href="/scrape-website-to-google-sheets">Into Google Sheets</a></li><li><a href="/drill-down">The page behind each row</a></li><li><a href="/scraped-data-webhook-node-php">To your server by webhook</a></li></ul></div><div><p class="sl-h">Site guides</p><ul><li><a href="/site-guides">All site guides</a></li><li><a href="/yellow-pages-scraper">Yellow Pages</a></li><li><a href="/amazon-search-results-scraper">Amazon search</a></li><li><a href="/shopify-store-scraper">Shopify stores</a></li><li><a href="/capterra-scraper">Capterra</a></li><li><a href="/eventbrite-scraper">Eventbrite</a></li><li><a href="/we-work-remotely-scraper">We Work Remotely</a></li><li><a href="/yahoo-finance-scraper">Yahoo Finance</a></li><li><a href="/coinmarketcap-scraper">CoinMarketCap</a></li><li><a href="/wikipedia-table-scraper">Wikipedia tables</a></li><li><a href="/reddit-scraper">Reddit</a></li><li><a href="/hacker-news-scraper">Hacker News</a></li><li><a href="/stack-overflow-scraper">Stack Overflow</a></li><li><a href="/dev-to-scraper">DEV</a></li><li><a href="/hugging-face-scraper">Hugging Face</a></li><li><a href="/pubmed-scraper">PubMed</a></li><li><a href="/arxiv-scraper">arXiv</a></li><li><a href="/steam-scraper">Steam</a></li><li><a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a></li><li><a href="/supported-sites">Sites read by name</a></li></ul></div><div><p class="sl-h">Compare</p><ul><li><a href="/best-free-web-scraper-extensions">Best free scraper extensions</a></li><li><span aria-current="page">The scraper challenge</span></li><li><a href="/instant-data-scraper-alternative">vs Instant Data Scraper</a></li><li><a href="/data-miner-alternative">vs Data Miner</a></li><li><a href="/webscraper-io-alternative">vs Web Scraper (webscraper.io)</a></li><li><a href="/thunderbit-alternative">vs Thunderbit</a></li><li><a href="/ultimate-web-scraper-alternative">vs Ultimate Web Scraper</a></li><li><a href="/no-code-web-scraper-alternative">vs No Code Web Scraper</a></li><li><a href="/web-scraper-no-subscription">No subscription</a></li><li><a href="/web-scraper-extension-for-edge">For Microsoft Edge</a></li><li><a href="/web-scraper-extension-privacy">Is a scraper extension safe?</a></li></ul></div><div><p class="sl-h">Fix a problem</p><ul><li><a href="/scraper-not-working-on-this-site">It finds nothing</a></li><li><a href="/scraper-only-scrapes-first-page">Only the first page</a></li><li><a href="/scraper-stops-after-a-few-pages">Stops after a few pages</a></li><li><a href="/scraper-missing-data">Missing rows or columns</a></li><li><a href="/scraper-duplicate-rows">Duplicate rows</a></li><li><a href="/scraper-column-names-object-object">Odd column names</a></li><li><a href="/scraper-popup-keeps-closing">The popup keeps closing</a></li><li><a href="/web-scraper-blocked-captcha">Blocked or a captcha</a></li><li><a href="/is-it-legal-to-scrape-a-business-directory">Is it legal?</a></li><li><a href="/support">Support</a></li></ul></div><div><p class="sl-h">Learn</p><ul><li><a href="/how-to-use-magic-scraper">How to use it</a></li><li><a href="/guides">All guides</a></li><li><a href="/demo/">Practice sandbox</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/requests">Feature requests</a></li><li><a href="/scrape-websites-in-other-languages">Sites in other languages</a></li><li><a href="/web-scraper-deutsche-websites">Deutsch</a></li><li><a href="/web-scraper-sites-francais">Français</a></li><li><a href="/web-scraper-sitios-en-espanol">Español</a></li><li><a href="/scraper-japanese-websites">日本語</a></li><li><a href="/desktop">Desktop app</a></li><li><a href="/ai-assistants">Use it from Claude or ChatGPT</a></li><li><a href="/docs/api">Desktop API</a></li><li><a href="/magic-snippers">Magic Snippers</a></li><li><a href="/services">Done for you</a></li></ul></div></nav><!-- /site-links -->
+  <footer>
+    <span>Magic Scraper</span>
+    <a href="/">Home</a>
+    <a href="/business-directory-scraper">Scrape a business directory</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/affiliates">Affiliates</a>
+    <a class="sep" href="/support">Support</a>
+  </footer>
+</div>
+
+<script src="nav.js" defer></script>
+</body>
+</html>

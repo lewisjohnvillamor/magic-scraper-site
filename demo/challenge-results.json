@@ -1,0 +1,825 @@
+{
+ "challenge": "https://magicscraper.app/scraper-challenge",
+ "run_on": "2026-12-17",
+ "correct": {
+  "table": "50 rows x 7 columns",
+  "catalogue": "54 over 6 pages",
+  "pager_ja": "30 over 3 pages",
+  "scroll": "40 (8 on load)",
+  "reviews": "48 (12 on load)",
+  "bulk": "2,000 over 40 pages",
+  "shadow": "12",
+  "iframe": "24",
+  "stock": "30 rows x 6 columns",
+  "rates": "the smaller table: 8 rows x 5 columns",
+  "directory": "24 businesses, each with an email on its profile page",
+  "pdf": "30 rows x 7 columns"
+ },
+ "tools": [
+  {
+   "tool": "Magic Scraper",
+   "version": "2.1.10 (in the stores)",
+   "results": {
+    "table": {
+     "rows": 50,
+     "cols": 8,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "MAKER",
+      "CATEGORY",
+      "RETAIL",
+      "TRADE",
+      "ON HAND"
+     ],
+     "emails": 0,
+     "secs": 15,
+     "log": [
+      "found: Found 50 rows and 8 columns. Not the one you wanted? There are 9 others under Wrong list?",
+      "offered: []",
+      "end: Found 50 rows and 8 columns. Not the one you wanted? There are 9 others under Wrong list?"
+     ]
+    },
+    "catalogue": {
+     "rows": 54,
+     "cols": 10,
+     "columns": [
+      "Flag",
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Was",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 27,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 54 rows across 6 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "pager_ja": {
+     "rows": 30,
+     "cols": 5,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 18,
+     "log": [
+      "found: Found a Next button (“次へ ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 30 rows across 3 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "scroll": {
+     "rows": 8,
+     "cols": 8,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Found 8 rows and 8 columns. Not the one you wanted? There are 19 others under Wrong list?",
+      "offered: []",
+      "end: Found 8 rows and 8 columns. Not the one you wanted? There are 19 others under Wrong list?"
+     ]
+    },
+    "scroll_option": {
+     "rows": 40,
+     "cols": 8,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 26,
+     "log": [
+      "found: Found 8 rows and 8 columns. Not the one you wanted? There are 19 others under Wrong list?",
+      "ticked Infinite scroll, pressed: Start crawling",
+      "end: Done. Collected 40 rows across 4 pages. Stopped because scrolling stopped producing new rows - you are at the end.See the rowsExport CSV"
+     ]
+    },
+    "reviews": {
+     "rows": 48,
+     "cols": 8,
+     "columns": [
+      "Who",
+      "Stars",
+      "When",
+      "Text",
+      "Link Text",
+      "Link",
+      "Text 2",
+      "Text 3"
+     ],
+     "emails": 0,
+     "secs": 25,
+     "log": [
+      "found: Found a Next button (“Load more reviews”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 48 rows across 4 pages. Stopped because the \"Next\" control disappeared from the page.See the rowsExport CSV"
+     ]
+    },
+    "bulk": {
+     "rows": 2000,
+     "cols": 12,
+     "columns": [
+      "SKU",
+      "PRODUCT",
+      "PRODUCT Link",
+      "MAKER",
+      "CATEGORY",
+      "PACK",
+      "PRICE",
+      "WAS",
+      "STOCK",
+      "LEAD TIME",
+      "RATING",
+      "REVIEWS"
+     ],
+     "emails": 0,
+     "secs": 124,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 2000 rows across 40 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "shadow": {
+     "rows": 12,
+     "cols": 7,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Found 12 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?",
+      "offered: []",
+      "end: Found 12 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?"
+     ]
+    },
+    "iframe": {
+     "rows": 24,
+     "cols": 7,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "MAKER",
+      "WIGAN",
+      "ROTTERDAM",
+      "NEXT DISPATCH"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Found 24 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?",
+      "offered: []",
+      "end: Found 24 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?"
+     ]
+    },
+    "stock": {
+     "rows": 30,
+     "cols": 7,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "BIN",
+      "WIGAN",
+      "ROTTERDAM",
+      "STATUS"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Found 30 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?",
+      "offered: []",
+      "end: Found 30 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?"
+     ]
+    },
+    "rates": {
+     "rows": 8,
+     "cols": 5,
+     "columns": [
+      "ZONE",
+      "COVERS",
+      "TRANSIT",
+      "STANDARD",
+      "TRADE"
+     ],
+     "emails": 0,
+     "secs": 19,
+     "log": [
+      "found: Found 14 rows and 6 columns. Not the one you wanted? There are 11 others under Wrong list?",
+      "another table: Found 8 rows and 5 columns. Not the one you wanted? There are 11 others under Wrong list?",
+      "offered: []",
+      "end: Found 8 rows and 5 columns. Not the one you wanted? There are 11 others under Wrong list?"
+     ]
+    },
+    "directory": {
+     "rows": 24,
+     "cols": 13,
+     "columns": [
+      "Title",
+      "Link",
+      "Trade",
+      "Phone",
+      "detail:title",
+      "detail:h1",
+      "detail:Address",
+      "detail:Phone",
+      "detail:Email",
+      "detail:Website",
+      "detail:Opening hours",
+      "detail:Established",
+      "detail:source"
+     ],
+     "emails": 24,
+     "secs": 95,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "drill: preview confirmed",
+      "pressed: Start crawl + drill-down",
+      "end: Done. Collected 24 rows across 3 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "pdf": {
+     "rows": 0,
+     "cols": 0,
+     "columns": [],
+     "emails": 0,
+     "secs": 15,
+     "log": [
+      "found: No repeated data found. Under “Wrong list?”, try “Another table”, or “Pick manually” to point at the rows yourself.Tell ",
+      "offered: [\"Tell us which site\"]",
+      "end: No repeated data found. Under “Wrong list?”, try “Another table”, or “Pick manually” to point at the rows yourself.Tell us which site"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "Magic Scraper",
+   "version": "next release (development build, not yet in the stores)",
+   "results": {
+    "table": {
+     "rows": 50,
+     "cols": 8,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "MAKER",
+      "CATEGORY",
+      "RETAIL",
+      "TRADE",
+      "ON HAND"
+     ],
+     "emails": 0,
+     "secs": 15,
+     "log": [
+      "found: Found 50 rows and 8 columns. Not the one you wanted? There are 9 others under Wrong list?",
+      "offered: []",
+      "end: Found 50 rows and 8 columns. Not the one you wanted? There are 9 others under Wrong list?"
+     ]
+    },
+    "catalogue": {
+     "rows": 54,
+     "cols": 10,
+     "columns": [
+      "Flag",
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Was",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 29,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 54 rows across 6 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "pager_ja": {
+     "rows": 30,
+     "cols": 5,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 20,
+     "log": [
+      "found: Found a Next button (“次へ ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 30 rows across 3 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "scroll": {
+     "rows": 40,
+     "cols": 8,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 21,
+     "log": [
+      "found: Found 8 rows and 8 columns. Not the one you wanted? There are 19 others under Wrong list?Scroll for more rows",
+      "offered: [\"Scroll for more rows\"]",
+      "pressed: Scroll for more rows",
+      "end: Done. Collected 40 rows across 4 pages. Stopped because scrolling stopped producing new rows - you are at the end.See the rowsExport CSV"
+     ]
+    },
+    "scroll_option": {
+     "rows": 40,
+     "cols": 8,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Stock",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 27,
+     "log": [
+      "found: Found 8 rows and 8 columns. Not the one you wanted? There are 19 others under Wrong list?Scroll for more rows",
+      "ticked Infinite scroll, pressed: Start crawling",
+      "end: Done. Collected 40 rows across 4 pages. Stopped because scrolling stopped producing new rows - you are at the end.See the rowsExport CSV"
+     ]
+    },
+    "reviews": {
+     "rows": 48,
+     "cols": 8,
+     "columns": [
+      "Who",
+      "Stars",
+      "When",
+      "Text",
+      "Link Text",
+      "Link",
+      "Text 2",
+      "Text 3"
+     ],
+     "emails": 0,
+     "secs": 21,
+     "log": [
+      "found: Found a Next button (“Load more reviews”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 48 rows across 4 pages. Stopped because the \"Next\" control disappeared from the page.See the rowsExport CSV"
+     ]
+    },
+    "bulk": {
+     "rows": 2000,
+     "cols": 12,
+     "columns": [
+      "SKU",
+      "PRODUCT",
+      "PRODUCT Link",
+      "MAKER",
+      "CATEGORY",
+      "PACK",
+      "PRICE",
+      "WAS",
+      "STOCK",
+      "LEAD TIME",
+      "RATING",
+      "REVIEWS"
+     ],
+     "emails": 0,
+     "secs": 138,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "offered: [\"Start crawling\"]",
+      "pressed: Start crawling",
+      "end: Done. Collected 2000 rows across 40 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "shadow": {
+     "rows": 12,
+     "cols": 7,
+     "columns": [
+      "Link",
+      "Title",
+      "Maker",
+      "Price",
+      "Stars",
+      "Rating",
+      "Sku"
+     ],
+     "emails": 0,
+     "secs": 22,
+     "log": [
+      "found: Found 12 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?Scroll for more rows",
+      "offered: [\"Scroll for more rows\"]",
+      "pressed: Scroll for more rows",
+      "end: Done. Collected 12 rows across 3 pages. Stopped because scrolling stopped producing new rows - you are at the end.See the rowsExport CSV"
+     ]
+    },
+    "iframe": {
+     "rows": 24,
+     "cols": 7,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "MAKER",
+      "WIGAN",
+      "ROTTERDAM",
+      "NEXT DISPATCH"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Found 24 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?",
+      "offered: []",
+      "end: Found 24 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?"
+     ]
+    },
+    "stock": {
+     "rows": 30,
+     "cols": 7,
+     "columns": [
+      "PRODUCT",
+      "PRODUCT Link",
+      "SKU",
+      "BIN",
+      "WIGAN",
+      "ROTTERDAM",
+      "STATUS"
+     ],
+     "emails": 0,
+     "secs": 22,
+     "log": [
+      "found: Found 30 rows and 7 columns. Not the one you wanted? There are 10 others under Wrong list?Scroll for more rows",
+      "offered: [\"Scroll for more rows\"]",
+      "pressed: Scroll for more rows",
+      "end: Done. Collected 30 rows across 3 pages. Stopped because scrolling stopped producing new rows - you are at the end.See the rowsExport CSV"
+     ]
+    },
+    "rates": {
+     "rows": 8,
+     "cols": 5,
+     "columns": [
+      "ZONE",
+      "COVERS",
+      "TRANSIT",
+      "STANDARD",
+      "TRADE"
+     ],
+     "emails": 0,
+     "secs": 19,
+     "log": [
+      "found: Found 14 rows and 6 columns. Not the one you wanted? There are 11 others under Wrong list?",
+      "another table: Found 8 rows and 5 columns. Not the one you wanted? There are 11 others under Wrong list?",
+      "offered: []",
+      "end: Found 8 rows and 5 columns. Not the one you wanted? There are 11 others under Wrong list?"
+     ]
+    },
+    "directory": {
+     "rows": 24,
+     "cols": 13,
+     "columns": [
+      "Title",
+      "Link",
+      "Trade",
+      "Phone",
+      "detail:title",
+      "detail:h1",
+      "detail:Address",
+      "detail:Phone",
+      "detail:Email",
+      "detail:Website",
+      "detail:Opening hours",
+      "detail:Established",
+      "detail:source"
+     ],
+     "emails": 24,
+     "secs": 94,
+     "log": [
+      "found: Found a Next button (“Next ›”): this list has more pages.Start crawling",
+      "drill: preview confirmed",
+      "pressed: Start crawl + drill-down",
+      "end: Done. Collected 24 rows across 3 pages. Stopped because there was no further \"Next\" link.See the rowsExport CSV"
+     ]
+    },
+    "pdf": {
+     "rows": 30,
+     "cols": 7,
+     "columns": [
+      "Product",
+      "SKU",
+      "Maker",
+      "Category",
+      "Retail",
+      "Trade",
+      "On hand"
+     ],
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "found: Restored your setup for this site.",
+      "offered: []",
+      "end: Restored your setup for this site."
+     ]
+    }
+   }
+  },
+  {
+   "tool": "Instant Data Scraper",
+   "version": "1.10.2",
+   "results": {
+    "table": {
+     "rows": 50,
+     "secs": 8,
+     "log": [
+      "picked list after 0 x \"Try another table\": 50 keys"
+     ]
+    },
+    "catalogue": {
+     "rows": 54,
+     "secs": 20,
+     "log": [
+      "picked list after 1 x \"Try another table\": 9 keys",
+      "clicked Next on the page: a.next",
+      "Start crawling",
+      "end: Pages scraped: 6 Rows collected: 54"
+     ]
+    },
+    "pager_ja": {
+     "rows": 30,
+     "secs": 14,
+     "log": [
+      "picked list after 0 x \"Try another table\": 10 keys",
+      "clicked Next on the page: text=次へ",
+      "Start crawling",
+      "end: Pages scraped: 3 Rows collected: 30"
+     ]
+    },
+    "scroll": {
+     "rows": 40,
+     "secs": 17,
+     "log": [
+      "picked list after 1 x \"Try another table\": 8 keys",
+      "ticked Infinite scroll",
+      "Start crawling",
+      "end: Pages scraped: 2 Rows collected: 40"
+     ]
+    },
+    "reviews": {
+     "rows": 48,
+     "secs": 14,
+     "log": [
+      "picked list after 0 x \"Try another table\": 12 keys",
+      "clicked Next on the page: #more",
+      "Start crawling",
+      "end: Pages scraped: 3 Rows collected: 48"
+     ],
+     "note": "48 distinct reviews (who+date+item+text); 43 distinct reviewer names, because some names repeat in the data"
+    },
+    "bulk": {
+     "rows": 2000,
+     "secs": 58,
+     "log": [
+      "picked list after 0 x \"Try another table\": 50 keys",
+      "clicked Next on the page: a:has-text(\"Next\")",
+      "Start crawling",
+      "end: Pages scraped: 40 Rows collected: 2000"
+     ]
+    },
+    "shadow": {
+     "rows": 0,
+     "secs": 33,
+     "log": [
+      "picked list after 16 x \"Try another table\": 0 keys"
+     ]
+    },
+    "iframe": {
+     "rows": 0,
+     "secs": 33,
+     "log": [
+      "picked list after 16 x \"Try another table\": 0 keys"
+     ]
+    },
+    "stock": {
+     "rows": 30,
+     "secs": 8,
+     "log": [
+      "picked list after 0 x \"Try another table\": 30 keys"
+     ]
+    },
+    "rates": {
+     "rows": 8,
+     "secs": 11,
+     "log": [
+      "picked list after 2 x \"Try another table\": 8 keys"
+     ]
+    },
+    "directory": {
+     "rows": 24,
+     "emails": 0,
+     "secs": 14,
+     "log": [
+      "picked list after 0 x \"Try another table\": 8 keys",
+      "clicked Next on the page: a:has-text(\"Next\")",
+      "Start crawling",
+      "end: Pages scraped: 3 Rows collected: 24"
+     ]
+    },
+    "pdf": {
+     "rows": 0,
+     "secs": 640,
+     "log": [
+      "picked list after 16 x \"Try another table\": 0 keys"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "webclaw",
+   "version": "0.7.7",
+   "results": {
+    "table": {
+     "rows": 50,
+     "cols": 7,
+     "kind": "rows",
+     "how": "--tables"
+    },
+    "catalogue": {
+     "rows": 54,
+     "kind": "text",
+     "how": "--crawl (6 pages as page text)"
+    },
+    "catalogue_one_page_similar": {
+     "rows": 9,
+     "kind": "rows",
+     "how": "--find-text <one name> --similar (one page only)"
+    },
+    "pager_ja": {
+     "rows": 30,
+     "kind": "text",
+     "how": "--crawl"
+    },
+    "scroll": {
+     "rows": 40,
+     "kind": "text",
+     "how": "--render always --scroll"
+    },
+    "reviews": {
+     "rows": 12,
+     "rows_with_embedded": 48,
+     "kind": "text",
+     "how": "--render always (Load more cannot be pressed without writing a selector for --actions)",
+     "note": "12 reviews visible on load; the other 36 appear only because the sandbox embeds them in the page as data, printed raw"
+    },
+    "bulk": {
+     "rows": 2000,
+     "kind": "text",
+     "how": "--crawl (40 pages)"
+    },
+    "shadow": {
+     "rows": 0,
+     "kind": "text",
+     "how": "--render always"
+    },
+    "iframe": {
+     "rows": 0,
+     "kind": "text",
+     "how": "--render always / --tables"
+    },
+    "stock": {
+     "rows": 30,
+     "kind": "text",
+     "how": "page text"
+    },
+    "rates": {
+     "rows": 8,
+     "tables": [
+      8,
+      14
+     ],
+     "kind": "rows",
+     "how": "--tables (every table on the page)"
+    },
+    "directory": {
+     "rows": 24,
+     "kind": "text",
+     "how": "--crawl into the 24 profile pages (each page as text, not columns on the list)"
+    },
+    "pdf": {
+     "rows": 30,
+     "kind": "text",
+     "how": "PDF as text"
+    }
+   }
+  },
+  {
+   "tool": "Claude (web fetch only)",
+   "version": "Claude Code web fetch tool, December 2026",
+   "results": {
+    "table": {
+     "rows": 50
+    },
+    "catalogue": {
+     "rows": 54,
+     "note": "fetched all 6 pages"
+    },
+    "pager_ja": {
+     "rows": 30
+    },
+    "scroll": {
+     "rows": 0,
+     "note": "the list is drawn by script as you scroll; the fetched page has none of it"
+    },
+    "reviews": {
+     "rows": 12,
+     "note": "the 12 in the page; Load more cannot be pressed"
+    },
+    "bulk": {
+     "rows": 50,
+     "note": "stopped after page 1 of 40: too many pages to fetch one by one"
+    },
+    "shadow": {
+     "rows": 0
+    },
+    "iframe": {
+     "rows": 0,
+     "note": "the table is in a separate document the page loads"
+    },
+    "stock": {
+     "rows": 30
+    },
+    "rates": {
+     "rows": 8
+    },
+    "directory": {
+     "rows": 8,
+     "emails": 0,
+     "note": "stopped after the first page of the list, without opening profile pages"
+    },
+    "pdf": {
+     "rows": 0,
+     "note": "web fetch returned the PDF's compressed bytes, not its text"
+    }
+   }
+  }
+ ]
+}
