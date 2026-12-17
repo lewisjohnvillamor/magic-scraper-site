@@ -63,7 +63,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Use Magic Scraper from your AI assistant.</h1>
-  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients &middot; Magic Scraper 2.1.9 or later, Pro</p>
+  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients &middot; Magic Scraper 2.1.9 or later with Pro (2.1.10 to connect without a code)</p>
 
   <p>Ask your assistant <i>&ldquo;get every listing on this directory into a table&rdquo;</i> and
     Magic Scraper does it in <b>your own browser</b>: it opens the page in a tab, finds the list,
@@ -74,7 +74,8 @@
   <ul>
     <li>Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
       <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
-      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, version 2.1.9 or later, with <a href="/#price">Pro</a>.</li>
+      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, version 2.1.9 or later, with <a href="/#price">Pro</a>. Version 2.1.10 or
+      later lets an assistant connect without a pairing code: you allow it once, in a window.</li>
     <li><a href="https://nodejs.org/" rel="noopener">Node.js</a> 18 or later, so your assistant can run the small helper with <code>npx</code>.</li>
   </ul>
 
@@ -86,6 +87,11 @@
     <li>Paste it into your assistant&rsquo;s settings, as below, and restart the assistant. Magic
       Scraper&rsquo;s settings say <b>Connected</b> within a minute.</li>
   </ol>
+  <p><b>Without the code</b> (Magic Scraper 2.1.10 or later): leave the <code>env</code> /
+    <code>MAGIC_SCRAPER_PAIRING_CODE</code> part out. The first time your assistant starts the
+    helper, Magic Scraper asks <i>&ldquo;Connect an AI assistant to Magic Scraper?&rdquo;</i>.
+    Click <b>Allow</b> only if you have just set one up. Connected assistants are listed in the same
+    settings, each with <b>Remove</b>.</p>
 
   <h3>Claude Desktop or Cursor</h3>
   <p>In <code>claude_desktop_config.json</code> (Claude: Settings &rarr; Developer &rarr; Edit config) or
@@ -94,7 +100,7 @@
   "mcpServers": {
     "magic-scraper": {
       "command": "npx",
-      "args": ["-y", "magic-scraper-mcp"],
+      "args": ["-y", "magic-scraper-mcp@latest"],
       "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
     }
   }
@@ -107,14 +113,14 @@
     "magic-scraper": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "magic-scraper-mcp"],
+      "args": ["-y", "magic-scraper-mcp@latest"],
       "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
     }
   }
 }</code></pre>
 
   <h3>Claude Code</h3>
-<pre><code>claude mcp add magic-scraper -e MAGIC_SCRAPER_PAIRING_CODE=YOUR-PAIRING-CODE -- npx -y magic-scraper-mcp</code></pre>
+<pre><code>claude mcp add magic-scraper -e MAGIC_SCRAPER_PAIRING_CODE=YOUR-PAIRING-CODE -- npx -y magic-scraper-mcp@latest</code></pre>
 
   <h3 id="chatgpt">ChatGPT (Codex)</h3>
   <p>Use it with your ChatGPT plan through <b>Codex</b>: Codex in the ChatGPT desktop app, the Codex
@@ -122,7 +128,7 @@
   <code>~/.codex/config.toml</code>. Add:</p>
 <pre><code>[mcp_servers.magic-scraper]
 command = "npx"
-args = ["-y", "magic-scraper-mcp"]
+args = ["-y", "magic-scraper-mcp@latest"]
 startup_timeout_sec = 60
 tool_timeout_sec = 900
 
@@ -131,6 +137,13 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
   <p>Keep <code>tool_timeout_sec</code>: Codex stops a tool after 60 seconds unless told otherwise,
   and reading many pages takes longer. Ordinary ChatGPT chats on chatgpt.com can only connect to
   servers on the internet, so they can&rsquo;t reach the helper on your computer. Use Codex.</p>
+
+  <h3 id="chatgpt-plugin">ChatGPT (Codex) plugin, no config file</h3>
+  <p>With Magic Scraper 2.1.10 or later, Codex can install Magic Scraper as a plugin from our
+    public repository:</p>
+<pre><code>codex plugin marketplace add lewisjohnvillamor/magic-scraper-mcp</code></pre>
+  <p>Then install <b>Magic Scraper</b> from Codex&rsquo;s Plugins list. The first time it runs, Magic
+    Scraper asks you to allow it: no code to copy.</p>
 
   <h2>Things to ask</h2>
   <ul>
@@ -151,8 +164,10 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
       asks you. &ldquo;Always allow&rdquo; is per site and can be removed in the same settings.</li>
     <li><b>You can see it working.</b> Each page opens as a normal tab, the toolbar icon says
       <b>AI</b> while it works, and <b>Stop</b> in Magic Scraper stops it.</li>
-    <li><b>It is paired.</b> The extension only talks to a helper with the pairing code from its
-      settings, on your own computer (127.0.0.1). Web pages cannot connect to it.</li>
+    <li><b>It is paired.</b> The extension only talks to a helper on your own computer (127.0.0.1)
+      that you allowed, or that has the pairing code from its settings. Neither side ever sends the
+      key: each proves it to the other, so a program pretending to be the helper gets nothing. Web
+      pages cannot connect to it.</li>
     <li><b>Your data stays yours.</b> The rows go from your browser to the helper on your computer
       and on to the assistant you chose; what the assistant then does with them is under its own
       terms. Nothing goes to us. See the <a href="/privacy#ai-assistants">privacy policy</a>.</li>
@@ -165,9 +180,17 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
     <tr><th>Settings says &ldquo;Waiting for your assistant&rsquo;s helper&rdquo;</th>
         <td>Restart the assistant after adding the setup, and check Node.js is installed
         (<code>node --version</code> in a terminal).</td></tr>
-    <tr><th>&ldquo;Different pairing code&rdquo;</th>
+    <tr><th>&ldquo;Its pairing code is different&rdquo;</th>
         <td>Copy the code from Magic Scraper&rsquo;s settings into the assistant again. Pressing
         <b>New code</b> makes the old one stop working.</td></tr>
+    <tr><th>&ldquo;An old magic-scraper-mcp (0.1)&rdquo;</th>
+        <td>Your assistant runs an old copy of the helper. Restart it; if the message stays, change
+        <code>magic-scraper-mcp</code> to <code>magic-scraper-mcp@latest</code> in its settings.</td></tr>
+    <tr><th>&ldquo;You did not allow the assistant&rdquo;</th>
+        <td>You answered <b>Don&rsquo;t allow</b>. Switch <b>Allow AI assistants</b> off and on to be asked again.</td></tr>
+    <tr><th>&ldquo;Could not prove it was the one you allowed&rdquo;</th>
+        <td>Another program answered on the helper&rsquo;s port. Close other copies of the helper and
+        restart your assistant.</td></tr>
     <tr><th>&ldquo;Port 47811 is already in use&rdquo;</th>
         <td>Two assistants started the helper at once. Close one of them.</td></tr>
     <tr><th>&ldquo;Part of Pro&rdquo;</th>
