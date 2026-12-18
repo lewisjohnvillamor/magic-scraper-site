@@ -149,12 +149,14 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
   <ul>
     <li>&ldquo;Read every page of this directory and give me the businesses with their phone numbers as a table.&rdquo;</li>
     <li>&ldquo;What lists are on this page? Use the second one.&rdquo;</li>
+    <li>&ldquo;This directory is categories, then subcategories. Get me every business in it, with its category.&rdquo;</li>
     <li>&ldquo;Read the list on the tab I have open and sort it by price.&rdquo;</li>
     <li>&ldquo;Compare the first three pages of these two shops&rsquo; prices.&rdquo;</li>
   </ul>
   <p>The tools your assistant gets: <code>scrape_url</code> and <code>scrape_current_tab</code> (how
-    many pages to follow, which list, how many rows, CSV or JSON), <code>list_lists</code> and
-    <code>magic_scraper_status</code>.</p>
+    many pages to follow, which list, how many rows, CSV or JSON), <code>scrape_category_tree</code>
+    (a directory laid out as categories and subcategories, read all the way down to every listing,
+    from Magic Scraper 2.1.11), <code>list_lists</code> and <code>magic_scraper_status</code>.</p>
 
   <h2>What it will and won&rsquo;t do</h2>
   <ul>

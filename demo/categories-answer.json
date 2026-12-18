@@ -1,0 +1,168 @@
+{
+ "businesses": 50,
+ "listed": 62,
+ "by_business": {
+  "grace-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel"
+  ],
+  "hope-street-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel"
+  ],
+  "cornerstone-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a Bathroom Remodel"
+  ],
+  "living-water-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a Bathroom Remodel"
+  ],
+  "shepherd-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a Bathroom Remodel"
+  ],
+  "morning-star-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a Bathroom Remodel",
+   "Home Services \u203a General Contractors \u203a New Home Construction"
+  ],
+  "harvest-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a Bathroom Remodel",
+   "Home Services \u203a General Contractors \u203a New Home Construction"
+  ],
+  "new-song-builders": [
+   "Home Services \u203a General Contractors \u203a Kitchen Remodel",
+   "Home Services \u203a General Contractors \u203a New Home Construction"
+  ],
+  "bethel-builders": [
+   "Home Services \u203a General Contractors \u203a New Home Construction"
+  ],
+  "good-ground-builders": [
+   "Home Services \u203a General Contractors \u203a New Home Construction"
+  ],
+  "morning-star-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "harvest-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "new-song-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "bethel-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "good-ground-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "lighthouse-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "rock-creek-plumbing": [
+   "Home Services \u203a Plumbing"
+  ],
+  "mustard-seed-plumbing": [
+   "Home Services \u203a Plumbing",
+   "Home Services \u203a Electricians"
+  ],
+  "mustard-seed-electric": [
+   "Home Services \u203a Electricians"
+  ],
+  "faithful-electric": [
+   "Home Services \u203a Electricians"
+  ],
+  "covenant-electric": [
+   "Home Services \u203a Electricians"
+  ],
+  "grace-electric": [
+   "Home Services \u203a Electricians"
+  ],
+  "hope-street-electric": [
+   "Home Services \u203a Electricians"
+  ],
+  "new-song-lawn-and-garden": [
+   "Home Services \u203a Landscaping"
+  ],
+  "bethel-lawn-and-garden": [
+   "Home Services \u203a Landscaping"
+  ],
+  "good-ground-lawn-and-garden": [
+   "Home Services \u203a Landscaping"
+  ],
+  "lighthouse-lawn-and-garden": [
+   "Home Services \u203a Landscaping"
+  ],
+  "rock-creek-lawn-and-garden": [
+   "Home Services \u203a Landscaping"
+  ],
+  "cornerstone-accounting": [
+   "Professional Services \u203a Accountants"
+  ],
+  "living-water-accounting": [
+   "Professional Services \u203a Accountants"
+  ],
+  "shepherd-accounting": [
+   "Professional Services \u203a Accountants"
+  ],
+  "morning-star-accounting": [
+   "Professional Services \u203a Accountants"
+  ],
+  "harvest-accounting": [
+   "Professional Services \u203a Accountants"
+  ],
+  "mustard-seed-law-office": [
+   "Professional Services \u203a Lawyers \u203a Family Law"
+  ],
+  "faithful-law-office": [
+   "Professional Services \u203a Lawyers \u203a Family Law",
+   "Professional Services \u203a Lawyers \u203a Estate Planning"
+  ],
+  "covenant-law-office": [
+   "Professional Services \u203a Lawyers \u203a Family Law",
+   "Professional Services \u203a Lawyers \u203a Estate Planning"
+  ],
+  "grace-law-office": [
+   "Professional Services \u203a Lawyers \u203a Estate Planning"
+  ],
+  "bethel-family-dental": [
+   "Health & Medical \u203a Dentists"
+  ],
+  "good-ground-family-dental": [
+   "Health & Medical \u203a Dentists"
+  ],
+  "lighthouse-family-dental": [
+   "Health & Medical \u203a Dentists"
+  ],
+  "rock-creek-family-dental": [
+   "Health & Medical \u203a Dentists"
+  ],
+  "shepherd-counseling": [
+   "Health & Medical \u203a Counselors"
+  ],
+  "morning-star-counseling": [
+   "Health & Medical \u203a Counselors"
+  ],
+  "harvest-counseling": [
+   "Health & Medical \u203a Counselors"
+  ],
+  "hope-street-bakery": [
+   "Food \u203a Bakeries"
+  ],
+  "cornerstone-bakery": [
+   "Food \u203a Bakeries"
+  ],
+  "living-water-bakery": [
+   "Food \u203a Bakeries",
+   "Food \u203a Caterers"
+  ],
+  "faithful-catering": [
+   "Food \u203a Caterers"
+  ],
+  "covenant-catering": [
+   "Food \u203a Caterers"
+  ],
+  "rock-creek-bike-shop": [
+   "Bicycles"
+  ]
+ }
+}
