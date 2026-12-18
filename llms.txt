@@ -225,6 +225,9 @@ extension, not in storage the scraped website can read.
     expected as one table with the letter as a column
   - [Wholesale prices](https://magicscraper.app/demo/wholesale-prices): four products whose own
     pages hold price-break tables — 12 rows, one per tier
+  - [Category tree](https://magicscraper.app/demo/categories): a business directory you go down
+    through, categories to subcategories to specialties, with the businesses only on the bottom
+    pages, paged, listed more than once, and depth that differs by branch
   - [Business directory](https://magicscraper.app/demo/directory): 24 listings over three
     pages, each with a profile page of label and value pairs
   - [Multiple tables](https://magicscraper.app/demo/account): five tables on one page, each
