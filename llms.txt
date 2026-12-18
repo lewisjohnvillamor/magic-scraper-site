@@ -109,8 +109,9 @@ extension, not in storage the scraped website can read.
 - [Use it from an AI assistant (MCP)](https://magicscraper.app/ai-assistants): Claude Desktop, Claude
   Code, ChatGPT (Codex), Cursor or VS Code read lists through Magic Scraper in the user's own browser, via the
   magic-scraper-mcp helper (Pro, from 2.1.9; from 2.1.10 an assistant can connect without a code once the
-  user allows it, and Codex can install it as a plugin). Read-only, each site approved by the user,
-  nothing sent to us.
+  user allows it, and Codex can install it as a plugin; from 2.1.11 an assistant can read a whole
+  category tree, started in the browser and collected in later calls). Read-only, each site approved
+  by the user, nothing sent to us.
 - [Magic Scraper Desktop](https://magicscraper.app/desktop): coming soon for Windows and Linux;
   scheduled monitors with the app closed, saved logins, webhooks, a local API
   ([API docs](https://magicscraper.app/docs/api))
