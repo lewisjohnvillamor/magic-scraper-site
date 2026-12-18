@@ -63,7 +63,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Use Magic Scraper from your AI assistant.</h1>
-  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients on your computer (<a href="#which-apps">not chat websites yet</a>) &middot; Magic Scraper 2.1.9 or later with Pro (2.1.10 to connect without a code)</p>
+  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients on your computer (<a href="#which-apps">chat websites are coming</a>) &middot; Magic Scraper 2.1.10 or later with Pro</p>
 
   <p>Ask your assistant <i>&ldquo;get every listing on this directory into a table&rdquo;</i> and
     Magic Scraper does it in <b>your own browser</b>: it opens the page in a tab, finds the list,
@@ -74,9 +74,10 @@
   <ul>
     <li>Magic Scraper for <a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" rel="noopener">Chrome</a>,
       <a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" rel="noopener">Edge</a> or
-      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, version 2.1.9 or later, with <a href="/#price">Pro</a>. Version 2.1.10 or
-      later lets an assistant connect without a pairing code: you allow it once, in a window.</li>
-    <li><a href="https://nodejs.org/" rel="noopener">Node.js</a> 18 or later, so your assistant can run the small helper with <code>npx</code>.</li>
+      <a href="https://addons.mozilla.org/firefox/addon/magic-scraper/" rel="noopener">Firefox</a>, version 2.1.10 or later, with <a href="/#price">Pro</a>.
+      (Still on 2.1.9? It connects <a href="#pairing-code">with a pairing code</a>.)</li>
+    <li>For Claude Desktop, nothing else. For the others, <a href="https://nodejs.org/" rel="noopener">Node.js</a> 18 or later,
+      so the assistant can run the small helper with <code>npx</code>.</li>
   </ul>
 
   <h2 id="which-apps">Which AI apps it works with</h2>
@@ -84,78 +85,87 @@
     Claude Code, ChatGPT through Codex (the Codex app, command line or IDE extension), Cursor and
     VS Code have their setup below. Windsurf, Cline, Zed, Gemini CLI and other apps that run local
     MCP servers should work the same way; we have not tested each one.</p>
-  <p><b>Not yet:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
-    mobile app, ChatGPT&rsquo;s website and mobile app, Gemini on the web. They can only reach tools
-    that are on the internet, and Magic Scraper keeps everything on your computer on purpose: the
-    rows go from your browser to the AI app on the same computer, and nowhere else. We are working
-    out whether we can support them without sending your data through a server of ours. Until then,
-    use one of the apps above.</p>
+  <p><b>Coming next:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
+    mobile app, ChatGPT&rsquo;s website and mobile app. This is where we are heading: you chat, and
+    Magic Scraper reads the pages for you in your own browser. Those chats can only reach tools that
+    are on the internet, so they will connect through a small relay of ours that passes each request
+    to your browser and the rows back, and keeps neither. It is built and being tested, it will be
+    off until you switch it on, and the apps on your computer will keep working without it, with
+    nothing leaving your computer. Until it ships, use one of the apps above.</p>
 
   <h2>Set it up</h2>
   <ol class="steps-n">
-    <li>In the browser, open Magic Scraper, click the <b>gear</b>, then <b>AI assistants (MCP)</b>.</li>
-    <li>Tick <b>Allow AI assistants</b>. A <b>pairing code</b> appears, with the setup for your
-      assistant ready to copy.</li>
-    <li>Paste it into your assistant&rsquo;s settings, as below, and restart the assistant. Magic
-      Scraper&rsquo;s settings say <b>Connected</b> within a minute.</li>
+    <li>In the browser, open Magic Scraper, click the <b>gear</b>, then <b>AI assistants (MCP)</b>, and
+      tick <b>Allow AI assistants</b>.</li>
+    <li>Add Magic Scraper to your assistant, below. For most of them that is one click.</li>
+    <li>Ask the assistant for a list: <i>&ldquo;read the list on the tab I have open&rdquo;</i>. The first
+      time, Magic Scraper asks <i>&ldquo;Connect an AI assistant to Magic Scraper?&rdquo;</i>. Click
+      <b>Allow</b>.</li>
   </ol>
-  <p><b>Without the code</b> (Magic Scraper 2.1.10 or later): leave the <code>env</code> /
-    <code>MAGIC_SCRAPER_PAIRING_CODE</code> part out. The first time your assistant starts the
-    helper, Magic Scraper asks <i>&ldquo;Connect an AI assistant to Magic Scraper?&rdquo;</i>.
-    Click <b>Allow</b> only if you have just set one up. Connected assistants are listed in the same
-    settings, each with <b>Remove</b>.</p>
+  <p>There is no code to copy, and you can connect several assistants at once: they share the one
+    connection to your browser. Connected assistants are listed in the same settings, each with
+    <b>Remove</b>.</p>
 
-  <h3>Claude Desktop or Cursor</h3>
-  <p>In <code>claude_desktop_config.json</code> (Claude: Settings &rarr; Developer &rarr; Edit config) or
-    Cursor&rsquo;s <code>~/.cursor/mcp.json</code>:</p>
+  <h3 id="claude-desktop">Claude Desktop: one click</h3>
+  <p><a class="btn" href="/downloads/magic-scraper.mcpb" download>Download Magic Scraper for Claude Desktop</a></p>
+  <p>Open the file, or drag it into Claude Desktop&rsquo;s <b>Settings &rarr; Extensions</b>, and click
+    <b>Install</b>. Claude Desktop runs it by itself: there is no Node.js to install and no config
+    file to edit.</p>
+
+  <h3 id="cursor">Cursor: one click</h3>
+  <p><a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=magic-scraper&amp;config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIm1hZ2ljLXNjcmFwZXItbWNwQGxhdGVzdCJdfQ%3D%3D">Add to Cursor</a></p>
+  <p>Cursor opens and asks to add Magic Scraper. Or add it by hand, in <code>~/.cursor/mcp.json</code>:</p>
 <pre><code>{
   "mcpServers": {
     "magic-scraper": {
       "command": "npx",
-      "args": ["-y", "magic-scraper-mcp@latest"],
-      "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
+      "args": ["-y", "magic-scraper-mcp@latest"]
     }
   }
 }</code></pre>
 
-  <h3>VS Code</h3>
-  <p>In <code>.vscode/mcp.json</code>:</p>
+  <h3 id="vscode">VS Code: one click</h3>
+  <p><a class="btn" href="vscode:mcp/install?%7B%22name%22%3A%22magic-scraper%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22magic-scraper-mcp%40latest%22%5D%7D">Add to VS Code</a></p>
+  <p>VS Code opens and asks to add Magic Scraper. Or add it by hand, in <code>.vscode/mcp.json</code>:</p>
 <pre><code>{
   "servers": {
     "magic-scraper": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "magic-scraper-mcp@latest"],
-      "env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-PAIRING-CODE" }
+      "args": ["-y", "magic-scraper-mcp@latest"]
     }
   }
 }</code></pre>
 
-  <h3>Claude Code</h3>
-<pre><code>claude mcp add magic-scraper -e MAGIC_SCRAPER_PAIRING_CODE=YOUR-PAIRING-CODE -- npx -y magic-scraper-mcp@latest</code></pre>
+  <h3 id="claude-code">Claude Code: one command</h3>
+<pre><code>claude mcp add magic-scraper -- npx -y magic-scraper-mcp@latest</code></pre>
 
   <h3 id="chatgpt">ChatGPT (Codex)</h3>
   <p>Use it with your ChatGPT plan through <b>Codex</b>: Codex in the ChatGPT desktop app, the Codex
-  command line and the Codex extension for VS Code or Cursor all read the same file,
-  <code>~/.codex/config.toml</code>. Add:</p>
+  command line and the Codex extension for VS Code or Cursor. The shortest way is the plugin, with
+  no config file:</p>
+<pre><code>codex plugin marketplace add lewisjohnvillamor/magic-scraper-mcp</code></pre>
+  <p id="chatgpt-plugin">Then install <b>Magic Scraper</b> from Codex&rsquo;s Plugins list. Or add it by hand: all three
+  read the same file, <code>~/.codex/config.toml</code>.</p>
 <pre><code>[mcp_servers.magic-scraper]
 command = "npx"
 args = ["-y", "magic-scraper-mcp@latest"]
 startup_timeout_sec = 60
-tool_timeout_sec = 900
-
-[mcp_servers.magic-scraper.env]
-MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
+tool_timeout_sec = 900</code></pre>
   <p>Keep <code>tool_timeout_sec</code>: Codex stops a tool after 60 seconds unless told otherwise,
   and reading many pages takes longer. Ordinary ChatGPT chats on chatgpt.com can only connect to
-  servers on the internet, so they can&rsquo;t reach the helper on your computer. Use Codex.</p>
+  servers on the internet, so they can&rsquo;t reach the helper on your computer
+  (<a href="#which-apps">that is coming</a>). Use Codex.</p>
 
-  <h3 id="chatgpt-plugin">ChatGPT (Codex) plugin, no config file</h3>
-  <p>With Magic Scraper 2.1.10 or later, Codex can install Magic Scraper as a plugin from our
-    public repository:</p>
-<pre><code>codex plugin marketplace add lewisjohnvillamor/magic-scraper-mcp</code></pre>
-  <p>Then install <b>Magic Scraper</b> from Codex&rsquo;s Plugins list. The first time it runs, Magic
-    Scraper asks you to allow it: no code to copy.</p>
+  <h3>Another assistant</h3>
+  <p>Windsurf, Cline, Zed, Gemini CLI and others that take MCP servers as JSON: use the
+    <code>mcpServers</code> block shown for Cursor.</p>
+
+  <h3 id="pairing-code">With a pairing code (Magic Scraper 2.1.9)</h3>
+  <p>Magic Scraper 2.1.9 has no Allow window: it connects with a code. In its settings, copy the
+    <b>pairing code</b>, and add it to the setup above as the environment variable
+    <code>MAGIC_SCRAPER_PAIRING_CODE</code> (in JSON: <code>"env": { "MAGIC_SCRAPER_PAIRING_CODE": "YOUR-CODE" }</code>).
+    A setup that already has a code keeps working after you update; you can also take the code out.</p>
 
   <h2>Things to ask</h2>
   <ul>
@@ -166,7 +176,7 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
     <li>&ldquo;Compare the first three pages of these two shops&rsquo; prices.&rdquo;</li>
   </ul>
   <p>The tools your assistant gets: <code>scrape_url</code> and <code>scrape_current_tab</code> (how
-    many pages to follow, which list, how many rows, CSV or JSON), <code>scrape_category_tree</code>
+    many pages to follow, which list, how many rows; CSV, JSON or a Markdown table), <code>scrape_category_tree</code>
     (a directory laid out as categories and subcategories, read all the way down to every listing),
     with <code>start_category_tree</code>, <code>category_tree_status</code>,
     <code>category_tree_results</code> and <code>stop_category_tree</code> for a directory that takes
@@ -193,23 +203,34 @@ MAGIC_SCRAPER_PAIRING_CODE = "YOUR-PAIRING-CODE"</code></pre>
     instructions. Even so, only allow sites you are happy for an assistant to read.</p>
 
   <h2>If it doesn&rsquo;t connect</h2>
+  <p>Ask your assistant <i>&ldquo;is Magic Scraper connected?&rdquo;</i>. From helper 0.4 it says what is in
+    the way: nothing has reached it, Magic Scraper is waiting for you to click Allow, or a pairing code
+    does not match.</p>
   <table class="symptoms">
-    <tr><th>Settings says &ldquo;Waiting for your assistant&rsquo;s helper&rdquo;</th>
-        <td>Restart the assistant after adding the setup, and check Node.js is installed
-        (<code>node --version</code> in a terminal).</td></tr>
-    <tr><th>&ldquo;Its pairing code is different&rdquo;</th>
-        <td>Copy the code from Magic Scraper&rsquo;s settings into the assistant again. Pressing
-        <b>New code</b> makes the old one stop working.</td></tr>
+    <tr><th>Settings says &ldquo;Waiting for your assistant&rdquo;</th>
+        <td>Restart the assistant after adding Magic Scraper to it. For anything but Claude
+        Desktop&rsquo;s one-click install, check Node.js is installed (<code>node --version</code> in a terminal).</td></tr>
+    <tr><th>The assistant says Magic Scraper is asking you to allow it</th>
+        <td>Look for Magic Scraper&rsquo;s small <b>Allow</b> window in the browser; it can be behind
+        another window. Click Allow, then ask again.</td></tr>
+    <tr><th>&ldquo;You did not allow the assistant&rdquo;</th>
+        <td>You answered <b>Don&rsquo;t allow</b>, or nobody answered. Switch <b>Allow AI assistants</b> off and on to be asked again.</td></tr>
+    <tr><th>&ldquo;Port 47811 is already in use&rdquo;</th>
+        <td>Two assistants started the helper, and one of them has a copy from before 0.4. Restart
+        both: they fetch the new helper, which shares one connection between them.</td></tr>
+    <tr><th>&ldquo;A different pairing code&rdquo;</th>
+        <td>The assistant&rsquo;s settings hold a <code>MAGIC_SCRAPER_PAIRING_CODE</code> that is not this
+        browser&rsquo;s. Remove that line (2.1.10 or later does not need it), or copy the code from
+        Magic Scraper&rsquo;s settings again. Pressing <b>New code</b> makes the old one stop working.</td></tr>
     <tr><th>&ldquo;An old magic-scraper-mcp (0.1)&rdquo;</th>
         <td>Your assistant runs an old copy of the helper. Restart it; if the message stays, change
         <code>magic-scraper-mcp</code> to <code>magic-scraper-mcp@latest</code> in its settings.</td></tr>
-    <tr><th>&ldquo;You did not allow the assistant&rdquo;</th>
-        <td>You answered <b>Don&rsquo;t allow</b>. Switch <b>Allow AI assistants</b> off and on to be asked again.</td></tr>
     <tr><th>&ldquo;Could not prove it was the one you allowed&rdquo;</th>
-        <td>Another program answered on the helper&rsquo;s port. Close other copies of the helper and
-        restart your assistant.</td></tr>
-    <tr><th>&ldquo;Port 47811 is already in use&rdquo;</th>
-        <td>Two assistants started the helper at once. Close one of them.</td></tr>
+        <td>Another program answered on the helper&rsquo;s port. Close it and restart your assistant.</td></tr>
+    <tr><th>The assistant mentions a rate limit</th>
+        <td>Magic Scraper has no daily or usage limit of its own. When a site says &ldquo;too many
+        requests&rdquo;, it waits as long as the site asks and carries on, and tells the assistant so.
+        Your assistant&rsquo;s own plan may have limits too.</td></tr>
     <tr><th>&ldquo;Part of Pro&rdquo;</th>
         <td>The feature needs <a href="/#price">Magic Scraper Pro</a>.</td></tr>
   </table>
