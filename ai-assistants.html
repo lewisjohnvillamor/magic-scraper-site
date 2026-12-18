@@ -85,7 +85,7 @@
     Claude Code, ChatGPT through Codex (the Codex app, command line or IDE extension), Cursor and
     VS Code have their setup below. Windsurf, Cline, Zed, Gemini CLI and other apps that run local
     MCP servers should work the same way; we have not tested each one.</p>
-  <p><b>Coming next:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
+  <p id="chat-websites"><b>Coming next:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
     mobile app, ChatGPT&rsquo;s website and mobile app. This is where we are heading: you chat, and
     Magic Scraper reads the pages for you in your own browser. Those chats can only reach tools that
     are on the internet, so they will connect through a small relay of ours that passes each request
@@ -170,13 +170,15 @@ tool_timeout_sec = 900</code></pre>
   <h2>Things to ask</h2>
   <ul>
     <li>&ldquo;Read every page of this directory and give me the businesses with their phone numbers as a table.&rdquo;</li>
+    <li>&ldquo;Get the businesses on this page, then open each one and add its phone, email and address.&rdquo;</li>
     <li>&ldquo;What lists are on this page? Use the second one.&rdquo;</li>
     <li>&ldquo;This directory is categories, then subcategories. Get me every business in it, with its category.&rdquo;</li>
     <li>&ldquo;Read the list on the tab I have open and sort it by price.&rdquo;</li>
     <li>&ldquo;Compare the first three pages of these two shops&rsquo; prices.&rdquo;</li>
   </ul>
   <p>The tools your assistant gets: <code>scrape_url</code> and <code>scrape_current_tab</code> (how
-    many pages to follow, which list, how many rows; CSV, JSON or a Markdown table), <code>scrape_category_tree</code>
+    many pages to follow, which list, how many rows; CSV, JSON or a Markdown table; <code>read_each</code> to
+    drill down into each row&rsquo;s own page, from Magic Scraper 2.1.12), <code>scrape_category_tree</code>
     (a directory laid out as categories and subcategories, read all the way down to every listing),
     with <code>start_category_tree</code>, <code>category_tree_status</code>,
     <code>category_tree_results</code> and <code>stop_category_tree</code> for a directory that takes
