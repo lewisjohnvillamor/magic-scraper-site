@@ -63,7 +63,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Use Magic Scraper from your AI assistant.</h1>
-  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients &middot; Magic Scraper 2.1.9 or later with Pro (2.1.10 to connect without a code)</p>
+  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients on your computer (<a href="#which-apps">not chat websites yet</a>) &middot; Magic Scraper 2.1.9 or later with Pro (2.1.10 to connect without a code)</p>
 
   <p>Ask your assistant <i>&ldquo;get every listing on this directory into a table&rdquo;</i> and
     Magic Scraper does it in <b>your own browser</b>: it opens the page in a tab, finds the list,
@@ -78,6 +78,18 @@
       later lets an assistant connect without a pairing code: you allow it once, in a window.</li>
     <li><a href="https://nodejs.org/" rel="noopener">Node.js</a> 18 or later, so your assistant can run the small helper with <code>npx</code>.</li>
   </ul>
+
+  <h2 id="which-apps">Which AI apps it works with</h2>
+  <p><b>Works:</b> AI apps on your computer that can run a local MCP helper. Claude Desktop,
+    Claude Code, ChatGPT through Codex (the Codex app, command line or IDE extension), Cursor and
+    VS Code have their setup below. Windsurf, Cline, Zed, Gemini CLI and other apps that run local
+    MCP servers should work the same way; we have not tested each one.</p>
+  <p><b>Not yet:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
+    mobile app, ChatGPT&rsquo;s website and mobile app, Gemini on the web. They can only reach tools
+    that are on the internet, and Magic Scraper keeps everything on your computer on purpose: the
+    rows go from your browser to the AI app on the same computer, and nowhere else. We are working
+    out whether we can support them without sending your data through a server of ours. Until then,
+    use one of the apps above.</p>
 
   <h2>Set it up</h2>
   <ol class="steps-n">
