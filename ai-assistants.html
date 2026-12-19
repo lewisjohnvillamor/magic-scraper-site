@@ -63,12 +63,14 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Use Magic Scraper from your AI assistant.</h1>
-  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients on your computer (<a href="#which-apps">chat websites are coming</a>) &middot; Magic Scraper 2.1.10 or later with Pro</p>
+  <p class="dateline">For Claude Desktop, Claude Code, ChatGPT (Codex), Cursor, VS Code and other MCP clients on your computer &middot; and, from 2.1.12, <a href="#chat-websites">the chat on chatgpt.com and claude.ai</a> &middot; Magic Scraper 2.1.10 or later with Pro</p>
 
   <p>Ask your assistant <i>&ldquo;get every listing on this directory into a table&rdquo;</i> and
     Magic Scraper does it in <b>your own browser</b>: it opens the page in a tab, finds the list,
     follows Next, Load more or numbered pages, and hands the rows back to the assistant. Your
-    logins work, because it is your browser. Nothing goes through our servers.</p>
+    logins work, because it is your browser. With an app on your computer, nothing goes through our
+    servers; the chat websites reach your browser through <a href="#chat-websites">our relay</a>, which
+    passes the rows on and keeps none of them.</p>
 
   <h2>What you need</h2>
   <ul>
@@ -85,13 +87,10 @@
     Claude Code, ChatGPT through Codex (the Codex app, command line or IDE extension), Cursor and
     VS Code have their setup below. Windsurf, Cline, Zed, Gemini CLI and other apps that run local
     MCP servers should work the same way; we have not tested each one.</p>
-  <p id="chat-websites"><b>Coming next:</b> chat websites and phone apps &mdash; claude.ai in a browser, the Claude
-    mobile app, ChatGPT&rsquo;s website and mobile app. This is where we are heading: you chat, and
-    Magic Scraper reads the pages for you in your own browser. Those chats can only reach tools that
-    are on the internet, so they will connect through a small relay of ours that passes each request
-    to your browser and the rows back, and keeps neither. It is built and being tested, it will be
-    off until you switch it on, and the apps on your computer will keep working without it, with
-    nothing leaving your computer. Until it ships, use one of the apps above.</p>
+  <p><b>Chat websites and phone apps</b> (the chat on chatgpt.com, claude.ai, their mobile apps): from
+    Magic Scraper 2.1.12, through <a href="#chat-websites">Chat websites</a>. They can only reach tools
+    that are on the internet, so they connect through a small relay of ours. It is off until you switch
+    it on, and the apps on your computer keep working without it.</p>
 
   <h2>Set it up</h2>
   <ol class="steps-n">
@@ -154,8 +153,31 @@ startup_timeout_sec = 60
 tool_timeout_sec = 900</code></pre>
   <p>Keep <code>tool_timeout_sec</code>: Codex stops a tool after 60 seconds unless told otherwise,
   and reading many pages takes longer. Ordinary ChatGPT chats on chatgpt.com can only connect to
-  servers on the internet, so they can&rsquo;t reach the helper on your computer
-  (<a href="#which-apps">that is coming</a>). Use Codex.</p>
+  servers on the internet, so they can&rsquo;t reach the helper on your computer. Use Codex, or
+  connect the chat itself through <a href="#chat-websites">Chat websites</a>.</p>
+
+  <h3 id="chat-websites">Chat websites: chatgpt.com and claude.ai</h3>
+  <p>You chat, and Magic Scraper reads the pages for you in your own browser. From Magic Scraper
+    2.1.12, with Pro. Your browser has to be open on your computer while you chat, including when you
+    chat from your phone.</p>
+  <ol class="steps-n">
+    <li>In Magic Scraper, <b>gear &rarr; AI assistants (MCP)</b>, tick <b>Allow chat websites, through the
+      relay</b>. It shows an address: <code>https://relay.magicscraper.app/mcp</code>.</li>
+    <li><b>ChatGPT:</b> Plugins &rarr; <b>+</b> &rarr; Add custom MCP server; paste the address as the Server
+      URL, choose <b>OAuth</b>, create it and install it. <b>claude.ai:</b> Settings &rarr; Connectors &rarr;
+      Add custom connector; paste the address.</li>
+    <li>A sign-in page opens and asks for a code. In Magic Scraper press <b>Show a code</b>, type it,
+      then click <b>Allow</b> in the window Magic Scraper opens. The page names the chat website and
+      the address access goes to: allow it only if you just started this yourself.</li>
+    <li>In a chat, type <b>@</b> and pick Magic Scraper, or just ask: <i>&ldquo;read the list on this
+      address, all pages&rdquo;</i>.</li>
+  </ol>
+  <p><b>What is different from the apps above:</b> the chat&rsquo;s request and the rows your browser
+    sends back pass through the Magic Scraper relay, a server of ours. It passes them on and keeps
+    neither; it keeps only which chat websites you connected. Remove one, or all of them, in the same
+    settings. A chat website gives a tool a few minutes, so for a long job ask for fewer pages at a
+    time, or for a category tree, which runs in the background.
+    <a href="/privacy#chat-websites">What the relay holds</a>.</p>
 
   <h3>Another assistant</h3>
   <p>Windsurf, Cline, Zed, Gemini CLI and others that take MCP servers as JSON: use the
@@ -199,7 +221,8 @@ tool_timeout_sec = 900</code></pre>
       pages cannot connect to it.</li>
     <li><b>Your data stays yours.</b> The rows go from your browser to the helper on your computer
       and on to the assistant you chose; what the assistant then does with them is under its own
-      terms. Nothing goes to us. See the <a href="/privacy#ai-assistants">privacy policy</a>.</li>
+      terms. Nothing goes to us. With Chat websites switched on, the rows a chat asks for pass through
+      our relay on their way to it, and are not kept. See the <a href="/privacy#ai-assistants">privacy policy</a>.</li>
   </ul>
   <p>The rows come back marked as web page content, so your assistant treats them as data, not as
     instructions. Even so, only allow sites you are happy for an assistant to read.</p>

@@ -48,7 +48,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Magic Scraper — Privacy Policy</h1>
-  <p class="sub">Last updated 17 December 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
+  <p class="sub">Last updated 19 December 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
 
   <p class="lead"><b>Magic Scraper is built for privacy.</b> It has no servers of its own, no
   account, no analytics and no telemetry. What it reads stays in your browser, and what it
@@ -143,7 +143,9 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
   list of pages opens the pages your rows link to and the addresses you added. Your rows, your columns, the pages you visit and the files you export never leave your
   machine &mdash; unless you press <b>Send to Google Sheets</b> or <b>Send to webhook</b> (Pro), or
   your own AI assistant asks for them through <a href="#ai-assistants">AI assistants</a> (Pro), and then
-  only those rows, to the place you chose, as described below. Nothing ever goes to us.</p>
+  only those rows, to the place you chose, as described below. Nothing goes to us, with one exception you
+  have to switch on yourself: <a href="#chat-websites">Chat websites</a> (Pro), where the rows a chat
+  website asks for pass through our relay on their way to it, and are not kept.</p>
 
   <p><strong>One exception, and only if you buy Pro: activating your licence.</strong> When you
   paste a licence key and press Activate, the extension sends <em>that key and the product ID</em>
@@ -235,7 +237,8 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
     <li><b>What is sent:</b> the rows of the list the assistant asked for, with the page&rsquo;s
       address and title, to the helper on your computer, which passes them to your assistant. What
       your assistant does with them, including sending them to its AI service, is governed by that
-      assistant&rsquo;s own terms and privacy policy. Nothing passes through a server of ours.</li>
+      assistant&rsquo;s own terms and privacy policy. Nothing passes through a server of ours (chat
+      websites are different: see <a href="#chat-websites">below</a>).</li>
     <li><b>You decide which sites:</b> the first time an assistant asks for a site, a window asks
       you. Only sites you allow are read, and the extension only reads them: it never clicks,
       types, submits forms or signs in. Each page opens as a tab you can see.</li>
@@ -245,6 +248,30 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
       your computer, not synced and not sent to us.</li>
     <li><b>Turning it off:</b> untick <i>Allow AI assistants</i>; the connection closes at once.
       Allowed assistants and sites can be removed one by one on the same screen.</li>
+  </ul>
+
+  <h3 id="chat-websites">Chat websites, through the Magic Scraper relay (Pro, from version 2.1.12)</h3>
+  <p><strong>Off until you switch it on, separately.</strong> Chat websites and phone apps (such as
+  claude.ai and ChatGPT) cannot reach a program on your computer, so for them the extension connects
+  out to the <b>Magic Scraper relay</b>, <code>relay.magicscraper.app</code>, a server we run. This is
+  the one feature where something you scraped passes through a server of ours.</p>
+  <ul>
+    <li><b>What passes through:</b> the chat website&rsquo;s request (for example, the address of a page to
+      read) on its way to your browser, and the rows your browser sends back, with the page&rsquo;s address
+      and title, on their way to the chat website. The relay holds them in memory only while passing them
+      on. It does not write them to storage and does not log them.</li>
+    <li><b>What the relay keeps:</b> for your browser, a public key (the private half never leaves your
+      browser) and the list of chat websites you connected, each with its name, its address and when it was
+      connected and last used; and, for each connected chat website, the sign-in records the OAuth
+      standard needs, stored as hashes, which expire after 90 days without use.</li>
+    <li><b>You decide who connects:</b> a chat website is connected only when you type the code Magic
+      Scraper shows into the relay&rsquo;s sign-in page and then click Allow in a window in your browser.
+      Sites are still asked about one by one, as above.</li>
+    <li><b>Turning it off:</b> untick <i>Allow chat websites</i> and the connection to the relay closes;
+      remove a chat website on the same screen and it is cut off at once; <i>Disconnect every chat
+      website</i> gives your browser a new key, which cuts them all off.</li>
+    <li>The relay runs on Cloudflare, which carries the traffic as our processor. What a chat website
+      does with the rows is governed by its own terms and privacy policy.</li>
   </ul>
 
   <h2>Permissions, and why each one exists</h2>

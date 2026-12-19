@@ -232,7 +232,7 @@
           "name": "Where does my scraped data go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only where you send it. Detection, crawling and export all happen inside your browser. There is no server of ours for your data to pass through. Detecting a table and exporting it make no network requests at all. Otherwise it requests only the pages you start it on: further pages of a list when you press Start crawling, the pages your rows link to when you drill down, and the addresses in a list of pages. With Pro, rows go to your own Google Sheet or webhook address when you send them, and nowhere else. Activating a Pro licence sends the key to Gumroad once to confirm the purchase, and nothing about the page you are on goes with it. What it keeps \u2014 a run in progress, past runs to compare against \u2014 is stored inside the extension, where the website cannot read it, and a file you compare against is read on your computer and never uploaded."
+            "text": "Only where you send it. Detection, crawling and export all happen inside your browser. Nothing you scrape passes through a server of ours, unless you switch on Chat websites (Pro, off by default), which passes rows to the chat you connected through our relay and keeps none of them. Detecting a table and exporting it make no network requests at all. Otherwise it requests only the pages you start it on: further pages of a list when you press Start crawling, the pages your rows link to when you drill down, and the addresses in a list of pages. With Pro, rows go to your own Google Sheet or webhook address when you send them, and nowhere else. Activating a Pro licence sends the key to Gumroad once to confirm the purchase, and nothing about the page you are on goes with it. What it keeps \u2014 a run in progress, past runs to compare against \u2014 is stored inside the extension, where the website cannot read it, and a file you compare against is read on your computer and never uploaded."
           }
         }
       ]
@@ -277,7 +277,7 @@
     <p class="standfirst">Open the popup and the table is already found — columns named, links
       kept, ready to export. <b>Free exports, no paywall on your data</b>: CSV, Excel and JSON
       cost nothing, with no row cap. It follows pagination, opens the page behind each row, and
-      keeps your data <b>yours</b>: no account, no tracking, no server of ours.</p>
+      keeps your data <b>yours</b>: no account, no tracking, nothing kept on a server of ours.</p>
     <div class="actions">
       <a class="btn" href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Install for Chrome</a>
       <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Install for Edge</a>
@@ -501,12 +501,10 @@
 
   <section id="data">
     <h2>Where your data goes</h2>
-    <p class="deck">Only where you send it. Most tools in this category route your scrape
-      through their servers. This one has no servers.</p>
+    <p class="deck">Only where you send it. Most tools in this category route your scrape through their servers. This one works in your browser.</p>
 
     <div class="claim">
-      <p>Detection, crawling and export all happen <b>inside your browser</b>. There is no server
-        of ours for your data to pass through, because there is no server of ours.</p>
+      <p>Detection, crawling and export all happen <b>inside your browser</b>. Nothing you scrape passes through a server of ours, unless you switch on <a href="/ai-assistants#chat-websites">Chat websites</a> (Pro, off by default), which passes rows to the chat you connected through our relay and keeps none of them.</p>
       <p>Detecting a table, picking one by hand and exporting it make <b>no network requests at
         all</b> — not analytics, not a version check, not a ping. Otherwise it requests only the
         pages you start it on: further pages of a list once you press Start crawling, the pages

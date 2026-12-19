@@ -6,8 +6,7 @@
 Every page on this site is also available as Markdown: request it with `Accept: text/markdown`,
 or add `.md` to its address, for example https://magicscraper.app/lead-generation.md.
 
-Everything the extension does happens inside the browser. There is no server of ours and no
-account. Scraped rows go only where the user sends them: a file, or with Pro their own Google
+Everything the extension does happens inside the browser. There is no account, and nothing scraped is kept on a server of ours. Scraped rows go only where the user sends them: a file, or with Pro their own Google
 Sheet or webhook address. The free tier includes
 detection, a manual picker, export to CSV/XLSX/JSON, multi-page crawling with no page limit,
 and getting back a long run whose tab died part-way. Drill-down -- opening the page behind
@@ -113,8 +112,9 @@ extension, not in storage the scraped website can read.
   Scraper, with no pairing code (2.1.10 or later), and several assistants can be connected at once (helper
   0.4). An assistant can read a whole category tree (2.1.11), and gets rows as CSV, JSON or Markdown.
   Read-only, each site approved by the user, nothing sent to us. Magic Scraper has no daily or usage limit
-  of its own. Chat websites and phone apps (claude.ai, ChatGPT's website) are coming next, through an
-  opt-in relay that passes requests to the user's browser and keeps nothing.
+  of its own. From 2.1.12 the chat on chatgpt.com and claude.ai can be connected too (Chat websites, Pro,
+  off by default): they reach the user's browser through the Magic Scraper relay at
+  https://relay.magicscraper.app/mcp, which passes requests and rows on and keeps neither.
 - [Magic Scraper Desktop](https://magicscraper.app/desktop): coming soon for Windows and Linux;
   scheduled monitors with the app closed, saved logins, webhooks, a local API
   ([API docs](https://magicscraper.app/docs/api))
