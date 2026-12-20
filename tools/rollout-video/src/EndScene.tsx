@@ -18,7 +18,7 @@ export const EndScene: React.FC = () => {
         fontFamily: SANS,
         justifyContent: "center",
         alignItems: "center",
-        paddingBottom: 170,
+        paddingBottom: 270,
       }}
     >
       <Interactive.Div
@@ -31,14 +31,14 @@ export const EndScene: React.FC = () => {
           }),
         }}
       >
-        <Logo size={140} dark />
+        <Logo size={120} dark />
       </Interactive.Div>
       <Interactive.Div
         name="Name"
         style={{
           marginTop: 34,
           fontFamily: SERIF,
-          fontSize: 168,
+          fontSize: 160,
           fontWeight: 600,
           letterSpacing: -3,
           lineHeight: 1,
@@ -86,7 +86,7 @@ export const EndScene: React.FC = () => {
         name="Small print"
         style={{
           position: "absolute",
-          bottom: 78,
+          bottom: 150,
           left: 150,
           right: 150,
           textAlign: "center",
@@ -98,7 +98,7 @@ export const EndScene: React.FC = () => {
       >
         Free extension. Chat websites needs Magic Scraper Pro (one payment).
         <br />
-        In ChatGPT, custom connectors need a Business or Enterprise plan.
+        Claude: any plan. ChatGPT: a paid plan.
       </Interactive.Div>
     </AbsoluteFill>
   );

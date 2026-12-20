@@ -6,6 +6,18 @@ import { EndScene } from "./EndScene";
 import { HookScene } from "./HookScene";
 import { ROLLOUT_FRAMES, RolloutVideo } from "./RolloutVideo";
 import { TrustScene } from "./TrustScene";
+import {
+  GUIDE_FRAMES,
+  GuideAdd,
+  GuideAllow,
+  GuideAsk,
+  GuideConnect,
+  GuideEnd,
+  GuideInstall,
+  GuidePro,
+  GuideTitle,
+  SetupGuide,
+} from "./SetupGuide";
 
 const size = { width: 1920, height: 1080, fps: 30 };
 
@@ -20,5 +32,16 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="EndCard" component={EndScene} durationInFrames={195} {...size} />
     </Folder>
     <Composition id="Rollout" component={RolloutVideo} durationInFrames={ROLLOUT_FRAMES} {...size} />
+    <Folder name="Guide-Scenes">
+      <Composition id="GuideTitle" component={GuideTitle} durationInFrames={90} {...size} />
+      <Composition id="GuideInstall" component={GuideInstall} durationInFrames={165} {...size} />
+      <Composition id="GuidePro" component={GuidePro} durationInFrames={180} {...size} />
+      <Composition id="GuideAllow" component={GuideAllow} durationInFrames={210} {...size} />
+      <Composition id="GuideAdd" component={GuideAdd} durationInFrames={210} {...size} />
+      <Composition id="GuideConnect" component={GuideConnect} durationInFrames={210} {...size} />
+      <Composition id="GuideAsk" component={GuideAsk} durationInFrames={165} {...size} />
+      <Composition id="GuideEnd" component={GuideEnd} durationInFrames={165} {...size} />
+    </Folder>
+    <Composition id="SetupGuide" component={SetupGuide} durationInFrames={GUIDE_FRAMES} {...size} />
   </>
 );

@@ -1,10 +1,12 @@
-# Rollout video (2.1.13: Magic Scraper in your AI chat)
+# Rollout video and setup guide (2.1.13: Magic Scraper in your AI chat)
 
-A 31-second, 1920x1080 motion-graphics video made with Remotion.
+Two 1920x1080 videos made with Remotion: `Rollout` (31 seconds) and `SetupGuide` (44 seconds, six
+steps to connect Claude, on real screens of the extension in `public/guide`).
 
     npm i
     npx remotion studio          # preview and edit
     npx remotion render Rollout out/magic-scraper-rollout.mp4 --codec=h264 --crf=18
+    npx remotion render SetupGuide out/magic-scraper-setup-guide.mp4 --codec=h264 --crf=18
 
 Six scenes, one file each in `src/`: the hook, the chat asking while the browser reads, drill-down,
 connecting, the safety points and the end card. `src/RolloutVideo.tsx` puts them in order.
