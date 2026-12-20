@@ -514,10 +514,11 @@ export const GuideConnect: React.FC = () => {
 
 export const GuideAsk: React.FC = () => {
   const frame = useCurrentFrame();
-  const ASK = "Read the list on this page, every page.";
+  const ASK =
+    "Is Magic Scraper connected? Then read the list on https://magicscraper.app/demo/catalogue, every page, and give me a table.";
   const typed = ASK.slice(
     0,
-    Math.round(interpolate(frame, [26, 62], [0, ASK.length], CLAMP)),
+    Math.round(interpolate(frame, [22, 86], [0, ASK.length], CLAMP)),
   );
   return (
     <Step n={6} title="Ask for a list." sub="The first time, allow the site.">
@@ -536,14 +537,15 @@ export const GuideAsk: React.FC = () => {
         <div
           style={{
             marginTop: 26,
-            marginLeft: 60,
+            marginLeft: 0,
             background: INK,
             color: BG,
             borderRadius: "28px 28px 6px 28px",
-            padding: "26px 32px",
-            fontSize: 46,
-            lineHeight: 1.3,
-            minHeight: 172,
+            padding: "24px 30px",
+            fontSize: 31,
+            lineHeight: 1.36,
+            minHeight: 216,
+            overflowWrap: "break-word",
           }}
         >
           {typed}
@@ -562,8 +564,8 @@ export const GuideAsk: React.FC = () => {
             fontSize: 50,
             fontWeight: 700,
             color: OK_INK,
-            opacity: interpolate(frame, [84, 98], [0, 1], CLAMP),
-            translate: interpolate(frame, [84, 106], ["0px 30px", "0px 0px"], {
+            opacity: interpolate(frame, [98, 112], [0, 1], CLAMP),
+            translate: interpolate(frame, [98, 120], ["0px 30px", "0px 0px"], {
               ...CLAMP,
               easing: OUT,
             }),

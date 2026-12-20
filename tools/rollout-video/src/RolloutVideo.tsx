@@ -11,9 +11,9 @@ import { HookScene } from "./HookScene";
 import { TrustScene } from "./TrustScene";
 
 // Six scenes; each transition overlaps its neighbours by 12 frames.
-// 105 + 240 + 165 + 150 + 135 + 195 - 5 * 12 = 930 frames (31 s at 30 fps).
+// 105 + 270 + 165 + 150 + 135 + 195 - 5 * 12 = 960 frames (32 s at 30 fps).
 // The end card stays long enough to read its two lines of small print.
-export const ROLLOUT_FRAMES = 930;
+export const ROLLOUT_FRAMES = 960;
 
 export const RolloutVideo: React.FC = () => (
   <AbsoluteFill>
@@ -25,7 +25,7 @@ export const RolloutVideo: React.FC = () => (
         presentation={slide({ direction: "from-right" })}
         timing={linearTiming({ durationInFrames: 12 })}
       />
-      <TransitionSeries.Sequence name="Chat reads" durationInFrames={240}>
+      <TransitionSeries.Sequence name="Chat reads" durationInFrames={270}>
         <ChatReadsScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition

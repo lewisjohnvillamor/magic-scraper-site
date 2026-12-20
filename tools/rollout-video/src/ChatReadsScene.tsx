@@ -20,7 +20,8 @@ import {
   WARM,
 } from "./theme";
 
-const ASK = "Read this catalogue, every page, as a table.";
+const ASK =
+  "Is Magic Scraper connected? Then read the list on https://magicscraper.app/demo/catalogue, every page, and give me a table.";
 
 // Rows from Magic Scraper's own practice page (magicscraper.app/demo/catalogue).
 const PRODUCTS = [
@@ -37,14 +38,14 @@ export const ChatReadsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const typed = ASK.slice(
     0,
-    Math.round(interpolate(frame, [22, 62], [0, ASK.length], CLAMP)),
+    Math.round(interpolate(frame, [20, 84], [0, ASK.length], CLAMP)),
   );
   const rows = Math.round(
-    interpolate(frame, [84, 168], [0, 54], { ...CLAMP, easing: OUT }),
+    interpolate(frame, [104, 188], [0, 54], { ...CLAMP, easing: OUT }),
   );
   const page = Math.min(6, 1 + Math.floor(rows / 9.01));
-  const scan = interpolate((frame - 84) % 28, [0, 28], [0, 1], CLAMP);
-  const reading = frame >= 84 && frame < 172;
+  const scan = interpolate((frame - 104) % 28, [0, 28], [0, 1], CLAMP);
+  const reading = frame >= 104 && frame < 192;
 
   return (
     <AbsoluteFill
@@ -80,7 +81,7 @@ export const ChatReadsScene: React.FC = () => {
           left: 150,
           top: 330,
           width: 720,
-          height: 610,
+          height: 640,
           background: "#fff",
           border: "2px solid #e0dbd0",
           borderRadius: 32,
@@ -107,19 +108,20 @@ export const ChatReadsScene: React.FC = () => {
         <div
           style={{
             marginTop: 26,
-            marginLeft: 70,
+            marginLeft: 0,
             background: INK,
             color: BG,
             borderRadius: "28px 28px 6px 28px",
-            padding: "24px 30px",
-            fontSize: 40,
-            lineHeight: 1.3,
-            minHeight: 104,
+            padding: "22px 28px",
+            fontSize: 28,
+            lineHeight: 1.36,
+            minHeight: 196,
+            overflowWrap: "break-word",
             opacity: frame >= 20 ? 1 : 0,
           }}
         >
           {typed}
-          <span style={{ opacity: frame < 66 && frame % 16 < 9 ? 1 : 0 }}>
+          <span style={{ opacity: frame < 90 && frame % 16 < 9 ? 1 : 0 }}>
             |
           </span>
         </div>
@@ -136,12 +138,12 @@ export const ChatReadsScene: React.FC = () => {
             width: "fit-content",
             fontSize: 32,
             fontWeight: 500,
-            opacity: interpolate(frame, [72, 82], [0, 1], CLAMP),
+            opacity: interpolate(frame, [92, 102], [0, 1], CLAMP),
           }}
         >
           <Logo size={44} />
-          {frame < 172 ? "Reading in your browser" : "Done"}
-          {frame < 172 ? (
+          {frame < 192 ? "Reading in your browser" : "Done"}
+          {frame < 192 ? (
             <span style={{ letterSpacing: 4, color: MUTED }}>
               {".".repeat(1 + (Math.floor(frame / 8) % 3))}
             </span>
@@ -156,10 +158,10 @@ export const ChatReadsScene: React.FC = () => {
             border: "2px solid #cceadb",
             borderRadius: "28px 28px 28px 6px",
             padding: "22px 28px",
-            opacity: interpolate(frame, [176, 190], [0, 1], CLAMP),
+            opacity: interpolate(frame, [196, 210], [0, 1], CLAMP),
             translate: interpolate(
               frame,
-              [176, 198],
+              [196, 218],
               ["0px 30px", "0px 0px"],
               { ...CLAMP, easing: OUT },
             ),
@@ -168,7 +170,7 @@ export const ChatReadsScene: React.FC = () => {
           <div style={{ fontSize: 38, fontWeight: 700, color: OK_INK }}>
             54 products, 6 pages
           </div>
-          {PRODUCTS.slice(0, 2).map((p) => (
+          {PRODUCTS.slice(0, 1).map((p) => (
             <div
               key={p[0]}
               style={{
@@ -194,7 +196,7 @@ export const ChatReadsScene: React.FC = () => {
           left: 930,
           top: 330,
           width: 840,
-          height: 610,
+          height: 640,
           background: "#fff",
           border: "2px solid #e0dbd0",
           borderRadius: 32,
@@ -293,7 +295,7 @@ export const ChatReadsScene: React.FC = () => {
             color: BG,
             borderRadius: 20,
             padding: "18px 26px",
-            opacity: interpolate(frame, [76, 88], [0, 1], CLAMP),
+            opacity: interpolate(frame, [96, 108], [0, 1], CLAMP),
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -307,7 +309,7 @@ export const ChatReadsScene: React.FC = () => {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {rows} rows · page {frame < 84 ? 1 : page} of 6
+            {rows} rows · page {frame < 104 ? 1 : page} of 6
           </span>
         </div>
       </Interactive.Div>

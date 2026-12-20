@@ -25,7 +25,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Rollout-Scenes">
       <Composition id="Hook" component={HookScene} durationInFrames={105} {...size} />
-      <Composition id="ChatReads" component={ChatReadsScene} durationInFrames={240} {...size} />
+      <Composition id="ChatReads" component={ChatReadsScene} durationInFrames={270} {...size} />
       <Composition id="DrillDown" component={DrillScene} durationInFrames={165} {...size} />
       <Composition id="Connect" component={ConnectScene} durationInFrames={150} {...size} />
       <Composition id="Trust" component={TrustScene} durationInFrames={135} {...size} />

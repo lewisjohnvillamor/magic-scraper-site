@@ -1,6 +1,6 @@
 # Rollout video and setup guide (2.1.13: Magic Scraper in your AI chat)
 
-Two 1920x1080 videos made with Remotion: `Rollout` (31 seconds) and `SetupGuide` (44 seconds, six
+Two 1920x1080 videos made with Remotion: `Rollout` (32 seconds) and `SetupGuide` (44 seconds, six
 steps to connect Claude, on real screens of the extension in `public/guide`).
 
     npm i
