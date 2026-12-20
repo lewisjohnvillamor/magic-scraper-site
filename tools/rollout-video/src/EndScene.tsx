@@ -96,7 +96,7 @@ export const EndScene: React.FC = () => {
           opacity: interpolate(frame, [50, 62], [0, 1], CLAMP),
         }}
       >
-        Free extension. Chat websites needs Magic Scraper Pro (one payment).
+        Needs Magic Scraper Pro, a one-time purchase.
         <br />
         Claude: any plan. ChatGPT: a paid plan.
       </Interactive.Div>

@@ -264,7 +264,7 @@ export const GuideInstall: React.FC = () => {
     <Step
       n={1}
       title="Install it."
-      sub="Free, from your browser's store. Start at magicscraper.app."
+      sub="From your browser's store. Start at magicscraper.app."
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         {["Chrome", "Edge", "Firefox"].map((b, i) => (
