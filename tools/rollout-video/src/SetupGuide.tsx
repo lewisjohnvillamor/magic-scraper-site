@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { Audio } from "@remotion/media";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
@@ -31,7 +32,11 @@ import {
 // 90 + 165 + 180 + 210 + 210 + 210 + 165 + 165 - 7 * 10 = 1325 frames (44.2 s).
 export const GUIDE_FRAMES = 1325;
 
-const CARD = {
+// The combined video plays the steps a little faster, and has five of them.
+export const GuideCtx = createContext({ speed: 1, total: 6 });
+const useF = () => useCurrentFrame() * useContext(GuideCtx).speed;
+
+export const CARD = {
   background: "#fff",
   border: "2px solid #e0dbd0",
   borderRadius: 32,
@@ -47,7 +52,7 @@ const Ring: React.FC<{
   h: number;
   at: number;
 }> = ({ k, x, y, w, h, at }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const pulse = interpolate((frame - at) % 30, [0, 15, 30], [0, 1, 0], CLAMP);
   return (
     <div
@@ -114,13 +119,14 @@ const Shot: React.FC<{
   );
 };
 
-const Step: React.FC<{
+export const Step: React.FC<{
   n: number;
   title: string;
   sub: string;
   children: React.ReactNode;
 }> = ({ n, title, sub, children }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
+  const { total } = useContext(GuideCtx);
   return (
     <AbsoluteFill
       style={{ backgroundColor: BG, fontFamily: SANS, color: INK }}
@@ -152,7 +158,7 @@ const Step: React.FC<{
           }}
         >
           Step {n}
-          <span style={{ color: "#a89f8d", fontWeight: 500 }}>of 6</span>
+          <span style={{ color: "#a89f8d", fontWeight: 500 }}>of {total}</span>
         </div>
         <div
           style={{
@@ -250,7 +256,7 @@ export const GuideTitle: React.FC = () => {
 };
 
 export const GuideInstall: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   return (
     <Step
       n={1}
@@ -319,7 +325,7 @@ export const GuidePro: React.FC = () => (
 );
 
 export const GuideAllow: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   return (
     <Step
       n={3}
@@ -365,7 +371,7 @@ export const GuideAllow: React.FC = () => {
 };
 
 export const GuideAdd: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   return (
     <Step
       n={4}
@@ -447,7 +453,7 @@ export const GuideAdd: React.FC = () => {
 };
 
 export const GuideConnect: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   return (
     <Step
       n={5}
@@ -513,7 +519,7 @@ export const GuideConnect: React.FC = () => {
 };
 
 export const GuideAsk: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const ASK =
     "Is Magic Scraper connected? Then read the list on https://magicscraper.app/demo/catalogue, every page, and give me a table.";
   const typed = ASK.slice(

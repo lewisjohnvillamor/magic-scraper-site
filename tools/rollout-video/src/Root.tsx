@@ -6,6 +6,7 @@ import { EndScene } from "./EndScene";
 import { HookScene } from "./HookScene";
 import { ROLLOUT_FRAMES, RolloutVideo } from "./RolloutVideo";
 import { TrustScene } from "./TrustScene";
+import { COMBINED_FRAMES, RolloutWithSetup } from "./RolloutWithSetup";
 import {
   GUIDE_FRAMES,
   GuideAdd,
@@ -43,5 +44,6 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="GuideEnd" component={GuideEnd} durationInFrames={165} {...size} />
     </Folder>
     <Composition id="SetupGuide" component={SetupGuide} durationInFrames={GUIDE_FRAMES} {...size} />
+    <Composition id="RolloutWithSetup" component={RolloutWithSetup} durationInFrames={COMBINED_FRAMES} {...size} />
   </>
 );
