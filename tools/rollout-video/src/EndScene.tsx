@@ -1,0 +1,98 @@
+import {
+  AbsoluteFill,
+  Interactive,
+  interpolate,
+  useCurrentFrame,
+} from "remotion";
+import { BG, CLAMP, INK, Logo, OUT, SANS, SERIF } from "./theme";
+
+// Where to get it.
+export const EndScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      name="End card"
+      style={{
+        backgroundColor: INK,
+        color: BG,
+        fontFamily: SANS,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Interactive.Div
+        name="Logo"
+        style={{
+          opacity: interpolate(frame, [4, 16], [0, 1], CLAMP),
+          scale: interpolate(frame, [4, 26], [0.6, 1], {
+            ...CLAMP,
+            easing: OUT,
+          }),
+        }}
+      >
+        <Logo size={170} dark />
+      </Interactive.Div>
+      <Interactive.Div
+        name="Name"
+        style={{
+          marginTop: 44,
+          fontFamily: SERIF,
+          fontSize: 176,
+          fontWeight: 600,
+          letterSpacing: -3,
+          lineHeight: 1,
+          opacity: interpolate(frame, [14, 28], [0, 1], CLAMP),
+          translate: interpolate(frame, [14, 36], ["0px 40px", "0px 0px"], {
+            ...CLAMP,
+            easing: OUT,
+          }),
+        }}
+      >
+        Magic Scraper
+      </Interactive.Div>
+      <Interactive.Div
+        name="Line"
+        style={{
+          marginTop: 30,
+          fontSize: 80,
+          fontWeight: 500,
+          color: "#d9d2c3",
+          opacity: interpolate(frame, [30, 44], [0, 1], CLAMP),
+        }}
+      >
+        Now in Claude and ChatGPT.
+      </Interactive.Div>
+      <Interactive.Div
+        name="Address"
+        style={{
+          marginTop: 56,
+          background: BG,
+          color: INK,
+          borderRadius: 999,
+          padding: "26px 64px",
+          fontSize: 78,
+          fontWeight: 700,
+          opacity: interpolate(frame, [46, 58], [0, 1], CLAMP),
+          scale: interpolate(frame, [46, 66], [0.85, 1], {
+            ...CLAMP,
+            easing: OUT,
+          }),
+        }}
+      >
+        magicscraper.app
+      </Interactive.Div>
+      <Interactive.Div
+        name="Small print"
+        style={{
+          position: "absolute",
+          bottom: 104,
+          fontSize: 40,
+          color: "#a89f8d",
+          opacity: interpolate(frame, [62, 76], [0, 1], CLAMP),
+        }}
+      >
+        Free for Chrome, Edge and Firefox. Chat websites is part of Pro.
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
