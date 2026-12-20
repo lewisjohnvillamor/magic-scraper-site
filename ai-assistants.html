@@ -166,9 +166,11 @@ tool_timeout_sec = 900</code></pre>
     <li><b>ChatGPT:</b> Plugins &rarr; <b>+</b> &rarr; Add custom MCP server; paste the address as the Server
       URL, choose <b>OAuth</b>, create it and install it. <b>claude.ai:</b> Settings &rarr; Connectors &rarr;
       Add custom connector; paste the address.</li>
-    <li>A sign-in page opens and asks for a code. In Magic Scraper press <b>Show a code</b>, type it,
-      then click <b>Allow</b> in the window Magic Scraper opens. The page names the chat website and
-      the address access goes to: allow it only if you just started this yourself.</li>
+    <li>A sign-in page opens. From Magic Scraper 2.1.13, in the browser that has Magic Scraper, it finds
+      it by itself: press <b>Continue</b>, then click <b>Allow</b> in the window Magic Scraper opens.
+      On a phone, in another browser, in Firefox or on 2.1.12 it asks for a code: in Magic Scraper press
+      <b>Show a code</b> and type it. The page names the chat website and the address access goes to:
+      allow it only if you just started this yourself.</li>
     <li>In a chat, type <b>@</b> and pick Magic Scraper, or just ask: <i>&ldquo;read the list on this
       address, all pages&rdquo;</i>.</li>
   </ol>
@@ -232,6 +234,13 @@ tool_timeout_sec = 900</code></pre>
     the way: nothing has reached it, Magic Scraper is waiting for you to click Allow, or a pairing code
     does not match.</p>
   <table class="symptoms">
+    <tr><th>A tick box will not tick, or Activate says access &ldquo;was declined&rdquo;, and your browser never asked</th>
+        <td>Some browsers will not put their permission question from Magic Scraper&rsquo;s small window.
+        From 2.1.13 a tab opens and asks from there. On 2.1.12, open <code>chrome://extensions</code>,
+        press <b>Update</b>, and try again.</td></tr>
+    <tr><th>The box is ticked but it says &ldquo;Off&rdquo;, and <b>Show a code</b> is greyed out</th>
+        <td>On 2.1.12, straight after installing: open <code>chrome://extensions</code> and switch Magic
+        Scraper off and on. Fixed in 2.1.13.</td></tr>
     <tr><th>Settings says &ldquo;Waiting for your assistant&rdquo;</th>
         <td>Restart the assistant after adding Magic Scraper to it. For anything but Claude
         Desktop&rsquo;s one-click install, check Node.js is installed (<code>node --version</code> in a terminal).</td></tr>
