@@ -27,6 +27,20 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://magicscraper.app/ai-assistants#video",
+  "name": "Magic Scraper in Claude and ChatGPT: what it does and how to set it up",
+  "description": "Ask Claude or ChatGPT for a list and Magic Scraper reads the pages in your own browser. What it does, then the setup step by step: switch on Chat websites, add the connector, sign in, and ask. Needs Magic Scraper Pro.",
+  "thumbnailUrl": "https://magicscraper.app/assets/video/vursgFQPybk.webp",
+  "uploadDate": "2026-12-20",
+  "duration": "PT56S",
+  "embedUrl": "https://www.youtube.com/embed/vursgFQPybk",
+  "contentUrl": "https://www.youtube.com/watch?v=vursgFQPybk"
+}
+</script>
 <style>
   ol.steps-n { counter-reset: s; list-style: none; margin: 0 0 26px; padding: 0; max-width: 60ch; }
   ol.steps-n li { counter-increment: s; position: relative; padding: 0 0 18px 46px; font-size: 17px; }
@@ -71,6 +85,13 @@
     logins work, because it is your browser. With an app on your computer, nothing goes through our
     servers; the chat websites reach your browser through <a href="#chat-websites">our relay</a>, which
     passes the rows on and keeps none of them.</p>
+
+  <div class="yt" id="video" data-id="vursgFQPybk" data-title="Magic Scraper in Claude and ChatGPT: what it does and how to set it up">
+    <a href="https://www.youtube.com/watch?v=vursgFQPybk" aria-label="Play video: Magic Scraper in Claude and ChatGPT, what it does and how to set it up (YouTube)"><img src="assets/video/vursgFQPybk.webp" alt="" width="960" height="540" /></a>
+  </div>
+  <p class="yt-cap">Video, one minute: what it does in the chat on claude.ai and chatgpt.com, then the setup
+    step by step. The same steps are written out under <a href="#chat-websites">Chat websites</a>. It
+    plays from YouTube when you press play; until then nothing is loaded from YouTube.</p>
 
   <h2>What you need</h2>
   <ul>
@@ -165,6 +186,8 @@ tool_timeout_sec = 900</code></pre>
     custom connector, the free plan one of them (on a Team or Enterprise plan an Owner adds it).
     <b>ChatGPT</b> needs a paid plan: we added Magic Scraper on a Plus account, on the web. In a Business
     or Enterprise workspace an admin adds it. These are their rules, so they can change.</p>
+  <p><b>Watch it done:</b> <a href="#video">the one-minute video</a> at the top of this page shows these
+    steps.</p>
   <ol class="steps-n">
     <li>In Magic Scraper, <b>gear &rarr; AI assistants (MCP)</b>, tick <b>Allow chat websites, through the
       relay</b>. It shows an address: <code>https://relay.magicscraper.app/mcp</code>.</li>
@@ -280,5 +303,6 @@ tool_timeout_sec = 900</code></pre>
     <a href="/terms">Terms</a> <a href="/support">Support</a></footer>
 </main>
 <script src="nav.js" defer></script>
+<script src="video.js" defer></script>
 </body>
 </html>
