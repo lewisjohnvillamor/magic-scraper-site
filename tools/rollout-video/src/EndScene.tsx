@@ -18,6 +18,7 @@ export const EndScene: React.FC = () => {
         fontFamily: SANS,
         justifyContent: "center",
         alignItems: "center",
+        paddingBottom: 170,
       }}
     >
       <Interactive.Div
@@ -30,14 +31,14 @@ export const EndScene: React.FC = () => {
           }),
         }}
       >
-        <Logo size={170} dark />
+        <Logo size={140} dark />
       </Interactive.Div>
       <Interactive.Div
         name="Name"
         style={{
-          marginTop: 44,
+          marginTop: 34,
           fontFamily: SERIF,
-          fontSize: 176,
+          fontSize: 168,
           fontWeight: 600,
           letterSpacing: -3,
           lineHeight: 1,
@@ -65,7 +66,7 @@ export const EndScene: React.FC = () => {
       <Interactive.Div
         name="Address"
         style={{
-          marginTop: 56,
+          marginTop: 44,
           background: BG,
           color: INK,
           borderRadius: 999,
@@ -85,13 +86,19 @@ export const EndScene: React.FC = () => {
         name="Small print"
         style={{
           position: "absolute",
-          bottom: 104,
-          fontSize: 40,
-          color: "#a89f8d",
-          opacity: interpolate(frame, [62, 76], [0, 1], CLAMP),
+          bottom: 78,
+          left: 150,
+          right: 150,
+          textAlign: "center",
+          fontSize: 44,
+          lineHeight: 1.4,
+          color: "#cfc7b6",
+          opacity: interpolate(frame, [50, 62], [0, 1], CLAMP),
         }}
       >
-        Free for Chrome, Edge and Firefox. Chat websites is part of Pro.
+        Free extension. Chat websites needs Magic Scraper Pro (one payment).
+        <br />
+        In ChatGPT, custom connectors need a Business or Enterprise plan.
       </Interactive.Div>
     </AbsoluteFill>
   );

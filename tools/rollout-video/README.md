@@ -1,6 +1,6 @@
 # Rollout video (2.1.13: Magic Scraper in your AI chat)
 
-A 29.5-second, 1920x1080 motion-graphics video made with Remotion.
+A 31-second, 1920x1080 motion-graphics video made with Remotion.
 
     npm i
     npx remotion studio          # preview and edit
