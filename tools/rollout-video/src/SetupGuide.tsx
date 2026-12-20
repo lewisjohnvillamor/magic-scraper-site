@@ -121,10 +121,11 @@ const Shot: React.FC<{
 
 export const Step: React.FC<{
   n: number;
+  label?: string;
   title: string;
   sub: string;
   children: React.ReactNode;
-}> = ({ n, title, sub, children }) => {
+}> = ({ n, label, title, sub, children }) => {
   const frame = useF();
   const { total } = useContext(GuideCtx);
   return (
@@ -157,8 +158,10 @@ export const Step: React.FC<{
             fontWeight: 700,
           }}
         >
-          Step {n}
-          <span style={{ color: "#a89f8d", fontWeight: 500 }}>of {total}</span>
+          {label || `Step ${n}`}
+          {label ? null : (
+            <span style={{ color: "#a89f8d", fontWeight: 500 }}>of {total}</span>
+          )}
         </div>
         <div
           style={{
@@ -512,6 +515,69 @@ export const GuideConnect: React.FC = () => {
               <Ring k={700 / 460} x={235} y={280} w={201} h={37} at={128} />
             </div>
           </div>
+        </div>
+      </div>
+    </Step>
+  );
+};
+
+export const GuideCode: React.FC = () => {
+  const frame = useF();
+  return (
+    <Step
+      n={0}
+      label="If it asks for a code"
+      title="Type the code."
+      sub="On a phone, in Firefox or in another browser. Press Show a code in Magic Scraper, type it on the page, then Allow."
+    >
+      <div style={{ position: "relative", width: 790, height: 780 }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: 26,
+            opacity: interpolate(frame, [96, 108], [1, 0], CLAMP),
+          }}
+        >
+          <div style={{ fontSize: 40, fontWeight: 600, color: MUTED }}>
+            In Magic Scraper &rsaquo; gear &rsaquo; AI assistants
+          </div>
+          <Shot
+            src="guide/ai-screen-code.png"
+            native={272}
+            full={390}
+            width={790}
+            crop={{ top: 472, height: 58 }}
+          >
+            {(k) => <Ring k={k} x={111} y={482.5} w={151.5} h={35.5} at={36} />}
+          </Shot>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            opacity: interpolate(frame, [100, 114], [0, 1], CLAMP),
+          }}
+        >
+          <Shot
+            src="guide/signin-code.png"
+            native={640}
+            width={760}
+            crop={{ top: 130, height: 316 }}
+          >
+            {(k) => (
+              <>
+                <Ring k={k} x={60} y={242} w={520} h={49} at={124} />
+                <Ring k={k} x={60} y={360.5} w={110} h={46} at={164} />
+              </>
+            )}
+          </Shot>
         </div>
       </div>
     </Step>

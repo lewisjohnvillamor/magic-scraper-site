@@ -9,7 +9,7 @@ steps to connect Claude, on real screens of the extension in `public/guide`).
     npx remotion render SetupGuide out/magic-scraper-setup-guide.mp4 --codec=h264 --crf=18
     npx remotion render RolloutWithSetup out/magic-scraper-rollout-with-setup.mp4 --codec=h264 --crf=18
 
-`RolloutWithSetup` (44 seconds) is the one to post: the demo, then the setup in five steps.
+`RolloutWithSetup` (56 seconds) is the one to post: the demo, the setup in five steps, and the code for when the page asks for one.
 
 Six scenes, one file each in `src/`: the hook, the chat asking while the browser reads, drill-down,
 connecting, the safety points and the end card. `src/RolloutVideo.tsx` puts them in order.

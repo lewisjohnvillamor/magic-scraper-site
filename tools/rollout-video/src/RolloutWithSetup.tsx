@@ -2,6 +2,7 @@ import { Audio } from "@remotion/media";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
+import { useContext } from "react";
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { ChatReadsScene } from "./ChatReadsScene";
 import { DrillScene } from "./DrillScene";
@@ -10,6 +11,7 @@ import { HookScene } from "./HookScene";
 import {
   CARD,
   GuideAllow,
+  GuideCode,
   GuideConnect,
   GuideCtx,
   GuideInstall,
@@ -18,14 +20,15 @@ import {
 } from "./SetupGuide";
 import { CLAMP, MUTED, OUT, WARM } from "./theme";
 
-// One video: what it does, then how to set it up, in five steps.
-// 90 + 270 + 165 + 118 + 129 + 150 + 150 + 150 + 180 - 8 * 10 = 1322 frames (44.1 s).
-export const COMBINED_FRAMES = 1322;
-const SPEED = 1.4;
+// One video: what it does, then how to set it up, in five steps, and the code
+// for when the page asks for one.
+// 90 + 270 + 165 + 150 + 164 + 191 + 191 + 191 + 191 + 180 - 9 * 10 = 1693 frames (56.4 s).
+export const COMBINED_FRAMES = 1693;
+const SPEED = 1.1;
 
 // Step 4, for either chat: where to click there, and the one address to paste.
 const AddToChat: React.FC = () => {
-  const frame = useCurrentFrame() * SPEED;
+  const frame = useCurrentFrame() * useContext(GuideCtx).speed;
   return (
     <Step
       n={4}
@@ -118,24 +121,28 @@ export const RolloutWithSetup: React.FC = () => (
           <DrillScene />
         </TransitionSeries.Sequence>
         {T()}
-        <TransitionSeries.Sequence name="1 Install" durationInFrames={118}>
+        <TransitionSeries.Sequence name="1 Install" durationInFrames={150}>
           <GuideInstall />
         </TransitionSeries.Sequence>
         {T()}
-        <TransitionSeries.Sequence name="2 Pro" durationInFrames={129}>
+        <TransitionSeries.Sequence name="2 Pro" durationInFrames={164}>
           <GuidePro />
         </TransitionSeries.Sequence>
         {T()}
-        <TransitionSeries.Sequence name="3 Allow" durationInFrames={150}>
+        <TransitionSeries.Sequence name="3 Allow" durationInFrames={191}>
           <GuideAllow />
         </TransitionSeries.Sequence>
         {T()}
-        <TransitionSeries.Sequence name="4 Add to chat" durationInFrames={150}>
+        <TransitionSeries.Sequence name="4 Add to chat" durationInFrames={191}>
           <AddToChat />
         </TransitionSeries.Sequence>
         {T()}
-        <TransitionSeries.Sequence name="5 Continue, Allow" durationInFrames={150}>
+        <TransitionSeries.Sequence name="5 Continue, Allow" durationInFrames={191}>
           <GuideConnect />
+        </TransitionSeries.Sequence>
+        {T()}
+        <TransitionSeries.Sequence name="If it asks for a code" durationInFrames={191}>
+          <GuideCode />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
@@ -148,7 +155,7 @@ export const RolloutWithSetup: React.FC = () => (
     </GuideCtx.Provider>
     <Audio
       name="Music"
-      src={staticFile("music.mp3")}
+      src={staticFile("music-long.mp3")}
       volume={(f) =>
         interpolate(
           f,
