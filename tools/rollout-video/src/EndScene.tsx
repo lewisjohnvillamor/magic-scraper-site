@@ -4,11 +4,12 @@ import {
   interpolate,
   useCurrentFrame,
 } from "remotion";
-import { BG, CLAMP, INK, Logo, OUT, SANS, SERIF } from "./theme";
+import { BG, CLAMP, INK, Logo, OUT, SANS, SERIF, useV } from "./theme";
 
 // Where to get it.
 export const EndScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const V = useV();
   return (
     <AbsoluteFill
       name="End card"
@@ -18,7 +19,7 @@ export const EndScene: React.FC = () => {
         fontFamily: SANS,
         justifyContent: "center",
         alignItems: "center",
-        paddingBottom: 270,
+        paddingBottom: V ? 360 : 270,
       }}
     >
       <Interactive.Div
@@ -38,7 +39,7 @@ export const EndScene: React.FC = () => {
         style={{
           marginTop: 34,
           fontFamily: SERIF,
-          fontSize: 160,
+          fontSize: V ? 132 : 160,
           fontWeight: 600,
           letterSpacing: -3,
           lineHeight: 1,
@@ -55,7 +56,7 @@ export const EndScene: React.FC = () => {
         name="Line"
         style={{
           marginTop: 30,
-          fontSize: 80,
+          fontSize: V ? 60 : 80,
           fontWeight: 500,
           color: "#d9d2c3",
           opacity: interpolate(frame, [30, 44], [0, 1], CLAMP),
@@ -70,8 +71,8 @@ export const EndScene: React.FC = () => {
           background: BG,
           color: INK,
           borderRadius: 999,
-          padding: "26px 64px",
-          fontSize: 78,
+          padding: V ? "22px 50px" : "26px 64px",
+          fontSize: V ? 60 : 78,
           fontWeight: 700,
           opacity: interpolate(frame, [46, 58], [0, 1], CLAMP),
           scale: interpolate(frame, [46, 66], [0.85, 1], {
@@ -86,11 +87,11 @@ export const EndScene: React.FC = () => {
         name="Small print"
         style={{
           position: "absolute",
-          bottom: 150,
-          left: 150,
-          right: 150,
+          bottom: V ? 520 : 150,
+          left: V ? 70 : 150,
+          right: V ? 70 : 150,
           textAlign: "center",
-          fontSize: 44,
+          fontSize: V ? 37 : 44,
           lineHeight: 1.4,
           color: "#cfc7b6",
           opacity: interpolate(frame, [50, 62], [0, 1], CLAMP),

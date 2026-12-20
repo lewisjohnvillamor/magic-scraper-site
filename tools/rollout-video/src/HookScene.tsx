@@ -4,13 +4,25 @@ import {
   interpolate,
   useCurrentFrame,
 } from "remotion";
-import { BG, CLAMP, INK, Logo, MUTED, OUT, SANS, SERIF, WARM } from "./theme";
+import {
+  BG,
+  CLAMP,
+  INK,
+  Logo,
+  MUTED,
+  OUT,
+  SANS,
+  SERIF,
+  useV,
+  WARM,
+} from "./theme";
 
 const WORDS = ["Ask", "your", "AI", "chat", "for", "the", "list."];
 
 // The one thing to notice: the promise, word by word.
 export const HookScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const V = useV();
   return (
     <AbsoluteFill
       name="Hook"
@@ -25,8 +37,8 @@ export const HookScene: React.FC = () => {
         name="Brand"
         style={{
           position: "absolute",
-          top: 110,
-          left: 150,
+          top: V ? 270 : 110,
+          left: V ? 80 : 150,
           display: "flex",
           alignItems: "center",
           gap: 26,
@@ -51,17 +63,17 @@ export const HookScene: React.FC = () => {
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: "0 44px",
-          width: 1560,
+          gap: V ? "0 32px" : "0 44px",
+          width: V ? 920 : 1560,
           fontFamily: SERIF,
-          fontSize: 184,
+          fontSize: V ? 150 : 184,
           fontWeight: 600,
           lineHeight: 1.08,
           color: INK,
           letterSpacing: -3,
         }}
       >
-        {WORDS.map((w, i) => (
+        {WORDS.map((w, i) => [
           <span
             key={w}
             style={{
@@ -82,15 +94,22 @@ export const HookScene: React.FC = () => {
             }}
           >
             {w}
-          </span>
-        ))}
+          </span>,
+          // the tall frame: one line each for "Ask your", "AI chat", "for the list."
+          V && (i === 1 || i === 3) ? (
+            <span key={w + "-br"} style={{ flexBasis: "100%", height: 0 }} />
+          ) : null,
+        ])}
       </div>
 
       <Interactive.Div
         name="Subline"
         style={{
           marginTop: 56,
-          fontSize: 80,
+          width: V ? 860 : undefined,
+          textAlign: "center",
+          lineHeight: 1.2,
+          fontSize: V ? 58 : 80,
           fontWeight: 500,
           color: MUTED,
           opacity: interpolate(frame, [52, 66], [0, 1], CLAMP),

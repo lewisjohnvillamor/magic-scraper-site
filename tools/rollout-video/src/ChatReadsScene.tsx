@@ -17,6 +17,7 @@ import {
   SANS,
   SERIF,
   SUNK,
+  useV,
   WARM,
 } from "./theme";
 
@@ -36,6 +37,9 @@ const PRODUCTS = [
 // A chat asks on the left; the browser on the right does the reading.
 export const ChatReadsScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const V = useV();
+  // The tall frame has room for two rows of the page, not three.
+  const shown = V ? PRODUCTS.slice(0, 4) : PRODUCTS;
   const typed = ASK.slice(
     0,
     Math.round(interpolate(frame, [20, 84], [0, ASK.length], CLAMP)),
@@ -56,11 +60,11 @@ export const ChatReadsScene: React.FC = () => {
         name="Headline"
         style={{
           position: "absolute",
-          top: 96,
-          left: 150,
-          right: 150,
+          top: V ? 250 : 96,
+          left: V ? 80 : 150,
+          right: V ? 80 : 150,
           fontFamily: SERIF,
-          fontSize: 150,
+          fontSize: V ? 104 : 150,
           fontWeight: 600,
           letterSpacing: -2,
           opacity: interpolate(frame, [0, 14], [0, 1], CLAMP),
@@ -78,10 +82,10 @@ export const ChatReadsScene: React.FC = () => {
         name="Chat"
         style={{
           position: "absolute",
-          left: 150,
-          top: 330,
-          width: 720,
-          height: 640,
+          left: V ? 80 : 150,
+          top: V ? 410 : 330,
+          width: V ? 920 : 720,
+          height: V ? 600 : 640,
           background: "#fff",
           border: "2px solid #e0dbd0",
           borderRadius: 32,
@@ -113,9 +117,9 @@ export const ChatReadsScene: React.FC = () => {
             color: BG,
             borderRadius: "28px 28px 6px 28px",
             padding: "22px 28px",
-            fontSize: 28,
+            fontSize: V ? 33 : 28,
             lineHeight: 1.36,
-            minHeight: 196,
+            minHeight: V ? 180 : 196,
             overflowWrap: "break-word",
             opacity: frame >= 20 ? 1 : 0,
           }}
@@ -193,10 +197,10 @@ export const ChatReadsScene: React.FC = () => {
         name="Browser"
         style={{
           position: "absolute",
-          left: 930,
-          top: 330,
-          width: 840,
-          height: 640,
+          left: V ? 80 : 930,
+          top: V ? 1035 : 330,
+          width: V ? 920 : 840,
+          height: V ? 470 : 640,
           background: "#fff",
           border: "2px solid #e0dbd0",
           borderRadius: 32,
@@ -253,15 +257,15 @@ export const ChatReadsScene: React.FC = () => {
             padding: 24,
           }}
         >
-          {PRODUCTS.map((p, i) => (
+          {shown.map((p, i) => (
             <div
               key={p[0]}
               style={{
                 border: "2px solid",
                 borderColor:
-                  reading && Math.floor(scan * 6) === i ? WARM : LINE,
+                  reading && Math.floor(scan * shown.length) === i ? WARM : LINE,
                 background:
-                  reading && Math.floor(scan * 6) === i ? "#f8ebe3" : "#fff",
+                  reading && Math.floor(scan * shown.length) === i ? "#f8ebe3" : "#fff",
                 borderRadius: 18,
                 padding: "18px 22px",
               }}

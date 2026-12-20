@@ -45,5 +45,13 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Composition id="SetupGuide" component={SetupGuide} durationInFrames={GUIDE_FRAMES} {...size} />
     <Composition id="RolloutWithSetup" component={RolloutWithSetup} durationInFrames={COMBINED_FRAMES} {...size} />
+    <Composition
+      id="RolloutWithSetupVertical"
+      component={RolloutWithSetup}
+      durationInFrames={COMBINED_FRAMES}
+      width={1080}
+      height={1920}
+      fps={30}
+    />
   </>
 );

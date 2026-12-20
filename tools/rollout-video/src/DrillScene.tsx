@@ -14,6 +14,7 @@ import {
   SERIF,
   SUNK,
   Tick,
+  useV,
   WARM,
 } from "./theme";
 
@@ -29,6 +30,7 @@ const ROWS = [
 // Each row's own page is opened, and its details land in new columns.
 export const DrillScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const V = useV();
   return (
     <AbsoluteFill
       name="Drill-down"
@@ -38,11 +40,11 @@ export const DrillScene: React.FC = () => {
         name="Headline"
         style={{
           position: "absolute",
-          top: 96,
-          left: 150,
-          right: 150,
+          top: V ? 380 : 96,
+          left: V ? 80 : 150,
+          right: V ? 80 : 150,
           fontFamily: SERIF,
-          fontSize: 150,
+          fontSize: V ? 100 : 150,
           fontWeight: 600,
           letterSpacing: -2,
           lineHeight: 1.05,
@@ -60,9 +62,9 @@ export const DrillScene: React.FC = () => {
         name="Table"
         style={{
           position: "absolute",
-          left: 150,
-          right: 150,
-          top: 330,
+          left: V ? 80 : 150,
+          right: V ? 80 : 150,
+          top: V ? 660 : 330,
           background: "#fff",
           border: "2px solid #e0dbd0",
           borderRadius: 32,
@@ -74,16 +76,17 @@ export const DrillScene: React.FC = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1.25fr 0.8fr 1.05fr 1.6fr",
+            gridTemplateColumns: V ? "1.2fr 1fr 1.7fr" : "1.25fr 0.8fr 1.05fr 1.6fr",
+            columnGap: V ? 14 : 0,
             background: SUNK,
             borderBottom: "2px solid #e0dbd0",
-            fontSize: 32,
+            fontSize: V ? 27 : 32,
             fontWeight: 700,
-            padding: "22px 36px",
+            padding: V ? "20px 24px" : "22px 36px",
           }}
         >
           <span>Business</span>
-          <span>Town</span>
+          {V ? null : <span>Town</span>}
           <span
             style={{
               color: WARM,
@@ -106,10 +109,11 @@ export const DrillScene: React.FC = () => {
             key={r[0]}
             style={{
               display: "grid",
-              gridTemplateColumns: "1.25fr 0.8fr 1.05fr 1.6fr",
+              gridTemplateColumns: V ? "1.2fr 1fr 1.7fr" : "1.25fr 0.8fr 1.05fr 1.6fr",
+            columnGap: V ? 14 : 0,
               alignItems: "center",
-              padding: "21px 36px",
-              fontSize: 36,
+              padding: V ? "20px 24px" : "21px 36px",
+              fontSize: V ? 27 : 36,
               borderBottom: i < ROWS.length - 1 ? "2px solid #f3efe7" : "none",
               background: interpolate(
                 frame,
@@ -127,7 +131,7 @@ export const DrillScene: React.FC = () => {
             }}
           >
             <span style={{ fontWeight: 600 }}>{r[0]}</span>
-            <span style={{ color: MUTED }}>{r[1]}</span>
+            {V ? null : <span style={{ color: MUTED }}>{r[1]}</span>}
             <span
               style={{
                 fontVariantNumeric: "tabular-nums",
@@ -155,7 +159,7 @@ export const DrillScene: React.FC = () => {
               }}
             >
               {r[3]}
-              <Tick size={40} />
+              {V ? null : <Tick size={40} />}
             </span>
           </div>
         ))}
@@ -165,9 +169,12 @@ export const DrillScene: React.FC = () => {
         name="Footnote"
         style={{
           position: "absolute",
-          left: 150,
-          right: 150,
-          bottom: 92,
+          left: V ? 80 : 150,
+          right: V ? 80 : 150,
+          bottom: V ? undefined : 92,
+          top: V ? 1170 : undefined,
+          flexDirection: V ? "column" : "row",
+          gap: V ? 10 : 0,
           display: "flex",
           justifyContent: "space-between",
           fontSize: 34,

@@ -23,6 +23,7 @@ import {
   SERIF,
   SUNK,
   Tick,
+  useV,
   WARM,
 } from "./theme";
 
@@ -127,6 +128,7 @@ export const Step: React.FC<{
   children: React.ReactNode;
 }> = ({ n, label, title, sub, children }) => {
   const frame = useF();
+  const V = useV();
   const { total } = useContext(GuideCtx);
   return (
     <AbsoluteFill
@@ -135,9 +137,9 @@ export const Step: React.FC<{
       <div
         style={{
           position: "absolute",
-          left: 150,
-          top: 190,
-          width: 760,
+          left: V ? 80 : 150,
+          top: V ? 250 : 190,
+          width: V ? 920 : 760,
           opacity: interpolate(frame, [0, 12], [0, 1], CLAMP),
           translate: interpolate(frame, [0, 18], ["0px 36px", "0px 0px"], {
             ...CLAMP,
@@ -154,7 +156,7 @@ export const Step: React.FC<{
             color: BG,
             borderRadius: 999,
             padding: "14px 34px",
-            fontSize: 44,
+            fontSize: V ? 40 : 44,
             fontWeight: 700,
           }}
         >
@@ -167,7 +169,7 @@ export const Step: React.FC<{
           style={{
             marginTop: 40,
             fontFamily: SERIF,
-            fontSize: 132,
+            fontSize: V ? 104 : 132,
             fontWeight: 600,
             lineHeight: 1.02,
             letterSpacing: -2,
@@ -177,8 +179,8 @@ export const Step: React.FC<{
         </div>
         <div
           style={{
-            marginTop: 34,
-            fontSize: 60,
+            marginTop: V ? 26 : 34,
+            fontSize: V ? 46 : 60,
             lineHeight: 1.22,
             color: MUTED,
           }}
@@ -189,14 +191,15 @@ export const Step: React.FC<{
       <div
         style={{
           position: "absolute",
-          left: 980,
-          right: 150,
-          top: 150,
-          bottom: 150,
+          left: V ? 80 : 980,
+          right: V ? 80 : 150,
+          top: V ? 800 : 150,
+          bottom: V ? 400 : 150,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           opacity: interpolate(frame, [8, 22], [0, 1], CLAMP),
+          scale: V ? 1.15 : 1,
           translate: interpolate(frame, [8, 30], ["50px 0px", "0px 0px"], {
             ...CLAMP,
             easing: OUT,
@@ -335,7 +338,7 @@ export const GuideAllow: React.FC = () => {
       title="Allow chat websites."
       sub="Click the gear, then AI assistants, and tick the box."
     >
-      <div style={{ position: "relative", width: 790, height: 780 }}>
+      <div style={{ position: "relative", width: 790, height: 700 }}>
         <div
           style={{
             position: "absolute",
@@ -463,7 +466,7 @@ export const GuideConnect: React.FC = () => {
       title="Continue, then Allow."
       sub="A page opens. Press Continue, then Allow in Magic Scraper's window."
     >
-      <div style={{ position: "relative", width: 790, height: 780 }}>
+      <div style={{ position: "relative", width: 790, height: 700 }}>
         <div
           style={{
             position: "absolute",
@@ -530,7 +533,7 @@ export const GuideCode: React.FC = () => {
       title="Type the code."
       sub="On a phone, in Firefox or in another browser. Press Show a code in Magic Scraper, type it on the page, then Allow."
     >
-      <div style={{ position: "relative", width: 790, height: 780 }}>
+      <div style={{ position: "relative", width: 790, height: 700 }}>
         <div
           style={{
             position: "absolute",

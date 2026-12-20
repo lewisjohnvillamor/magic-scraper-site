@@ -1,5 +1,5 @@
 import { loadFont } from "@remotion/fonts";
-import { Easing, staticFile } from "remotion";
+import { Easing, staticFile, useVideoConfig } from "remotion";
 
 // Magic Scraper's own colours and typefaces (the extension's popup.css).
 export const INK = "#17150f";
@@ -26,6 +26,12 @@ await Promise.all([
     weight: "100 900",
   }),
 ]);
+
+// True in the tall (9:16) version, for TikTok, Reels and Shorts.
+export const useV = () => {
+  const { width, height } = useVideoConfig();
+  return height > width;
+};
 
 export const CLAMP = {
   extrapolateLeft: "clamp",
