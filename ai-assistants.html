@@ -86,11 +86,27 @@
     servers; the chat websites reach your browser through <a href="#chat-websites">our relay</a>, which
     passes the rows on and keeps none of them.</p>
 
+  <h2 id="connect">What do you use?</h2>
+  <p>In Magic Scraper, open the <b>gear</b>, then <b>AI assistants</b>, and choose. It needs
+    <a href="/#price">Pro</a> and version 2.1.14; your browser has to be open while you use it.</p>
+  <ul>
+    <li><b>Claude</b> (web, desktop or phone): press <b>Connect Claude</b>. Claude opens with everything filled in:
+      press <b>Add</b>, then click <b>Allow</b> in the window Magic Scraper opens.</li>
+    <li><b>ChatGPT</b> (a paid plan): press <b>Connect ChatGPT</b>. The address is copied and ChatGPT opens: press
+      <b>+</b>, <b>Add custom MCP server</b>, paste it, choose <b>OAuth</b>, then click <b>Allow</b>.</li>
+    <li><b>n8n, Zapier, OpenAI</b> or a script: press <b>Make an access key</b>, name it, click <b>Allow</b>, and
+      paste the key and the address into the app. n8n can <a href="#n8n">sign in</a> instead.</li>
+    <li><b>An app on this computer</b> (Claude Desktop, Claude Code, Cursor, VS Code, Codex): switch it on, choose
+      the app, and follow its one step. Nothing leaves your computer.</li>
+  </ul>
+  <p>Already connected? Nothing changes: what you connected before keeps working. The rest of this page is the
+    same thing in detail, and by hand.</p>
+
   <div class="yt" id="video" data-id="vursgFQPybk" data-title="Magic Scraper in Claude and ChatGPT: what it does and how to set it up">
     <a href="https://www.youtube.com/watch?v=vursgFQPybk" aria-label="Play video: Magic Scraper in Claude and ChatGPT, what it does and how to set it up (YouTube)"><img src="assets/video/vursgFQPybk.webp" alt="" width="960" height="540" /></a>
   </div>
   <p class="yt-cap">Video, one minute: what it does in the chat on claude.ai and chatgpt.com, then the setup
-    step by step. The same steps are written out under <a href="#chat-websites">Chat websites</a>. It
+    step by step, by hand (from 2.1.14 one button does most of it). The same steps are written out under <a href="#chat-websites">Chat websites</a>. It
     plays from YouTube when you press play; until then nothing is loaded from YouTube.</p>
 
   <h2>What you need</h2>
@@ -117,8 +133,9 @@
 
   <h2>Set it up</h2>
   <ol class="steps-n">
-    <li>In the browser, open Magic Scraper, click the <b>gear</b>, then <b>AI assistants (MCP)</b>, and
-      tick <b>Allow AI assistants</b>.</li>
+    <li>In the browser, open Magic Scraper, click the <b>gear</b>, then <b>AI assistants</b>, choose
+      <b>An app on this computer</b> and tick <b>Allow AI apps on this computer</b> (before 2.1.14: tick
+      <b>Allow AI assistants</b>).</li>
     <li>Add Magic Scraper to your assistant, below. For most of them that is one click.</li>
     <li>Ask the assistant for a list: <i>&ldquo;read the list on the tab I have open&rdquo;</i>. The first
       time, Magic Scraper asks <i>&ldquo;Connect an AI assistant to Magic Scraper?&rdquo;</i>. Click
@@ -191,14 +208,15 @@ tool_timeout_sec = 900</code></pre>
   <p><b>Watch it done:</b> <a href="#video">the one-minute video</a> at the top of this page shows these
     steps.</p>
   <ol class="steps-n">
-    <li>In Magic Scraper, <b>gear &rarr; AI assistants (MCP)</b>, tick <b>Allow chat websites, through the
-      relay</b>. It shows an address: <code>https://relay.magicscraper.app/mcp</code>.</li>
+    <li>In Magic Scraper, <b>gear &rarr; AI assistants</b>, choose Claude or ChatGPT, open <b>By hand, or having
+      trouble?</b> and tick <b>Allow chat websites, through the relay</b>. It shows an address:
+      <code>https://relay.magicscraper.app/mcp</code>.</li>
     <li><b>ChatGPT:</b> Plugins &rarr; <b>+</b> &rarr; Add custom MCP server; paste the address as the Server
       URL, choose <b>OAuth</b>, create it and install it. <b>claude.ai:</b> Settings &rarr; Connectors &rarr;
       Add custom connector; paste the address.</li>
     <li>A sign-in page opens. From Magic Scraper 2.1.13, in the browser that has Magic Scraper, it finds
       it by itself: press <b>Continue</b>, then click <b>Allow</b> in the window Magic Scraper opens.
-      On a phone, in another browser, in Firefox or on 2.1.12 it asks for a code: in Magic Scraper press
+      On a phone, in another browser, in Firefox before 2.1.14 or on 2.1.12 it asks for a code: in Magic Scraper press
       <b>Show a code</b> and type it. The page names the chat website and the address access goes to:
       allow it only if you just started this yourself.</li>
     <li>In a chat, type <b>@</b> and pick Magic Scraper, or just ask: <i>&ldquo;read the list on this
