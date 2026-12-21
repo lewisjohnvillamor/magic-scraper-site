@@ -112,6 +112,8 @@
     Magic Scraper 2.1.12, through <a href="#chat-websites">Chat websites</a>. They can only reach tools
     that are on the internet, so they connect through a small relay of ours. It is off until you switch
     it on, and the apps on your computer keep working without it.</p>
+  <p><b>Automation tools</b> (n8n, and others that add an MCP server by its address): through the same
+    relay, by signing in or with an <a href="#access-keys">access key</a>. See <a href="#n8n">n8n</a>.</p>
 
   <h2>Set it up</h2>
   <ol class="steps-n">
@@ -208,6 +210,34 @@ tool_timeout_sec = 900</code></pre>
     settings. A chat website gives a tool a few minutes, so for a long job ask for fewer pages at a
     time, or for a category tree, which runs in the background.
     <a href="/privacy#chat-websites">What the relay holds</a>.</p>
+
+  <h3 id="n8n">n8n, and other apps that connect over the internet</h3>
+  <p>An automation tool or agent that runs somewhere else connects through the same relay, so
+    <b>Allow chat websites</b> has to be ticked in Magic Scraper. The address is always
+    <code>https://relay.magicscraper.app/mcp</code>. There are two ways in, depending on what the app can do.</p>
+  <p><b>The app can sign in (OAuth).</b> n8n can. In an <b>MCP Client Tool</b> node (or MCP Client), set the
+    endpoint to the address above, the transport to <b>HTTP Streamable</b> and the authentication to
+    <b>MCP OAuth2</b>. In the credential, paste the same address as the Server URL and press
+    <b>Connect my account</b>; on the page that opens press <b>Continue</b>, then <b>Allow</b> in Magic Scraper.
+    n8n renews its own access after that.</p>
+  <p id="access-keys"><b>The app only takes a key or a token.</b> Make an <b>access key</b>:</p>
+  <ol class="steps-n">
+    <li>Open <a href="https://relay.magicscraper.app/keys">relay.magicscraper.app/keys</a> in the browser
+      that has Magic Scraper, and give the key a name, such as the app&rsquo;s.</li>
+    <li>Press <b>Continue</b>, then <b>Allow</b> in the window Magic Scraper opens. From another browser or a
+      phone, type the code Magic Scraper shows instead.</li>
+    <li>Copy the key. It is shown once.</li>
+    <li>In the app, add an MCP server with the address above and the key as its <b>Bearer token</b> (some
+      apps call it an API key or access token). In n8n that is the <b>Bearer Auth</b> credential.</li>
+  </ol>
+  <p><b>Treat a key like a password.</b> Whoever has it can ask Magic Scraper to read pages in your browser,
+    with your logins. To switch one off, open Magic Scraper, <b>gear &rarr; AI assistants</b>: it is listed
+    with your chat websites, with <b>Remove</b>. A browser can have ten keys.</p>
+  <p><b>Two things to know for a workflow that runs by itself.</b> Your browser has to be open on your
+    computer when it runs. And Magic Scraper asks you to allow each website the first time, in the
+    browser: run the workflow once by hand for a new site, and it will not ask again.</p>
+  <p>We ran n8n 1.123 (self-hosted) both ways, with the MCP Client node reading a page
+    through the browser. We have not tried n8n Cloud, Make or Zapier ourselves.</p>
 
   <h3>Another assistant</h3>
   <p>Windsurf, Cline, Zed, Gemini CLI and others that take MCP servers as JSON: use the

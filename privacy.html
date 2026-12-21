@@ -48,7 +48,7 @@
 
 <main id="main" class="wrap narrow doc">
   <h1>Magic Scraper — Privacy Policy</h1>
-  <p class="sub">Last updated 20 December 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
+  <p class="sub">Last updated 21 December 2026 · applies to the Magic Scraper browser extension for Chrome, Edge and Firefox, to <a href="#desktop">Magic Scraper Desktop</a> for Windows and Linux, and to the <a href="#snippers">Magic Snippers</a> extension</p>
 
   <p class="lead"><b>Magic Scraper is built for privacy.</b> It has no servers of its own, no
   account, no analytics and no telemetry. What it reads stays in your browser, and what it
@@ -264,6 +264,13 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
       browser) and the list of chat websites you connected, each with its name, its address and when it was
       connected and last used; and, for each connected chat website, the sign-in records the OAuth
       standard needs, stored as hashes, which expire after 90 days without use.</li>
+    <li><b>Access keys:</b> an app that cannot sign in and only sends a key (an automation tool, a
+      script of your own) connects with an access key you make on the relay&rsquo;s page,
+      <code>relay.magicscraper.app/keys</code>, and allow in the same window in your browser. A key
+      is one more entry in that list: the relay keeps the name you gave it, when it was made and last
+      used, and a fingerprint of the key. It does not keep the key, which is shown to you once. What
+      passes through, and what is kept of it, is the same as for a chat website. Whoever holds a key can
+      use it until you remove it, so keep it as you would a password.</li>
     <li><b>You decide who connects:</b> a chat website is connected only when you click Allow in a window
       in your browser, after saying which browser is yours: by typing the code Magic Scraper shows into the
       relay&rsquo;s sign-in page or, from version 2.1.13, when that page is open in the same browser, by
@@ -271,8 +278,8 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
       the extension whether it is installed and switched on; it is told nothing else.
       Sites are still asked about one by one, as above.</li>
     <li><b>Turning it off:</b> untick <i>Allow chat websites</i> and the connection to the relay closes;
-      remove a chat website on the same screen and it is cut off at once; <i>Disconnect every chat
-      website</i> gives your browser a new key, which cuts them all off.</li>
+      remove a chat website or an access key on the same screen and it is cut off at once; <i>Disconnect
+      every chat website</i> gives your browser a new key, which cuts them all off, access keys included.</li>
     <li>The relay runs on Cloudflare, which carries the traffic as our processor. What a chat website
       does with the rows is governed by its own terms and privacy policy.</li>
   </ul>
