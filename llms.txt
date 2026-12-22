@@ -113,7 +113,8 @@ extension, not in storage the scraped website can read.
   0.4). An assistant can read a whole category tree (2.1.11), and gets rows as CSV, JSON or Markdown.
   From 2.1.14 an assistant can set up a schedule ("read this page every day at 5:30"): allowed once by the
   user, it runs in their browser by itself and the assistant can ask for the latest rows.
-  On websites it only reads, each site approved by the user, nothing sent to us. Magic Scraper has no daily or usage limit
+  On websites it only reads, each site approved by the user (or any website, if the
+  user chooses that; off by default), several websites in one request read one after another, nothing sent to us. Magic Scraper has no daily or usage limit
   of its own. From 2.1.12 the chat on chatgpt.com and claude.ai can be connected too (Chat websites, Pro,
   off by default): they reach the user's browser through the Magic Scraper relay at
   https://relay.magicscraper.app/mcp, which passes requests and rows on and keeps neither.

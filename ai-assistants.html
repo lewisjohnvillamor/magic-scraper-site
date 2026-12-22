@@ -102,6 +102,10 @@
   <p><b>Asking from your phone, or a workflow that runs by itself?</b> The computer has to be on, with the
     browser open. Magic Scraper asks before each new website, so allow the ones you need first: <b>gear</b>,
     <b>AI assistants</b>, <b>Allow a website ahead of time</b>.</p>
+  <p id="many"><b>Several websites in one go?</b> Paste all the addresses. From version 2.1.14 one window lists
+    them, you untick any you don&rsquo;t want and click <b>Allow</b> once, and they are read one after another.
+    To stop being asked at all, tick <b>Let assistants read any website</b> in that window or in the settings.
+    That includes websites you are signed in to, such as your email, so it is off until you choose it.</p>
   <p id="schedules"><b>Want the same page every day?</b> Say so: &ldquo;read this page every day at 5:30&rdquo;. A
     window asks you once, with the page and how often. From then on it runs in your browser by itself, with no
     chat open, saves a CSV to your Downloads, and you can ask the chat &ldquo;what did this morning&rsquo;s run
@@ -281,6 +285,7 @@ tool_timeout_sec = 900</code></pre>
     <li>&ldquo;Get the businesses on this page, then open each one and add its phone, email and address.&rdquo;</li>
     <li>&ldquo;What lists are on this page? Use the second one.&rdquo;</li>
     <li>&ldquo;This directory is categories, then subcategories. Get me every business in it, with its category.&rdquo;</li>
+    <li>&ldquo;Read the lists on these ten websites and put them in one table.&rdquo;</li>
     <li>&ldquo;Read this page every day at 5:30 in the morning, and call it Supplier prices.&rdquo;</li>
     <li>&ldquo;What did the last Supplier prices run find?&rdquo;</li>
     <li>&ldquo;Read the list on the tab I have open and sort it by price.&rdquo;</li>
@@ -303,7 +308,9 @@ tool_timeout_sec = 900</code></pre>
     <li><b>It only reads.</b> It opens pages and reads lists. It never clicks, types, submits a
       form, buys anything or signs in.</li>
     <li><b>You allow each site.</b> The first time your assistant asks for a site, a small window
-      asks you. &ldquo;Always allow&rdquo; is per site and can be removed in the same settings.</li>
+      asks you. &ldquo;Always allow&rdquo; is per site and can be removed in the same settings. From 2.1.14 you can choose
+      to let assistants read any website instead. Schedules, and pages on your own computer or home or
+      office network, are still asked about.</li>
     <li><b>You allow each schedule.</b> Setting one up always asks, even on a site you already allowed. Once an
       hour is the most often, ten is the most there can be, and an assistant cannot see or delete the
       schedules you made yourself.</li>
