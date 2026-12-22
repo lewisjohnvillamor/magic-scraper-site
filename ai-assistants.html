@@ -102,6 +102,11 @@
   <p><b>Asking from your phone, or a workflow that runs by itself?</b> The computer has to be on, with the
     browser open. Magic Scraper asks before each new website, so allow the ones you need first: <b>gear</b>,
     <b>AI assistants</b>, <b>Allow a website ahead of time</b>.</p>
+  <p id="schedules"><b>Want the same page every day?</b> Say so: &ldquo;read this page every day at 5:30&rdquo;. A
+    window asks you once, with the page and how often. From then on it runs in your browser by itself, with no
+    chat open, saves a CSV to your Downloads, and you can ask the chat &ldquo;what did this morning&rsquo;s run
+    find?&rdquo;. If the browser is closed at that time, it runs when you next open it. Change or stop it in
+    Magic Scraper: <b>gear</b>, <b>Saved setups</b>. From version 2.1.14.</p>
   <p>Already connected? Nothing changes: what you connected before keeps working. The rest of this page is the
     same thing in detail, and by hand.</p>
 
@@ -276,6 +281,8 @@ tool_timeout_sec = 900</code></pre>
     <li>&ldquo;Get the businesses on this page, then open each one and add its phone, email and address.&rdquo;</li>
     <li>&ldquo;What lists are on this page? Use the second one.&rdquo;</li>
     <li>&ldquo;This directory is categories, then subcategories. Get me every business in it, with its category.&rdquo;</li>
+    <li>&ldquo;Read this page every day at 5:30 in the morning, and call it Supplier prices.&rdquo;</li>
+    <li>&ldquo;What did the last Supplier prices run find?&rdquo;</li>
     <li>&ldquo;Read the list on the tab I have open and sort it by price.&rdquo;</li>
     <li>&ldquo;Compare the first three pages of these two shops&rsquo; prices.&rdquo;</li>
   </ul>
@@ -286,7 +293,10 @@ tool_timeout_sec = 900</code></pre>
     with <code>start_category_tree</code>, <code>category_tree_status</code>,
     <code>category_tree_results</code> and <code>stop_category_tree</code> for a directory that takes
     hours: the run goes on in your browser and the assistant comes back for the map and the rows
-    (category trees from Magic Scraper 2.1.11), <code>list_lists</code> and <code>magic_scraper_status</code>.</p>
+    (category trees from Magic Scraper 2.1.11), <code>create_schedule</code>,
+    <code>list_schedules</code>, <code>schedule_results</code> and <code>delete_schedule</code> for a page read
+    every day or every few hours (from Magic Scraper 2.1.14), <code>list_lists</code> and
+    <code>magic_scraper_status</code>.</p>
 
   <h2>What it will and won&rsquo;t do</h2>
   <ul>
@@ -294,6 +304,9 @@ tool_timeout_sec = 900</code></pre>
       form, buys anything or signs in.</li>
     <li><b>You allow each site.</b> The first time your assistant asks for a site, a small window
       asks you. &ldquo;Always allow&rdquo; is per site and can be removed in the same settings.</li>
+    <li><b>You allow each schedule.</b> Setting one up always asks, even on a site you already allowed. Once an
+      hour is the most often, ten is the most there can be, and an assistant cannot see or delete the
+      schedules you made yourself.</li>
     <li><b>You can see it working.</b> Each page opens as a normal tab, the toolbar icon says
       <b>AI</b> while it works, and <b>Stop</b> in Magic Scraper stops it.</li>
     <li><b>It is paired.</b> The extension only talks to a helper on your own computer (127.0.0.1)
