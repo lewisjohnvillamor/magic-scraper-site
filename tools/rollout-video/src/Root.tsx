@@ -3,6 +3,7 @@ import { ChatReadsScene } from "./ChatReadsScene";
 import { ConnectScene } from "./ConnectScene";
 import { DrillScene } from "./DrillScene";
 import { EndScene } from "./EndScene";
+import { HOLIDAY_FRAMES, HolidayVideo } from "./HolidayVideo";
 import { HookScene } from "./HookScene";
 import { ROLLOUT_FRAMES, RolloutVideo } from "./RolloutVideo";
 import { TrustScene } from "./TrustScene";
@@ -53,5 +54,10 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       fps={30}
     />
+    <Folder name="Holiday">
+      <Composition id="Holiday" component={HolidayVideo} durationInFrames={HOLIDAY_FRAMES} {...size} />
+      <Composition id="HolidaySquare" component={HolidayVideo} durationInFrames={HOLIDAY_FRAMES} width={1080} height={1080} fps={30} />
+      <Composition id="HolidayVertical" component={HolidayVideo} durationInFrames={HOLIDAY_FRAMES} width={1080} height={1920} fps={30} />
+    </Folder>
   </>
 );
