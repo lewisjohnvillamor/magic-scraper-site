@@ -26,10 +26,10 @@ asks `useV()` (src/theme.tsx) whether the frame is tall and lays itself out for 
 
 ## Coming in January (watercolour)
 
-`npx remotion render January out/january.mp4 --gl=swangle --crf=17`
+`node tools/render-january.mjs <frames folder> out/january.mp4` (not `remotion render`: its screenshots lost pieces of the picture)
 
-- `src/watercolor.tsx` is the paint: flat shapes in, washes, dark rims and paper grain out (WebGL).
-- `src/JanuaryScenery.ts` is the valley; `src/JanuaryVideo.tsx` the six scenes, each starting on a bar of the music.
+- `src/watercolor.ts` is the paint: flat shapes in, washes, dark rims and paper grain out (WebGL).
+- `src/JanuaryScenery.ts` is the valley; `src/january.ts` the six scenes, each starting on a bar of the music.
 - `tools/january-music.mjs` writes the piano waltz.
 - The screens are not kept here (10 MB). `node tools/capture-january.mjs public/january` photographs them from a 2.1.14
   checkout; `schedule.png`, `p-look.png` and `p-none.png` need its early `process.exit(0)` removed.

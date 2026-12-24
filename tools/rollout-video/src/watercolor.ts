@@ -1,6 +1,3 @@
-import { useLayoutEffect, useRef } from "react";
-import { continueRender, delayRender, useCurrentFrame } from "remotion";
-
 /* A small watercolour engine.
 
    Shapes are drawn flat on an ordinary canvas (white is bare paper, colours
@@ -10,7 +7,6 @@ import { continueRender, delayRender, useCurrentFrame } from "remotion";
    the frame number, so a frame is the same however often it is rendered. */
 
 export type Ctx = CanvasRenderingContext2D;
-export type DrawFn = (c: Ctx, frame: number, w: number, h: number) => void;
 
 const VERT = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv=p*.5+.5; uv.y=1.-uv.y; gl_Position=vec4(p,0.,1.); }`;
@@ -299,63 +295,52 @@ export const spatter = (
   }
 };
 
-/* ---------- the component ---------- */
+/* ---------- painting onto a canvas ---------- */
 
-export const Paint: React.FC<{
-  width: number;
-  height: number;
-  draw: DrawFn;
-  /** Only the paint, with nothing behind it, to lay over a picture. */
-  glass?: boolean;
-  seed?: number;
-  rough?: number;
-  style?: React.CSSProperties;
-}> = ({ width, height, draw, glass, seed = 0, rough = 1, style }) => {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const flat = useRef<HTMLCanvasElement | null>(null);
-  const frame = useCurrentFrame();
-
-  useLayoutEffect(() => {
-    const out = ref.current;
-    if (!out) return;
-    const hold = delayRender("Painting");
-    if (!flat.current) flat.current = document.createElement("canvas");
-    const fc = flat.current;
+const flats = new Map<string, HTMLCanvasElement>();
+/** Paint what draw() lays down, and put it on c at x, y. */
+export const paint = (
+  c: Ctx,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  draw: (c: Ctx, w: number, h: number) => void,
+  { glass = false, seed = 0, rough = 1 }: { glass?: boolean; seed?: number; rough?: number } = {},
+) => {
+  const key = `${width}x${height}`;
+  let fc = flats.get(key);
+  if (!fc) {
+    fc = document.createElement("canvas");
     fc.width = width;
     fc.height = height;
-    const c = fc.getContext("2d")!;
-    c.fillStyle = "#fff";
-    c.fillRect(0, 0, width, height);
-    draw(c, frame, width, height);
+    flats.set(key, fc);
+  }
+  const k = fc.getContext("2d")!;
+  k.setTransform(1, 0, 0, 1, 0, 0);
+  k.globalCompositeOperation = "source-over";
+  k.globalAlpha = 1;
+  k.filter = "none";
+  k.fillStyle = "#fff";
+  k.fillRect(0, 0, width, height);
+  draw(k, width, height);
 
-    const { gl, canvas, tex, u } = engine();
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-    }
-    gl.viewport(0, 0, width, height);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fc);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.uniform2f(u.res, width, height);
-    gl.uniform1f(u.seed, seed);
-    gl.uniform1f(u.glass, glass ? 1 : 0);
-    gl.uniform1f(u.rough, rough);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    const o = out.getContext("2d")!;
-    o.clearRect(0, 0, width, height);
-    o.drawImage(canvas, 0, 0);
-    continueRender(hold);
-  }, [draw, frame, glass, height, rough, seed, width]);
-
-  return (
-    <canvas
-      ref={ref}
-      width={width}
-      height={height}
-      style={{ display: "block", ...style }}
-    />
-  );
+  const { gl, canvas, tex, u } = engine();
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  gl.viewport(0, 0, width, height);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fc);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform2f(u.res, width, height);
+  gl.uniform1f(u.seed, seed);
+  gl.uniform1f(u.glass, glass ? 1 : 0);
+  gl.uniform1f(u.rough, rough);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.finish();
+  c.drawImage(canvas, x, y);
 };
