@@ -23,3 +23,13 @@ connecting, the safety points and the end card. `src/RolloutVideo.tsx` puts them
 
 `RolloutWithSetupVertical` is the same video at 1080x1920 for TikTok, Reels and Shorts. Every scene
 asks `useV()` (src/theme.tsx) whether the frame is tall and lays itself out for it.
+
+## Coming in January (watercolour)
+
+`npx remotion render January out/january.mp4 --gl=swangle --crf=17`
+
+- `src/watercolor.tsx` is the paint: flat shapes in, washes, dark rims and paper grain out (WebGL).
+- `src/JanuaryScenery.ts` is the valley; `src/JanuaryVideo.tsx` the six scenes, each starting on a bar of the music.
+- `tools/january-music.mjs` writes the piano waltz.
+- The screens are not kept here (10 MB). `node tools/capture-january.mjs public/january` photographs them from a 2.1.14
+  checkout; `schedule.png`, `p-look.png` and `p-none.png` need its early `process.exit(0)` removed.
