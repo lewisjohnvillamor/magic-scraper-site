@@ -7,7 +7,7 @@ import "./theme"; // loads the typefaces
 export { JANUARY_FRAMES };
 
 /* For watching it in the Studio. The film itself is made by
-   tools/render-january.mjs, which saves the canvas directly: in a long render
+   tools/render-film.mjs, which saves the canvas directly: in a long render
    the browser's screenshots lost pieces of the picture. */
 export const JanuaryVideo: React.FC = () => {
   const frame = useCurrentFrame();

@@ -3,7 +3,7 @@ import { brush, type Ctx, lift, rng, span, spatter, wet } from "./watercolor";
 /* The winter valley: sky, mountains, forest, a cabin, snow. Painted in the
    order a painter would, light to dark, back to front. */
 
-export type Mood = "dawn" | "dusk";
+export type Mood = "dawn" | "dusk" | "night";
 const PAL = {
   dawn: {
     sky: ["#7fb0d2", "#bcd6e6", "#f6d9bd"],
@@ -21,6 +21,15 @@ const PAL = {
     wood: "#2c5a5c",
     dark: "#1d3f4a",
     shade: "#a9b6da",
+    sun: "#f2a65a",
+  },
+  night: {
+    sky: ["#26386b", "#4d659c", "#d9a3a0"],
+    far: "#5f70a3",
+    mid: "#435a8c",
+    wood: "#285a5c",
+    dark: "#1b3d49",
+    shade: "#a3b4dc",
     sun: "#f2a65a",
   },
 } as const;
@@ -72,6 +81,8 @@ export const pine = (
   seed: number,
   color: string,
   foot = "00",
+  rows = 0,
+  wide = 1,
 ) => {
   const r = rng(seed);
   const g = c.createLinearGradient(0, y - h, 0, y);
@@ -79,11 +90,12 @@ export const pine = (
   if (foot !== "ff") g.addColorStop(0.7, color + "e0");
   g.addColorStop(1, color + foot);
   c.fillStyle = g;
-  const tiers = Math.max(5, Math.round(h / 34));
+  const tiers = rows || Math.max(5, Math.round(h / 34));
   for (let i = 0; i < tiers; i++) {
     const t = i / tiers;
     const cy = y - h + t * h * 0.96;
-    const wd = h * (0.035 + 0.25 * Math.pow(t, 0.92)) * (0.84 + r() * 0.3);
+    const wd =
+      wide * h * (0.035 + 0.25 * Math.pow(t, 0.92)) * (0.84 + r() * 0.3);
     const dh = (h / tiers) * 1.75;
     const lean = (r() - 0.5) * wd * 0.12;
     c.beginPath();
@@ -342,17 +354,18 @@ export const valley = (
       "bottom",
     ),
   );
-  wet(
-    c,
-    at(90, 120),
-    box,
-    14,
-    (k) => {
-      k.fillStyle = P.mid;
-      spatter(k, W * 0.13, H * 0.26, 210, 16, 5);
-      k.fillStyle = "#c8643a";
-      spatter(k, W * 0.88, H * 0.22, 190, 10, 6);
-    },
-    "middle",
-  );
+  if (mood !== "night")
+    wet(
+      c,
+      at(90, 120),
+      box,
+      14,
+      (k) => {
+        k.fillStyle = P.mid;
+        spatter(k, W * 0.13, H * 0.26, 210, 16, 5);
+        k.fillStyle = "#c8643a";
+        spatter(k, W * 0.88, H * 0.22, 190, 10, 6);
+      },
+      "middle",
+    );
 };

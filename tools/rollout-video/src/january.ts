@@ -505,3 +505,4 @@ export const drawJanuary = (c: Ctx, frame: number) => {
     c.globalAlpha = 1;
   } else SCENES[i](c, frame - STARTS[i]);
 };
+export { drawJanuary as drawFrame };

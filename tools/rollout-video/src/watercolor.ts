@@ -157,6 +157,7 @@ export const wet = (
   seed: number,
   draw: (c: Ctx) => void,
   from: "left" | "bottom" | "top" | "middle" = "left",
+  op: GlobalCompositeOperation = "multiply",
 ) => {
   if (p <= 0) return;
   const { width: W, height: H } = c.canvas;
@@ -198,7 +199,7 @@ export const wet = (
   }
   c.save();
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalCompositeOperation = "multiply";
+  c.globalCompositeOperation = op;
   c.drawImage(a.canvas, 0, 0);
   c.restore();
 };

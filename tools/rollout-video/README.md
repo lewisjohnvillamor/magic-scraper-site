@@ -26,10 +26,16 @@ asks `useV()` (src/theme.tsx) whether the frame is tall and lays itself out for 
 
 ## Coming in January (watercolour)
 
-`node tools/render-january.mjs <frames folder> out/january.mp4` (not `remotion render`: its screenshots lost pieces of the picture)
+`node tools/render-film.mjs <frames folder> out/january.mp4` (not `remotion render`: its screenshots lost pieces of the picture)
 
 - `src/watercolor.ts` is the paint: flat shapes in, washes, dark rims and paper grain out (WebGL).
 - `src/JanuaryScenery.ts` is the valley; `src/january.ts` the six scenes, each starting on a bar of the music.
 - `tools/january-music.mjs` writes the piano waltz.
 - The screens are not kept here (10 MB). `node tools/capture-january.mjs public/january` photographs them from a 2.1.14
   checkout; `schedule.png`, `p-look.png` and `p-none.png` need its early `process.exit(0)` removed.
+
+## Merry Christmas (watercolour, tall)
+
+`FILM=christmas SIZE=1080x1920 FRAMES=648 node tools/render-film.mjs <frames folder> out/christmas.mp4`
+
+`src/christmas.ts` is the card, `tools/christmas-music.mjs` the carol. A beat is 12 frames, and what is painted lands on it.
