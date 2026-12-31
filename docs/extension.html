@@ -77,7 +77,7 @@
 <figure class="narrow-shot"><img src="/docs/img/ext-found.webp" alt="The popup on the practice catalogue: nine rows found, with a line saying the list has more pages" width="460" height="600" loading="lazy" /></figure>
 <p>That is all most jobs need. The rest of this page explains each part.</p>
 <h2 id="the-popup">The popup</h2>
-<table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody><tr><td>Rows and pages, at the top</td><td>How much has been collected</td></tr><tr><td>Pin</td><td>Keeps Magic Scraper open beside the page, in the browser&#39;s side panel (Firefox: the sidebar)</td></tr><tr><td>Gear</td><td>Its own window, saved setups, saving and exporting, AI assistants, suggesting a feature, rating, a diagnostic report, and clearing a site</td></tr><tr><td>The status line</td><td>What is happening, and buttons for the next step</td></tr><tr><td><strong>Data</strong></td><td>The rows, the filter and the exports</td></tr><tr><td><strong>Crawl</strong></td><td>More pages, speed, drill-down and lists of pages</td></tr><tr><td><strong>Changes</strong></td><td>What is different from the last run, or from a file of yours</td></tr><tr><td>The footer</td><td>The version, the switch to the new look, and the setup or schedule in force on this site</td></tr></tbody></table>
+<table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody><tr><td>Rows and pages, at the top</td><td>How much has been collected</td></tr><tr><td>Pin</td><td>Keeps Magic Scraper open beside the page, in the browser&#39;s side panel (Firefox: the sidebar)</td></tr><tr><td>Gear</td><td>Its own window, saved setups, saving and exporting, AI assistants, suggesting a feature, rating, a diagnostic report, and clearing a site</td></tr><tr><td>The status line</td><td>What is happening, and buttons for the next step</td></tr><tr><td><strong>Data</strong></td><td>The rows, the filter, the exports, and the way to another list</td></tr><tr><td><strong>Crawl</strong></td><td>More pages, speed, drill-down and lists of pages</td></tr><tr><td><strong>Changes</strong></td><td>What is different from the last run, or from a file of yours</td></tr><tr><td>The footer</td><td><strong>Didn&#39;t find your data?</strong>, the version, the switch to the new look, and the setup or schedule in force on this site</td></tr></tbody></table>
 <h3 id="keep-it-open">Keep it open</h3>
 <p>A popup closes as soon as you click the page. Every extension&#39;s does. Two ways round it:</p>
 <ul>
@@ -100,12 +100,13 @@
 </ol>
 <p>It offers the page&#39;s own list first, not a calendar, a filter or a menu above it. A page that draws its list late is looked at again for about nine seconds.</p>
 <h3 id="when-it-took-the-wrong-list">When it took the wrong list</h3>
-<p>Open <strong>Wrong list?</strong> above the table:</p>
+<p>Two buttons above the rows:</p>
 <ul>
-<li><strong>Another table</strong> goes to the next list on the page.</li>
+<li><strong>Another table</strong> goes to the next list on the page. Beside it you see which one you are on, such as <em>List 2 of 12</em>, and <strong>‹</strong> goes back.</li>
 <li><strong>Pick manually</strong> lets you click one of the rows on the page. Hold Shift and click anything else to add it as a column: a price inside each row, or a heading that applies to all of them. Press Enter when done, or Esc to cancel.</li>
-<li><strong>None of these? Tell us which site</strong> opens a form on this website with the page&#39;s address in it. Nothing is sent until you press Send.</li>
 </ul>
+<p>Rows from a run, or from rows&#39; own pages, are not replaced without asking.</p>
+<p>None of them right? <strong>Didn&#39;t find your data? Send the address</strong>, in the footer, opens a form on this website with the page&#39;s address in it. Nothing is sent until you press Send. Every report is read, and it decides what gets fixed next.</p>
 <h3 id="when-it-finds-nothing">When it finds nothing</h3>
 <p>The status line offers <strong>Pick it myself</strong>. Other messages you may see:</p>
 <table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>The site refused this page</td><td>The site turned the request down, and there is nothing to answer. Try later, or sign in if the page needs it. <strong>Email support about this site</strong> writes an email with the address and the site&#39;s words, for you to read and send. Whether such a site can be read is something we can only tell after looking.</td></tr><tr><td>The site is showing a check</td><td>Answer the check in the tab yourself, then open Magic Scraper again</td></tr><tr><td>This is the site&#39;s sign-in page</td><td>Sign in, then open the page with the list</td></tr><tr><td>The table is shown from another site in a frame</td><td>Press <strong>Open it on its own</strong></td></tr><tr><td>The table is drawn as a picture (a canvas)</td><td>No scraper can read text from it. Use the site&#39;s own export</td></tr><tr><td>This page is a file on your computer</td><td>Allow access to file URLs in the browser&#39;s extension settings; the button takes you there</td></tr></tbody></table>

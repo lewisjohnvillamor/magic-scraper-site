@@ -347,8 +347,8 @@ PAGES.append(dict(
     sections=[
         sec("try", "Try these first", steps([
             ("Let it finish loading", "Many pages draw their rows a second or two after the page appears, or only as you scroll. Wait, scroll down once, then click the icon again."),
-            ("Press Wrong list? &rarr; Another table", "A page often has several lists: menus, filters, related items. If the outline is on the wrong one, open <b>Wrong list?</b> and cycle to the next with <b>Another table</b>."),
-            ("Pick it by hand", "Under <b>Wrong list?</b>, choose <b>&#9995; Pick manually</b> and click one row of what you want: the extension finds the rest that look the same. Shift-click any extra field, such as a price that sits outside the row, and it joins as a column."),
+            ("Press Another table", "A page often has several lists: menus, filters, related items. If the outline is on the wrong one, <b>Another table</b>, above the rows, goes to the next one."),
+            ("Pick it by hand", "Press <b>&#9995; Pick manually</b> and click one row of what you want: the extension finds the rest that look the same. Shift-click any extra field, such as a price that sits outside the row, and it joins as a column."),
             ("Open the page behind each row", "If the list only shows names, the details may live on each item's own page. <a href=\"/drill-down\">Drill-down</a> opens them and adds their fields, free for 3 rows."),
         ]) + "\n" + shot("assets/guides/pick-manually.webp",
                  "Magic Scraper beside a product table it was picked from by hand, with a Discount column of -35% on every row, taken from a callout outside the table",

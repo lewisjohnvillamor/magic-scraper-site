@@ -209,7 +209,7 @@ line below&rdquo;. The price you would actually pay is never written down.</p>
 <p>Any good tool finds the ten lines of the table. No tool can know on its own that the banner
 applies to them &mdash; that connection is written for people. So Magic Scraper lets you point at it.</p>
 <h2>How to do it</h2>
-<p>Open Magic Scraper, then <b>Wrong list?</b> &rarr; <b>Pick manually</b>. Click one of the rows,
+<p>Open Magic Scraper, then press <b>Pick manually</b>. Click one of the rows,
 shift-click the &minus;35% in the banner, and press <b>Use selection</b>: the ten rows come back with
 the discount as a column of its own. To turn it into a price in your sheet, with <i>Was</i> in column
 D, put <code>=VALUE(SUBSTITUTE(D2,"$",""))*(1-35%)</code> in a spare column and fill down. Tracking the
@@ -253,8 +253,7 @@ the same shape. If you are comparing carriers or working out shipping costs, you
 the other went. Magic Scraper opens on the bigger one &mdash; the international rates &mdash; and keeps
 the other one a click away.</p>
 <h2>How to do it</h2>
-<p>Open Magic Scraper: the 14 international rates are there. For the 8 domestic zones, open
-<b>Wrong list?</b> and press <b>Another table</b>; the outline moves so you can see which one you have
+<p>Open Magic Scraper: the 14 international rates are there. For the 8 domestic zones, press <b>Another table</b>; the outline moves so you can see which one you have
 before exporting. Keep the two in separate tabs of your sheet &mdash; their columns mean different
 things.</p>
 <h2>What you should get</h2>
@@ -321,7 +320,7 @@ Product &times;20</i>, and the columns come straight from the data rather than f
 happens to be laid out.</p>
 <h2>How to do it</h2>
 <p>Open Magic Scraper on this page and export. If you would rather have what the page shows on
-screen, the visible cards are one of the other lists under <b>Wrong list?</b></p>
+screen, the visible cards are one of the other lists</p>
 <h2>What you should get</h2>
 <p>20 rows and 11 columns &mdash; name, SKU, category, material, brand, link, price, currency,
 availability, rating and review count &mdash; with the price as a plain number (55.00, not $55.00).</p>
@@ -411,8 +410,7 @@ pages the orders and ends up with ten invoices. The other tables add their own t
 with a button that has no address, returns with <i>Show more</i>, and messages have no pages at all.
 Since version 2.1, Magic Scraper uses the Next button that belongs to the table you chose.</p>
 <h2>How to do it</h2>
-<p>Magic Scraper opens on the invoices, the biggest table. For another one, use <b>Wrong list?</b>
-&rarr; <b>Another table</b> until it is outlined, or <b>Pick manually</b>. Then press <b>Start
+<p>Magic Scraper opens on the invoices, the biggest table. For another one, use <b>Another table</b> until it is outlined, or <b>Pick manually</b>. Then press <b>Start
 crawling</b>. To collect all five tables, do them one after another and export each.</p>
 <h2>What you should get</h2>
 <p>Invoices: 40 rows, INV-2026-1301 to INV-2026-1340, all different, no order numbers among them.
@@ -433,7 +431,7 @@ categories, each one has its own pages: reading only the first page of each gets
 and looks finished.</p>
 <h2>How to do it</h2>
 <p>Open Magic Scraper: it picks the parts table, and <b>Start crawling</b> pages it by its own page
-numbers &mdash; 26 fasteners from three pages. For every category: <b>Wrong list?</b> &rarr; <b>Another
+numbers &mdash; 26 fasteners from three pages. For every category: <b>Another
 table</b> until the category list is outlined, then on the Crawl tab turn on
 <a href="../drill-down">drill-down</a>, preview the first category, tick <b>Every row of its table
 &mdash; one row each</b> and run it. Each category&rsquo;s parts come back one row per part, every page
@@ -473,7 +471,7 @@ FIGURES = {
  'returns': ("Magic Scraper showing the returns log as 24 rows and 8 columns",
            "24 rows and 8 columns, kept exactly as typed &mdash; the mixed dates, refunds and statuses, and both duplicate lines."),
  'rates': ("Magic Scraper choosing the 14-row international rates table",
-           "Detection takes the bigger table, the 14 international rates; <b>Another table</b> under <b>Wrong list?</b> switches to the eight domestic zones."),
+           "Detection takes the bigger table, the 14 international rates; <b>Another table</b> switches to the eight domestic zones."),
  'bulk': ("Magic Scraper after crawling all 40 pages: 2,000 rows",
            "2,000 rows from 40 pages. The preview shows the first 100 to stay quick; the export holds every row."),
  'live': ("Magic Scraper reading the live price board: 25 rows",

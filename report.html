@@ -33,6 +33,7 @@
   #gbFallback { font-size: 15px; }
   .hint { font-size: 13.5px; color: var(--ink-2); margin: -4px 0 4px; }
 </style>
+<style>.rp-stored{margin-top:22px;font-size:15px;color:var(--ink-2)}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -75,7 +76,7 @@
         <input type="text" name="site" maxlength="200" placeholder="https://www.example.com/directory" autocomplete="off" /></label>
       <p class="hint" id="rpHint" hidden>Filled in from the page you were on. It went no further than
         this tab: it travels after the <code>#</code>, which browsers never send to a website.</p>
-      <label>What did you want from it? <span>(optional)</span>
+      <label>What did you want from it? (optional)
         <textarea name="note" maxlength="800" placeholder="e.g. the list of companies, with their phone numbers"></textarea></label>
     </div>
     <div class="actions"><button class="btn" type="submit" id="rpSend">Send</button></div>
@@ -86,7 +87,7 @@
     <a href="/support">support page</a> says how to send an example instead.</p>
   <p id="rpFallback" hidden></p>
 
-  <p>Stored: the address and anything you type, the extension&rsquo;s version and the date. No name,
+  <p class="rp-stored">Stored: the address and anything you type, the extension&rsquo;s version and the date. No name,
     email or IP address. <a href="/privacy#website">Privacy policy</a>.</p>
 
   <footer><a href="/">Magic Scraper</a> <a href="/privacy">Privacy</a>

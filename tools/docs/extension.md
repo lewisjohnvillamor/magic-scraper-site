@@ -34,10 +34,10 @@ That is all most jobs need. The rest of this page explains each part.
 | Pin | Keeps Magic Scraper open beside the page, in the browser's side panel (Firefox: the sidebar) |
 | Gear | Its own window, saved setups, saving and exporting, AI assistants, suggesting a feature, rating, a diagnostic report, and clearing a site |
 | The status line | What is happening, and buttons for the next step |
-| **Data** | The rows, the filter and the exports |
+| **Data** | The rows, the filter, the exports, and the way to another list |
 | **Crawl** | More pages, speed, drill-down and lists of pages |
 | **Changes** | What is different from the last run, or from a file of yours |
-| The footer | The version, the switch to the new look, and the setup or schedule in force on this site |
+| The footer | **Didn't find your data?**, the version, the switch to the new look, and the setup or schedule in force on this site |
 
 ### Keep it open
 
@@ -80,11 +80,14 @@ It offers the page's own list first, not a calendar, a filter or a menu above it
 
 ### When it took the wrong list
 
-Open **Wrong list?** above the table:
+Two buttons above the rows:
 
-- **Another table** goes to the next list on the page.
+- **Another table** goes to the next list on the page. Beside it you see which one you are on, such as *List 2 of 12*, and **‹** goes back.
 - **Pick manually** lets you click one of the rows on the page. Hold Shift and click anything else to add it as a column: a price inside each row, or a heading that applies to all of them. Press Enter when done, or Esc to cancel.
-- **None of these? Tell us which site** opens a form on this website with the page's address in it. Nothing is sent until you press Send.
+
+Rows from a run, or from rows' own pages, are not replaced without asking.
+
+None of them right? **Didn't find your data? Send the address**, in the footer, opens a form on this website with the page's address in it. Nothing is sent until you press Send. Every report is read, and it decides what gets fixed next.
 
 ### When it finds nothing
 

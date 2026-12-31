@@ -106,7 +106,7 @@ SITES.append(dict(
         ('The front page ranking', 'https://coinmarketcap.com/', '100 rows, 14 columns; 300 rows over 3 pages', 'Without scrolling first, only the top 25 rows had every column filled.'),
         ('The same page, scrolled to the bottom first', 'https://coinmarketcap.com/', '100 rows, 14 columns, all filled', 'Every one of the 100 rows had all 14 columns.'),
         ('A category: DeFi tokens', 'https://coinmarketcap.com/view/defi/', '100 rows, 13 columns', 'Same columns without Sentiment. The same scrolling rule applies.'),
-        ('Exchanges by volume', 'https://coinmarketcap.com/rankings/exchanges/', '100 rows, 11 columns, after choosing Another table', 'The first pick was a 4-column list of names. <b>Wrong list? &rarr; Another table</b> gave the real table: Exchange, Trading volume(24h), Avg. Liquidity, Weekly Visits, # Markets, # Coins and Fiat Supported.'),
+        ('Exchanges by volume', 'https://coinmarketcap.com/rankings/exchanges/', '100 rows, 11 columns, after choosing Another table', 'The first pick was a 4-column list of names. <b>Another table</b> gave the real table: Exchange, Trading volume(24h), Avg. Liquidity, Weekly Visits, # Markets, # Coins and Fiat Supported.'),
     ],
     how_h='From the ranking to a spreadsheet',
     steps=[
@@ -130,7 +130,7 @@ SITES.append(dict(
     ],
     faq_h='Questions about scraping CoinMarketCap',
     faq=[
-        ('Can it read the exchanges ranking?', 'Yes, with one extra click. The first pick on that page is a short list of names; Wrong list? then Another table gives the 100-row table with trading volume, liquidity, weekly visits, markets and coins.'),
+        ('Can it read the exchanges ranking?', 'Yes, with one extra click. The first pick on that page is a short list of names; Another table gives the 100-row table with trading volume, liquidity, weekly visits, markets and coins.'),
         ('Why are most of my rows half empty?', 'Because you clicked before scrolling. CoinMarketCap fills in each row only as it approaches the screen. Scroll to the bottom of the page once, then click the icon: in our run that took the complete rows from 25 of 100 to all 100.'),
         ('Can it read more than the top 100?', 'Yes. Start crawling follows the Next page button; three pages gave 300 coins in 8 seconds, and there is no cap on pages in the free version.'),
         ('Does it work on category pages?', 'Yes. The DeFi category gave 100 rows and 13 columns, the same as the front page without Sentiment.'),
@@ -170,14 +170,14 @@ SITES.append(dict(
     pages=[
         ('Most Active', 'https://finance.yahoo.com/markets/stocks/most-active/', '25 rows, 13 columns; 75 rows over 3 pages', 'Every cell filled on all 25 rows.'),
         ('Top Gainers', 'https://finance.yahoo.com/markets/stocks/gainers/', '25 rows, 13 columns', 'The same thirteen columns.'),
-        ('Historical prices for one stock (AAPL)', 'https://finance.yahoo.com/quote/AAPL/history/', '255 rows, 7 columns, after choosing Another table', 'The first pick was wrong: one column of 1,761 loose cells. <b>Wrong list? &rarr; Another table</b> gave Date, Open, High, Low, Close, Adj Close and Volume.'),
+        ('Historical prices for one stock (AAPL)', 'https://finance.yahoo.com/quote/AAPL/history/', '255 rows, 7 columns, after choosing Another table', 'The first pick was wrong: one column of 1,761 loose cells. <b>Another table</b> gave Date, Open, High, Low, Close, Adj Close and Volume.'),
     ],
     how_h='From a screener to a spreadsheet',
     steps=[
         ('Open a list', 'Most Active, Gainers, or a screener you have filtered yourself. Yahoo shows 25 rows a page.'),
         ('Click the icon', 'Twenty-five stocks, thirteen columns, already named. The status line says it found a &ldquo;Goto next page&rdquo; button.'),
         ('Press Start crawling', 'It pages through for you: three pages and 75 stocks took 8 seconds in our run.'),
-        ('For price history, switch tables', 'On a stock&rsquo;s Historical Data page, click <b>Wrong list?</b> then <b>Another table</b> once. You get a row a day: 255 for the year Yahoo shows by default.'),
+        ('For price history, switch tables', 'On a stock&rsquo;s Historical Data page, click <b>Another table</b> once. You get a row a day: 255 for the year Yahoo shows by default.'),
     ],
     detail_h='What a stock&rsquo;s own page adds',
     detail=[
@@ -194,8 +194,8 @@ SITES.append(dict(
     ],
     faq_h='Questions about scraping Yahoo Finance',
     faq=[
-        ('Can I download historical prices without Yahoo&rsquo;s download button?', 'Yes. Open the stock&rsquo;s Historical Data page, click the icon, then Wrong list? and Another table. In our run on AAPL that gave 255 daily rows with Date, Open, High, Low, Close, Adj Close and Volume, ready to export.'),
-        ('Why did I get 1,761 rows and one column?', 'That is the history page&rsquo;s first pick, and it is the wrong one: every cell of the table as its own row. Click Wrong list? then Another table and the proper seven-column table comes up.'),
+        ('Can I download historical prices without Yahoo&rsquo;s download button?', 'Yes. Open the stock&rsquo;s Historical Data page, click the icon, then press Another table. In our run on AAPL that gave 255 daily rows with Date, Open, High, Low, Close, Adj Close and Volume, ready to export.'),
+        ('Why did I get 1,761 rows and one column?', 'That is the history page&rsquo;s first pick, and it is the wrong one: every cell of the table as its own row. Click Another table and the proper seven-column table comes up.'),
         ('Does it work on my own screener?', 'It reads whatever list Yahoo is showing, so set your filters first and then click the icon. We tested the ready-made Most Active and Gainers lists; both gave the same thirteen columns.'),
         ('Can I add fundamentals like EPS and profit margin?', 'Yes, with drill-down on the Symbol Link column. The quote page gave 33 fields for NVDA, including Diluted EPS, Profit Margin, Return on Equity and Revenue. Three rows are free.'),
     ],
@@ -231,13 +231,13 @@ SITES.append(dict(
         ('List of largest cities', 'https://en.wikipedia.org/wiki/List_of_largest_cities', '85 rows, 17 columns', 'Two-row headers joined; every cell filled.'),
         ('Countries by population (United Nations)', 'https://en.wikipedia.org/wiki/List_of_countries_by_population_(United_Nations)', '238 rows, 10 columns', 'The first row is &ldquo;World&rdquo;, the table&rsquo;s own total line.'),
         ('Largest companies by revenue', 'https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue', '50 rows, 14 columns', 'One header came out as &ldquo;Headquarters[note 1]&rdquo;, footnote and all.'),
-        ('List of tallest buildings', 'https://en.wikipedia.org/wiki/List_of_tallest_buildings', '98 rows, 18 columns, after choosing Another table', 'The first pick was the article&rsquo;s 218 references. <b>Wrong list? &rarr; Another table</b> gave the buildings.'),
+        ('List of tallest buildings', 'https://en.wikipedia.org/wiki/List_of_tallest_buildings', '98 rows, 18 columns, after choosing Another table', 'The first pick was the article&rsquo;s 218 references. <b>Another table</b> gave the buildings.'),
     ],
     how_h='From an article to a spreadsheet',
     steps=[
         ('Open the article', 'Any Wikipedia article with a table: a list of countries, a filmography, a season&rsquo;s results.'),
         ('Click the icon', 'The list with the most rows is picked first. On most articles that is the table you came for.'),
-        ('If it isn&rsquo;t, press Another table', 'Under <b>Wrong list?</b>. Each press moves to the next list on the page. The tallest buildings article had the main table second and the 64-row &ldquo;by pinnacle height&rdquo; table third.'),
+        ('If it isn&rsquo;t, press Another table', 'It is right above the rows. Each press moves to the next list on the page. The tallest buildings article had the main table second and the 64-row &ldquo;by pinnacle height&rdquo; table third.'),
         ('Tidy and export', 'Click a header to leave a column out (the image columns, usually), double-click to rename one. Then CSV, Excel, JSON or a new Google Sheet.'),
     ],
     detail_h='Opening every linked article',
@@ -254,7 +254,7 @@ SITES.append(dict(
     ],
     faq_h='Questions about Wikipedia tables',
     faq=[
-        ('It picked the references and not the table. What now?', 'Click Wrong list? then Another table. The first pick is the list with the most rows, and on a heavily cited article that can be the reference list. On List of tallest buildings one press gave the 98-row table.'),
+        ('It picked the references and not the table. What now?', 'Click Another table. The first pick is the list with the most rows, and on a heavily cited article that can be the reference list. On List of tallest buildings one press gave the 98-row table.'),
         ('How do I get the second or third table on a page?', 'The same button. Each press of Another table moves to the next list; the tallest buildings article offered the 98-row main table, then a 64-row one, then 46, 43 and 32.'),
         ('Do merged header cells work?', 'Yes. A header that spans two rows is joined into one name, so &ldquo;City proper&rdquo; over &ldquo;Population&rdquo; becomes City proper Population.'),
         ('Does it work on Wikipedia in other languages?', 'The reading is the same in any language, since it goes by the table&rsquo;s structure. We ran these four on English Wikipedia; see the guide to <a href="/scrape-websites-in-other-languages">sites in other languages</a>.'),
@@ -660,13 +660,13 @@ SITES.append(dict(
     pages_deck='The in-theaters page read at the first click. Pages with a row of streaming services on top needed Another table.',
     pages=[
         ('Movies in theaters', 'https://www.rottentomatoes.com/browse/movies_in_theaters', '28 rows, 10 columns; 88 rows after 3 loads', 'Start crawling pressed Load more twice.'),
-        ('Popular TV shows', 'https://www.rottentomatoes.com/browse/tv_series_browse/sort:popular', '28 rows, 10 columns, after choosing Another table', 'The first pick was a list of 11 streaming-service logos. <b>Wrong list? &rarr; Another table</b> gave the shows, with &ldquo;Latest Episode: Nov 25&rdquo; where movies have a release date.'),
+        ('Popular TV shows', 'https://www.rottentomatoes.com/browse/tv_series_browse/sort:popular', '28 rows, 10 columns, after choosing Another table', 'The first pick was a list of 11 streaming-service logos. <b>Another table</b> gave the shows, with &ldquo;Latest Episode: Nov 25&rdquo; where movies have a release date.'),
         ('Popular movies at home', 'https://www.rottentomatoes.com/browse/movies_at_home/sort:popular', 'The same 11 logos at the first pick', 'This page has the same strip of streaming services above the titles, so start with Another table here too.'),
     ],
     how_h='From a browse page to a spreadsheet',
     steps=[
         ('Open a browse page', 'In theaters, at home, or TV, with any of Rotten Tomatoes&rsquo; filters: genre, rating, Certified Fresh, sort order.'),
-        ('Click the icon', 'Twenty-eight titles. If you see 11 rows of logos, press <b>Wrong list?</b> then <b>Another table</b>.'),
+        ('Click the icon', 'Twenty-eight titles. If you see 11 rows of logos, press <b>Another table</b>.'),
         ('Press Start crawling', 'It finds the Load more button and presses it. Three loads gave 88 titles in 7 seconds; raise the page limit for more.'),
         ('Rename and export', 'Rename Text 3 to Title, Percent to Tomatometer and Percent 2 to Audience. Then CSV, Excel, JSON or a Google Sheet.'),
     ],
@@ -687,7 +687,7 @@ SITES.append(dict(
     faq=[
         ('Does it get both the Tomatometer and the audience score?', 'Yes, as two columns: Percent is the critics&rsquo; score and Percent 2 the audience&rsquo;s. Titles with no score yet are blank in those columns.'),
         ('How does it deal with the Load more button?', 'Start crawling presses it for you. In our run two presses took the list from 28 to 88 titles in 7 seconds.'),
-        ('I got 11 rows of image names on the TV page. Why?', 'That is the row of streaming-service logos, which the extension picked first. Click Wrong list? then Another table and the 28 shows come up with their scores.'),
+        ('I got 11 rows of image names on the TV page. Why?', 'That is the row of streaming-service logos, which the extension picked first. Click Another table and the 28 shows come up with their scores.'),
         ('Can I add director, runtime and genre?', 'Yes, with drill-down on the Link column. Each film&rsquo;s page gave those plus producer, screenwriter, distributor, language and both release dates. Three rows are free.'),
     ],
     related=[('steam-scraper', 'Steam'), ('wikipedia-table-scraper', 'Wikipedia tables'), ('scraper-only-scrapes-first-page', 'When only the first page comes out')],
@@ -1056,7 +1056,7 @@ SITES.append(dict(
     detail=[
         'In our run, Start crawling found a &ldquo;Next page&rdquo; link on the top-of-the-week page and followed it three times, and each time the page it reached repeated the 27 posts it already had. It stopped and reported that: 27 rows, no more.',
         'The current Reddit design adds posts as you scroll down. Scrolling the page yourself until the posts you want are on it, and then clicking the icon, reads everything that has loaded. The Infinite scroll box on the Crawl tab is meant to do that scrolling for you; it was not on offer in this run, because the extension had settled on the Next link instead.',
-        'For a thread, the comments are the first list and the post itself is one <b>Another table</b> away under <b>Wrong list?</b>. That is how the reader is built; a check stopped us confirming it on 2 December.',
+        'For a thread, the comments are the first list and the post itself is one <b>Another table</b> away. That is how the reader is built; a check stopped us confirming it on 2 December.',
     ],
     watch_h='What to know about Reddit data',
     watch=[

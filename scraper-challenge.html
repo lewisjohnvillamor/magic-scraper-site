@@ -145,7 +145,7 @@ ul.method code { overflow-wrap: anywhere; }
         <tr><td><a href="/demo/shadow">A shadow root</a><br><small>12</small></td><td class="y">12</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><td><a href="/demo/iframe">A table in an iframe</a><br><small>24</small></td><td class="y">24</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><td><a href="/demo/stock">A grid with no table</a><br><small>30 rows × 6 columns</small></td><td class="y">30</td><td class="y">30</td><td class="q">30 as page text</td><td class="y">30</td></tr>
-        <tr><td><a href="/demo/rates">Two tables</a><br><small>8 rows × 5 columns</small></td><td class="y">8, from Wrong list? › Another table</td><td class="y">8, after two “Try another table”</td><td class="y">8, and the other table, with <code style="white-space:nowrap">--tables</code></td><td class="y">8</td></tr>
+        <tr><td><a href="/demo/rates">Two tables</a><br><small>8 rows × 5 columns</small></td><td class="y">8, with Another table</td><td class="y">8, after two “Try another table”</td><td class="y">8, and the other table, with <code style="white-space:nowrap">--tables</code></td><td class="y">8</td></tr>
         <tr><td><a href="/demo/directory">A lead list</a><br><small>24 businesses, 24 emails</small></td><td class="y">24 with all 24 emails, by drill-down</td><td class="q">24, no emails: it does not open profile pages</td><td class="q">24 emails as the text of 24 pages, not joined to the list</td><td class="n">no emails: stopped after the first page</td></tr>
         <tr><td><a href="/demo/price-list.pdf">A PDF price list</a><br><small>30 rows × 7 columns</small></td><td class="n">0: “No repeated data found”</td><td class="n">0</td><td class="q">30 as text; <code style="white-space:nowrap">--tables</code> finds none</td><td class="n">0: web fetch returned compressed bytes</td></tr>
         <tr><td><b>Every row, as a table</b></td><td><b>11 of 12</b></td><td><b>8 of 12</b></td><td><b>2 of 12</b></td><td><b>5 of 12</b></td></tr>
@@ -216,8 +216,7 @@ ul.method code { overflow-wrap: anywhere; }
         duplicate does not count twice and a row split in two is not two rows. Reviews were counted by
         the whole review, because some reviewers share a name.</li>
       <li><b>Magic Scraper 2.1.10</b> (Chrome): open the page, open the panel, press what its status
-        bar offers (<i>Start crawling</i>), then export JSON. On the two-table page, <i>Wrong list? ›
-        Another table</i>. On the lead list, drill-down on the business link. These are clean starts:
+        bar offers (<i>Start crawling</i>), then export JSON. On the two-table page, <i>Another table</i>. On the lead list, drill-down on the business link. These are clean starts:
         the pages the first bug spoiled were run again in a fresh browser profile, as Instant Data
         Scraper's all were.</li>
       <li><b>Instant Data Scraper 1.10.2</b> (Chrome Web Store build): open it on the page; if its table
