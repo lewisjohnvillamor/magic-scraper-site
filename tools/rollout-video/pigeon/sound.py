@@ -1,0 +1,84 @@
+# Narration, my own music and made-up sounds. Nothing here is a recording by someone else.
+import numpy as np, soundfile as sf, subprocess
+from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly
+SR=48000; D=30.3; N=int(SR*D); rng=np.random.default_rng(7); T=np.arange(N)/SR
+bp=lambda x,lo,hi,o=2:sosfiltfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
+lp=lambda x,f,o=2:sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
+hp=lambda x,f,o=2:sosfilt(butter(o,f,'high',fs=SR,output='sos'),x)
+def add(b,x,t,g=1.):
+    i=int(t*SR); x=x[:max(0,len(b)-i)]; b[i:i+len(x)]+=x*g
+OLD=11.35
+# narration
+vo=np.zeros(N); at={1:.12,2:5.12,3:7.88,4:11.8,5:15.2,6:17.95,7:21.1,8:26.75}
+for n,t in at.items():
+    a,sr=sf.read(f'tts/bm_george-{n}.wav'); a=resample_poly(a,2,1); a*=.11/np.sqrt(np.mean(a[np.abs(a)>.01]**2))
+    if t<OLD: a=.8*np.tanh(1.5*bp(a,170,5200))+.12*a     # a newsreel, still easy to understand
+    add(vo,a,t); assert sr==24000
+    print(n,t,round(t+len(a)/SR,2))
+# old piano for the old film, cut dead at Gary
+raw=subprocess.run(['ffmpeg','-v','error','-i','/home/user/magic-scraper-video/public/january.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
+j=np.frombuffer(raw,np.float32).astype(float); M=int(OLD*SR); pos=np.arange(M)*1.03+SR*.0032*np.sin(2*np.pi*.7*T[:M])*1.0+SR*.0004*np.sin(2*np.pi*6.1*T[:M])+SR*.05
+st=np.argmax(np.abs(j)>.02); old=np.interp(pos+st,np.arange(len(j)),j); old=np.tanh(2.2*bp(old,260,3300)/np.max(np.abs(old)))
+hiss=bp(rng.standard_normal(M),700,6000)*.014; cr=np.zeros(M)
+for i in rng.integers(0,M-400,150): cr[i:i+90]+=np.exp(-np.arange(90)/14)*rng.standard_normal(90)*rng.uniform(.05,.3)
+proj=np.zeros(M)
+for k in np.arange(0,OLD-.05,1/16): i=int(k*SR); e=np.exp(-np.arange(700)/120); proj[i:i+700]+=e*rng.standard_normal(700)*.05
+proj=bp(proj,300,2500)
+mus=np.zeros(N); old=old*.15/ (np.sqrt(np.mean(old**2))/.35); mus[:M]+=old; amb=np.zeros(N); amb[:M]+=hiss+cr*.55+proj
+# a needle being lifted, right at the cut
+z=np.arange(int(.22*SR))/SR; nl=bp(rng.standard_normal(len(z)),500,5000)*np.sin(np.pi*z/.22)**2*.35; add(amb,nl,OLD-.16)
+# quiet square for Gary
+g=int(3.75*SR); air=lp(rng.standard_normal(g),500)*.02; add(amb,air,OLD)
+def coo(f0,d,trem):
+    t=np.arange(int(d*SR))/SR; f=f0*(1+.10*np.sin(np.pi*t/d)-.03*t/d); ph=2*np.pi*np.cumsum(f)/SR
+    e=np.sin(np.pi*np.clip(t/d,0,1))**.7; a=1-trem*(.5+.5*np.sin(2*np.pi*23*t))
+    x=np.sin(ph)+.22*np.sin(2*ph)+.07*np.sin(3*ph)+.05*lp(rng.standard_normal(len(t)),900); return x*e*a
+sfx=np.zeros(N)
+for t,f,d,tr,gn in [(14.5-.02,370,.16,.2,.15),(14.68,430,.32,.75,.24),(28.75,370,.16,.2,.13),(28.93,440,.36,.75,.22),(29.36,365,.24,.5,.13)]: add(sfx,coo(f,d,tr),t,gn)
+# the click
+c=np.arange(int(.05*SR))/SR; k=np.exp(-c*260)*np.sin(2*np.pi*2300*c)+np.exp(-c*420)*rng.standard_normal(len(c))*.6
+add(sfx,k,16.82,.5); add(sfx,k,16.93,.26)
+# wings: many birds, each a run of soft beats
+for _ in range(9):
+    t=18.25+rng.uniform(0,.75); r=rng.uniform(8.5,11.5); pan=rng.uniform(.4,1)
+    for b in range(rng.integers(8,16)):
+        n=int(.075*SR); e=np.sin(np.pi*np.arange(n)/n)**1.5; add(sfx,bp(rng.standard_normal(n),260,2600)*e,t+b/r,.2*pan*np.exp(-b*.11))
+n=int(.45*SR); e=np.sin(np.pi*np.arange(n)/n)**2; add(sfx,bp(rng.standard_normal(n),500,4500)*e,23.8,.16)    # the sheet slides in
+# page ticks as each page is read
+for i in range(6):
+    n=int(.06*SR); q=np.arange(n)/SR; add(sfx,np.sin(2*np.pi*(660*2**(i*2/12))*q)*np.exp(-q*60),21.25+i*.33,.09)
+# the happy part: plucked strings, bass, claps
+BPM=118; B=60/BPM; S0=17.75
+def pluck(f,d=.9,br=.5):
+    p=int(SR/f); b=rng.uniform(-1,1,p); b=np.convolve(b,[br/2,1-br,br/2],'same'); n=int(d*SR); o=np.empty(n); 
+    for i in range(0,n,p):
+        s=min(p,n-i); o[i:i+s]=b[:s]; b=.994*(.5*b+.5*np.roll(b,1))
+    return o*np.minimum(1,np.arange(n)/60)*np.minimum(1,(n-np.arange(n))/800)
+m2f=lambda m:440*2**((m-69)/12)
+CH=[(48,(60,64,67,72)),(43,(59,62,67,71)),(45,(60,64,69,72)),(41,(60,65,69,72))]
+mel=[76,None,79,76,74,None,72,None, 74,None,79,74,71,None,74,None, 72,None,76,72,76,None,81,79, 77,None,76,74,72,None,None,None]
+hap=np.zeros(N+SR*2); beats=int((28.3-S0)/B)
+for b in range(beats):
+    ba,ch=CH[(b//4)%4]; t=S0+b*B
+    if b%2==0: add(hap,lp(pluck(m2f(ba),.8,.9),700),t,1.0)
+    for h in (0,.5):
+        for q,m in enumerate(ch): add(hap,pluck(m2f(m),.42 if h else .3),t+h*B+q*.007,(.16 if h else .11))
+    for h in (0,1):
+        m=mel[(b*2+h)%32]
+        if m: add(hap,pluck(m2f(m),.7),t+h*B/2,.34)
+    if b%2==1:
+        n=int(.09*SR); add(hap,bp(rng.standard_normal(n),900,5000)*np.exp(-np.arange(n)/900),t,.35)
+t=S0+beats*B
+for q,m in enumerate((48,60,64,67,72,76)): add(hap,pluck(m2f(m),2.0),t+q*.03,.4)
+hap=hap[:N]; mus+=hap*.17/(np.sqrt(np.mean(hap[int(18*SR):int(28*SR)]**2)))*.34
+# music steps back while someone is speaking
+e=np.abs(vo); w=int(.12*SR); e=np.convolve(e,np.ones(w)/w,'same'); d=np.clip(e/.03,0,1); w=int(.2*SR); d=np.convolve(d,np.ones(w)/w,'same')
+mix=vo*1.0+mus*(1-.6*d)+amb*(1-.35*d)*.9+sfx*(1-.3*d)
+mix[-int(.35*SR):]*=np.linspace(1,0,int(.35*SR)); mix/=np.max(np.abs(mix))*1.05
+sf.write('mix.wav',mix,SR)
+import re
+def loud(f): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
+g=-14-loud('mix.wav')
+for _ in range(3):
+    subprocess.run(f'ffmpeg -v error -y -i mix.wav -af "pan=stereo|c0=c0|c1=c0,volume={g}dB,aresample=192000,alimiter=limit=0.82:level=0:attack=3:release=60,aresample=48000" -ar 48000 -ac 2 mix2.wav',shell=True,check=True); l=loud('mix2.wav'); g+=-14-l
+print('LUFS',l)

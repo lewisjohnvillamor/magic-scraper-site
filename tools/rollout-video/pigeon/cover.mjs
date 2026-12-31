@@ -1,0 +1,6 @@
+const { chromium } = await import('/opt/node-tools/node_modules/playwright/index.mjs'); import { readFileSync } from 'node:fs';
+const F='/home/user/magic-scraper-video/public',b=f=>readFileSync(f).toString('base64');
+const w=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const p=await w.newPage({viewport:{width:1080,height:1920}});
+await p.setContent(`<style>@font-face{font-family:Arch;src:url(data:font/woff2;base64,${b(F+'/archivo-var.woff2')});font-weight:100 900}@font-face{font-family:Frau;src:url(data:font/woff2;base64,${b(F+'/fraunces-var.woff2')});font-weight:100 900}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;background:#111 url(data:image/png;base64,${b('thumb/gary.png')}) center/cover}
+.g{position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(14,11,9,.9) 74%)}h1{position:absolute;left:70px;right:70px;top:1090px;color:#fff;text-align:center;font:660 122px/.98 Frau;letter-spacing:-.028em;text-shadow:0 6px 40px rgba(0,0,0,.6)}h1 b{font-weight:660;color:#f08a5a}</style><div class=g></div><h1>He used to<br>copy <b>websites</b><br>into Excel.</h1>`);
+await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'out/dont-be-a-pigeon-cover.png'});await w.close();

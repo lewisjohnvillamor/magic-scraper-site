@@ -1,0 +1,36 @@
+// Text and cards as transparent pictures, in the product's own type.
+const { chromium } = await import('/opt/node-tools/node_modules/playwright/index.mjs'); import { readFileSync } from 'node:fs';
+const F='/home/user/magic-scraper-video/public',b64=f=>readFileSync(f).toString('base64');
+const css=`@font-face{font-family:Arch;src:url(data:font/woff2;base64,${b64(F+'/archivo-var.woff2')});font-weight:100 900}@font-face{font-family:Frau;src:url(data:font/woff2;base64,${b64(F+'/fraunces-var.woff2')});font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;font-family:Arch;overflow:hidden;background:transparent}
+.cap{position:absolute;left:70px;right:130px;top:1215px;text-align:center;color:#fff;font-weight:760;font-size:62px;line-height:1.16;letter-spacing:-.01em;text-shadow:0 0 4px #000,0 3px 10px #000,0 0 22px rgba(0,0,0,.75);text-wrap:balance}
+.arch{position:absolute;left:44px;top:206px;color:#d8d8d8;font:600 26px 'Liberation Mono',monospace;letter-spacing:.12em}`;
+const cap=t=>`<div class=cap>${t}</div>`;
+const rows=readFileSync('ui/rows.csv','utf8').replace(/^\ufeff/,'').trim().split(/\r?\n/).slice(1).map(l=>{const o=[];let q=0,c='';for(const ch of l){if(ch==='"')q=!q;else if(ch===','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o});
+const xl=`<style>.x{position:absolute;left:60px;top:455px;width:960px;height:1130px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.45);color:#1b1b1b}
+.x .b{background:#1d6f42;color:#fff;height:86px;display:flex;align-items:center;padding:0 30px;font-weight:650;font-size:33px;gap:18px}.x table{border-collapse:collapse;width:100%;table-layout:fixed}.x td,.x th{border:1.5px solid #dadada;height:58px;font-size:27px;padding:0 13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:430}.x th{background:#f1f1f1;color:#666;text-align:center;font-weight:500;height:46px;font-size:24px}.x .n{background:#f1f1f1;color:#666;text-align:center;width:66px;padding:0}.x .h td{font-weight:750}</style>
+<div class=x><div class=b><svg width=40 height=40 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2><rect x=3 y=3 width=18 height=18 rx=2 /><path d="M3 9h18M3 15h18M10 3v18"/></svg>catalogue-54rows.xlsx</div><table><tr><th class=n></th><th style="width:372px">A</th><th style="width:230px">B</th><th>C</th><th style="width:136px">D</th></tr><tr class=h><td class=n>1</td><td>Title</td><td>Maker</td><td>Price</td><td>Rating</td></tr>${rows.slice(0,17).map((r,i)=>`<tr><td class=n>${i+2}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[7]}</td></tr>`).join('')}</table></div>`;
+const logo=(s)=>`<span style="display:inline-grid;place-items:center;width:${s}px;height:${s}px;border-radius:${s*.27}px;background:#faf8f4;color:#17150f"><svg viewBox="0 0 24 24" width="${s*.62}" height="${s*.62}" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round><path d="M4 20 L14 10"/><path d="M18 3v5M15.5 5.5h5"/></svg></span>`;
+const L={
+ c1a:cap('Did you know that before Excel…'),c1b:cap('…companies used pigeons to copy websites?'),c2:cap('Every pigeon was given one cell.'),c3:cap('Copying 500 products took eleven weeks.'),
+ c4a:cap('This is Gary.'),c4b:cap('Gary did the prices.'),c5:`<div style="position:absolute;left:60px;right:60px;top:215px;color:#17150f;text-align:center;font:640 88px/1.02 Frau;letter-spacing:-.03em">Then somebody<br>clicked one button.</div>`,c6:cap('The pigeons were let go.'),
+ arch:'<div class=arch>ARCHIVE FILM, 1942</div>',
+ gary:`<div style="position:absolute;left:0;top:1010px;padding:22px 44px 22px 60px;background:#b4491f;color:#fff"><div style="font:640 62px Frau;letter-spacing:-.02em">Gary</div><div style="font-weight:560;font-size:32px;margin-top:2px">Column C, prices &middot; 11 years of service</div></div>`,
+ h7a:`<div style="position:absolute;left:60px;right:60px;top:215px;color:#17150f;text-align:center"><div style="font:640 88px/1.02 Frau;letter-spacing:-.03em">One click.<br>Every page.</div></div>`,
+ h7b:`<div style="position:absolute;left:60px;right:60px;top:215px;color:#17150f;text-align:center"><div style="font:640 88px/1.02 Frau;letter-spacing:-.03em">Straight<br>to Excel.</div></div>`,
+ xl,
+ end:`<div style="position:absolute;left:60px;right:60px;top:985px;text-align:center;color:#fff"><div style="font:660 150px/.93 Frau;letter-spacing:-.028em;text-shadow:0 6px 40px rgba(0,0,0,.6)">Don&rsquo;t be<br>a <span style="color:#f08a5a">pigeon.</span></div>
+  <div style="margin-top:52px;display:inline-flex;align-items:center;gap:20px;font:640 50px Frau;letter-spacing:-.02em">${logo(74)}Magic Scraper</div>
+  <div style="margin-top:14px;font-weight:560;font-size:35px">Free for Chrome, Edge and Firefox</div>
+  <div style="margin:26px auto 0;background:#f08a5a;color:#17150f;border-radius:99px;font-weight:780;font-size:44px;padding:20px 54px;display:inline-block">magicscraper.app</div></div>`,
+ endfine:`<div style="position:absolute;left:60px;right:60px;top:1640px;text-align:center;color:rgba(255,255,255,.78);font-weight:480;font-size:27px">No pigeons were actually employed.</div>`,
+ cur:`<svg style="position:absolute;left:0;top:0" width=120 height=150 viewBox="0 0 24 30"><path d="M3 2v20l5-4.6 3.3 7.8 3.5-1.5-3.3-7.6H18.6z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+};
+for(let i=1;i<=11;i++)L['w'+i]=`<div style="position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff;font:700 118px 'Liberation Mono',monospace;text-shadow:0 0 14px #000,0 0 50px #000">WEEK ${i}</div>`;
+for(const [k,t] of Object.entries({t1:'A2',t2:'B2',t3:'C2',t4:'D2',t5:'E2',t6:'F2'}))L[k]=`<div style="position:absolute;left:0;top:0;background:#fff;color:#111;border-radius:9px;padding:5px 13px;font:700 33px 'Liberation Mono',monospace;box-shadow:0 4px 14px rgba(0,0,0,.5)">${t}</div>`;
+// the spreadsheet painted on the ground, seen from above: 9 columns of 300, 26 rows of 250
+const names=rows.map(r=>[r[2].split(',')[0],r[4],r[7],r[3].split(' ')[0]]);
+const ground=`<style>body{width:2700px;height:6500px}table{border-collapse:collapse;table-layout:fixed;width:2700px}td{border:13px solid #fff;height:250px;width:300px;color:#fff;font:800 62px/1 Arch;text-align:center;overflow:hidden;padding:0;transform:none}td span{display:block;transform:scaleY(2.35);white-space:nowrap;font-size:60px}td span.s{font-size:42px}td span.xs{font-size:33px}</style><table>${Array.from({length:26},(_,r)=>`<tr>${Array.from({length:9},(_,c)=>{const n=names[(r*2+c)%names.length];const t=n[c%4];return`<td><span class="${t.length>11?'xs':t.length>8?'s':''}">${t}</span></td>`}).join('')}</tr>`).join('')}</table>`;
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const p=await b.newPage({viewport:{width:1080,height:1920}});
+for(const [k,h] of Object.entries(L)){await p.setContent(`<style>${css}</style>${h}`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`lay/${k}.png`,omitBackground:true});}
+const g=await b.newPage({viewport:{width:2700,height:6500}});await g.setContent(`<style>${css}</style>${ground}`);await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:'lay/ground.png',omitBackground:true});await b.close();
