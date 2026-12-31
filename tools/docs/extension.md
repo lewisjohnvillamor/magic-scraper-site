@@ -37,7 +37,7 @@ That is all most jobs need. The rest of this page explains each part.
 | **Data** | The rows, the filter, the exports, and the way to another list |
 | **Crawl** | More pages, speed, drill-down and lists of pages |
 | **Changes** | What is different from the last run, or from a file of yours |
-| The footer | **Didn't find your data?**, the version, the switch to the new look, and the setup or schedule in force on this site |
+| The footer | **Didn't find the data?**, the version, the switch to the new look, and the setup or schedule in force on this site |
 
 ### Keep it open
 
@@ -87,7 +87,7 @@ Two buttons above the rows:
 
 Rows from a run, or from rows' own pages, are not replaced without asking.
 
-None of them right? **Didn't find your data? Send the address**, in the footer, opens a form on this website with the page's address in it. Nothing is sent until you press Send. Every report is read, and it decides what gets fixed next.
+None of them right? **Didn't find the data?**, in the footer, opens a form on this website with the page's address in it. Nothing is sent until you press Send. Every report is read, and it decides what gets fixed next.
 
 ### When it finds nothing
 
