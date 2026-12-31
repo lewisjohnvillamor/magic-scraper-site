@@ -112,9 +112,12 @@
             kept by the extension, removing the extension deletes it, and it goes nowhere unless you
             copy it and send it yourself.</td></tr>
     <tr><td>A count of exports that worked, and whether it has asked for a rating</td>
-<td>So that after your third export it can ask, once, whether you would rate it, and never again.
-Two small numbers in the popup's own storage; removing the extension deletes them, and they are
-never sent anywhere. (From version 2.1.4.)</td></tr>
+<td>So that after your second export (the third before version 2.1.14) it can ask whether you would
+rate it. It asks at most twice, and never after you have answered. A few small notes in the popup's
+own storage; removing the extension deletes them, and they are never sent anywhere. (From version 2.1.4.)</td></tr>
+<tr><td>Which look you chose, and which tips you put away</td>
+<td>So that the popup opens the way you left it. In the popup's own storage; removing the extension
+deletes it, and it is never sent anywhere. (The look: from version 2.1.14.)</td></tr>
 <tr><td>A file you choose to compare with</td>
         <td>Only if you use <b>Compare with a file</b> on the Changes tab. The file is read in the
             popup, on your computer, and compared there. It is not uploaded, not sent anywhere, and
@@ -227,6 +230,11 @@ never sent anywhere. (From version 2.1.4.)</td></tr>
   written after a <code>#</code> &mdash; the part of an address that browsers keep to themselves
   and never send to a website. The report page shows the address in a box you can edit, and
   nothing reaches this website unless you press <b>Send</b>.</p>
+
+  <p><strong>&ldquo;Email support about this site&rdquo;</strong> (from version 2.1.14). When a site refused a
+  page, this opens your own email program with a message to our support address: the page's address, what the
+  site said, and the version of Magic Scraper and of your browser. The extension sends nothing itself. You read
+  the message, change what you like, and send it or not.</p>
 
   <h2 id="ai-assistants">AI assistants (Pro, from version 2.1.9)</h2>
   <p><strong>Off until you switch it on.</strong> With <i>Settings &rarr; AI assistants</i> on, an
