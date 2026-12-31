@@ -58,9 +58,9 @@ def plaza(t,speed=1.0,sheet=1.0):
 birds=[(343*2.133,250*2.133,'t1'),(385*2.133,252*2.133,'t2'),(478*2.133,228*2.133,'t3'),(526*2.133,250*2.133,'t4')]
 cage=clip('clips/fb32.mp4',222.9,225.6); nest=clip('clips/fb32.mp4',207.6,210.2); hands=clip('clips/fb32.mp4',284.2,286.2); flock=clip('clips/fb32.mp4',201.3,203.8)
 gary=clip('clips/pigeon-in-a-playground-sdjxrwkc1q.mp4',4.0,13.5)
-ui={n:cv2.imread(f'ui/{n}.png') for n in ('found','done','run-9','run-18','run-27','run-36','run-45','run-54')}
-box=json.load(open('ui/box.json'))['start']
-fade=1;paper=np.full((H,W,3),(244,248,250),np.float32)
+ui={n:cv2.imread(f'ui2/{n}.png') for n in ('found','done','menu','run-9','run-18','run-27','run-36','run-45','run-54')}
+BX=json.load(open('ui2/box.json')); box=BX['start']; xb=BX['xlsx']
+fade=1;paper=np.full((H,W,3),(250,250,250),np.float32)
 def card(f,img,x,y,w,a=1):                   # the popup, with corners and a shadow
     h=int(img.shape[0]*w/img.shape[1]); p=cv2.resize(img,(int(w),h),interpolation=cv2.INTER_AREA).astype(np.float32); m=np.zeros((h,int(w)),np.uint8); r=26
     cv2.rectangle(m,(r,0),(int(w)-r,h),255,-1); cv2.rectangle(m,(0,r),(int(w),h-r),255,-1); [cv2.circle(m,c,r,255,-1,cv2.LINE_AA) for c in((r,r),(int(w)-r-1,r),(r,h-r-1),(int(w)-r-1,h-r-1))]
@@ -91,17 +91,21 @@ def scene(t,i):
         u=t-C['s4']; e=ease(u/3.75); z=604-160*e; f=frame(at(gary,u),845-72*e,max(z*.8889+1,540-175*e),z).astype(np.float32)
         f=over(f,'gary',1,-1080*(1-pop((u-.55)/.3))); return over(f,'c4a') if .4<u<1.55 else over(f,'c4b') if u>=1.55 else f
     if t<C['s6']:
-        u=t-C['s5']; z=ease((u-.1)/1.3); w=920+920*z; bx=(box[0]+box[2]/2)/460; by=(box[1]+box[3]/2)/460; x=(80)*(1-z)+(600-bx*w)*z; y=500*(1-z)+(850-by*w)*z
+        u=t-C['s5']; z=ease((u-.1)/1.3); w=920+700*z; bx=(box[0]+box[2]/2)/460; by=(box[1]+box[3]/2)/460; x=(80)*(1-z)+(690-bx*w)*z; y=500*(1-z)+(1075-by*w)*z
         press=1 if 1.72<u<1.86 else 0; f=card(paper.copy(),ui['found'],x,y,w); X,Y=x+bx*w,y+by*w; k=ease((u-.35)/1.2)
-        if u>1.72: r=(u-1.72)/.5; cv2.circle(f,(int(X),int(Y)),int(30+190*pop(r)),(31,73,180),int(max(1,12*(1-r))),cv2.LINE_AA) if r<1 else None
+        if u>1.72: r=(u-1.72)/.5; cv2.circle(f,(int(X),int(Y)),int(30+190*pop(r)),(27,24,24),int(max(1,12*(1-r))),cv2.LINE_AA) if r<1 else None
         f=over(f,'cur',1,X-8+(1-k)*330,Y+4+(1-k)*620,1.0-.12*press); return over(f,'c5')
     if t<C['s7']:
         u=t-C['s6']; sp=.92; z=606-34*ease(u/3.2); f=frame(np.clip(plaza(u+2.25/sp,sp),0,255),965,540,z); f=np.clip((f.astype(np.float32)-8)*1.1,0,255); return over(f,'c6')
     if t<C['s8']:
         u=t-C['s7']; f=paper.copy()
-        if u<3.15:
-            n=[9,18,27,36,45,54][min(5,int(max(0,u-.25)/.33))]; img=ui['done'] if u>2.35 else ui[f'run-{n}']; a=pop(u/.3); out=ease((u-2.85)/.3); f=card(f,img,80-1100*out,455+70*(1-a),920,a); f=over(f,'h7a',a*(1-ease((u-2.72)/.2)))
-        if u>2.85: k=pop((u-2.85)/.4); z=1+.035*max(0,u-2.85)/2.65; f=over(f,'xl',1,1100*(1-k)+540*(1-z),455*(1-z),z); f=over(f,'h7b',pop((u-2.95)/.3))
+        if u<3.75:
+            n=[9,18,27,36,45,54][min(5,int(max(0,u-.25)/.33))]; img=ui['done'] if u>2.2 else ui[f'run-{n}']; img=ui['menu'] if u>2.62 else img; a=pop(u/.3); out=ease((u-3.4)/.3); f=card(f,img,80-1100*out,455+70*(1-a),920,a)
+            k=ease((u-2.3)/.72); X,Y=80+(xb[0]+70)*2,455+(xb[1]+xb[3]*.55)*2; v=(u-3.18)/.3
+            if 0<v<1: cv2.circle(f,(int(X),int(Y)),int(20+90*pop(v)),(27,24,24),int(max(1,8*(1-v))),cv2.LINE_AA)
+            if u>2.3 and out<=0: f=over(f,'cur',1,X-8+(1-k)*330,Y+4+(1-k)*620,.8)
+            f=over(f,'h7a',a*(1-ease((u-3.3)/.2)))
+        if u>3.4: k=pop((u-3.4)/.4); z=1+.035*max(0,u-3.4)/2.1; f=over(f,'xl',1,1100*(1-k)+540*(1-z),455*(1-z),z); f=over(f,'h7b',pop((u-3.52)/.3))
         return f
     u=t-C['s8']; f=frame(at(gary,u+4.2),800,538,604-14*u).astype(np.float32); y=np.linspace(0,1,H)[:,None,None]; k=np.clip((y-.36)/.2,0,1)**1.1; bl=cv2.GaussianBlur(f,(0,0),16)
     f=f*(1-k)+(bl*.17+np.float32([9,11,14]))*k; f=over(f,'end',pop(u/.3),0,50*(1-pop(u/.3))); return over(f,'endfine',pop((u-1.5)/.4))

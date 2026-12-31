@@ -37,13 +37,13 @@ sfx=np.zeros(N)
 for t,f,d,tr,gn in [(14.5-.02,370,.16,.2,.15),(14.68,430,.32,.75,.24),(28.75,370,.16,.2,.13),(28.93,440,.36,.75,.22),(29.36,365,.24,.5,.13)]: add(sfx,coo(f,d,tr),t,gn)
 # the click
 c=np.arange(int(.05*SR))/SR; k=np.exp(-c*260)*np.sin(2*np.pi*2300*c)+np.exp(-c*420)*rng.standard_normal(len(c))*.6
-add(sfx,k,16.82,.5); add(sfx,k,16.93,.26)
+add(sfx,k,16.82,.5); add(sfx,k,16.93,.26); add(sfx,k,24.18,.4); add(sfx,k,24.29,.2)
 # wings: many birds, each a run of soft beats
 for _ in range(9):
     t=18.25+rng.uniform(0,.75); r=rng.uniform(8.5,11.5); pan=rng.uniform(.4,1)
     for b in range(rng.integers(8,16)):
         n=int(.075*SR); e=np.sin(np.pi*np.arange(n)/n)**1.5; add(sfx,bp(rng.standard_normal(n),260,2600)*e,t+b/r,.2*pan*np.exp(-b*.11))
-n=int(.45*SR); e=np.sin(np.pi*np.arange(n)/n)**2; add(sfx,bp(rng.standard_normal(n),500,4500)*e,23.8,.16)    # the sheet slides in
+n=int(.45*SR); e=np.sin(np.pi*np.arange(n)/n)**2; add(sfx,bp(rng.standard_normal(n),500,4500)*e,24.38,.16)    # the sheet slides in
 # page ticks as each page is read
 for i in range(6):
     n=int(.06*SR); q=np.arange(n)/SR; add(sfx,np.sin(2*np.pi*(660*2**(i*2/12))*q)*np.exp(-q*60),21.25+i*.33,.09)

@@ -1,6 +1,6 @@
 # "Don't be a pigeon" (30 s, 1080x1920)
 
-Order: `ui.mjs` (popup screenshots), `lay.mjs` (captions and cards), `tts.py bm_george` (narration),
+Order: `ui2.mjs <2.1.14 folder> ui2` (popup screenshots, new look), `lay.mjs` (captions and cards), `tts.py bm_george` (narration),
 `render.py` (picture, parts p0 to p7), `sound.py` (mix2.wav), join with ffmpeg, `cover.mjs`.
 Needs opencv, numpy, scipy, soundfile, kokoro-onnx (Apache-2.0) and ffmpeg.
 
