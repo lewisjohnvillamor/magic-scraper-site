@@ -64,10 +64,10 @@
   <main id="main" class="doc">
 <h1>Magic Scraper for Chrome, Edge and Firefox</h1>
 <p class="sub">The complete manual for the browser extension, version 2.1.14. Looking for the app? See <a href="/docs/desktop">Magic Scraper Desktop</a>.</p>
-<h2 id="install">Install <a class="anchor" href="#install" aria-label="Link to this part">#</a></h2>
+<h2 id="install">Install</h2>
 <table><thead><tr><th>Browser</th><th>Where to get it</th></tr></thead><tbody><tr><td>Chrome, Brave, Opera, Vivaldi, Arc</td><td><a href="https://chromewebstore.google.com/detail/magic-scraper-%E2%80%93-lead-web/lcdaikobgjpakcgbkdedoapnckeobbck" target="_blank" rel="noopener">Chrome Web Store</a></td></tr><tr><td>Microsoft Edge</td><td><a href="https://microsoftedge.microsoft.com/addons/detail/magic-scraper-%E2%80%93-lead-we/palbdbeiidhladdgdmlolckafkjackfp" target="_blank" rel="noopener">Edge Add-ons</a></td></tr><tr><td>Firefox 140 or later</td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/magic-scraper/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr></tbody></table>
 <p>There is no account to make. After installing, pin the icon: click the puzzle piece in the browser&#39;s toolbar, then the pin beside Magic Scraper. Updates arrive by themselves, and keep your licence, connections, setups and schedules.</p>
-<h2 id="your-first-list">Your first list <a class="anchor" href="#your-first-list" aria-label="Link to this part">#</a></h2>
+<h2 id="your-first-list">Your first list</h2>
 <ol>
 <li>Open a page with a table, a product grid, a directory or search results on it. To practise, use the <a href="/demo/catalogue">card catalogue</a>.</li>
 <li>Click the Magic Scraper icon. The rows it found are outlined on the page and shown as a table.</li>
@@ -76,22 +76,22 @@
 </ol>
 <figure class="narrow-shot"><img src="/docs/img/ext-found.webp" alt="The popup on the practice catalogue: nine rows found, with a line saying the list has more pages" width="460" height="600" loading="lazy" /></figure>
 <p>That is all most jobs need. The rest of this page explains each part.</p>
-<h2 id="the-popup">The popup <a class="anchor" href="#the-popup" aria-label="Link to this part">#</a></h2>
+<h2 id="the-popup">The popup</h2>
 <table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody><tr><td>Rows and pages, at the top</td><td>How much has been collected</td></tr><tr><td>Pin</td><td>Keeps Magic Scraper open beside the page, in the browser&#39;s side panel (Firefox: the sidebar)</td></tr><tr><td>Gear</td><td>Its own window, saved setups, saving and exporting, AI assistants, suggesting a feature, rating, a diagnostic report, and clearing a site</td></tr><tr><td>The status line</td><td>What is happening, and buttons for the next step</td></tr><tr><td><strong>Data</strong></td><td>The rows, the filter and the exports</td></tr><tr><td><strong>Crawl</strong></td><td>More pages, speed, drill-down and lists of pages</td></tr><tr><td><strong>Changes</strong></td><td>What is different from the last run, or from a file of yours</td></tr><tr><td>The footer</td><td>The version, the switch to the new look, and the setup or schedule in force on this site</td></tr></tbody></table>
-<h3 id="keep-it-open">Keep it open <a class="anchor" href="#keep-it-open" aria-label="Link to this part">#</a></h3>
+<h3 id="keep-it-open">Keep it open</h3>
 <p>A popup closes as soon as you click the page. Every extension&#39;s does. Two ways round it:</p>
 <ul>
 <li><strong>The pin</strong> opens the same thing in the side panel. It follows the tab in front and reads a new page when the tab loads one.</li>
 <li><strong>Gear, Open in its own window</strong> gives it a window that belongs to the tab you opened it from.</li>
 </ul>
 <p>A run does not need the popup. Close it, come back later, and the rows and the progress are there.</p>
-<h3 id="the-new-look">The new look <a class="anchor" href="#the-new-look" aria-label="Link to this part">#</a></h3>
+<h3 id="the-new-look">The new look</h3>
 <p><strong>Try the new look</strong>, in the footer, changes the popup to the interface of <a href="/docs/desktop">Magic Scraper Desktop</a>. Press the switch again to go back. Your rows, settings and runs are the same in both, and switching during a run is fine. The new look follows your browser&#39;s light or dark mode.</p>
 <figure><img src="/docs/img/ext-window.webp" alt="The new look in a window of its own: options at the left, rows at the right" width="1000" height="680" loading="lazy" /></figure>
 <p>Some things have other names there:</p>
 <table><thead><tr><th>The look you know</th><th>The new look</th></tr></thead><tbody><tr><td>Data</td><td>Results</td></tr><tr><td>Crawl</td><td>Options</td></tr><tr><td>Start crawling</td><td>Run scrape, always in sight; it becomes Stop during a run</td></tr><tr><td>Drill-down</td><td>Follow links</td></tr><tr><td>Next pages and Speed</td><td>Pages and speed</td></tr><tr><td>Gear, AI assistants</td><td>Connect AI, at the top</td></tr><tr><td>(not there)</td><td>Find data: looks at the page again</td></tr></tbody></table>
 <p>In the side panel dragged wide, or in a window of its own, the options stand beside the rows. On a list that has no more pages, <strong>Run scrape</strong> with <strong>Follow links</strong> on goes straight to the rows&#39; own pages.</p>
-<h2 id="finding-the-right-list">Finding the right list <a class="anchor" href="#finding-the-right-list" aria-label="Link to this part">#</a></h2>
+<h2 id="finding-the-right-list">Finding the right list</h2>
 <p>Magic Scraper looks at a page in this order:</p>
 <ol>
 <li><strong>Sites it knows by name</strong>: Amazon search results, Reddit, Hacker News, PubMed and arXiv have columns of their own. All of them are on <a href="/supported-sites">Sites read by name</a>.</li>
@@ -99,20 +99,20 @@
 <li><strong>Tables and repeated blocks</strong>: tables, product cards, search results, definition lists, also inside web components and frames from the same site.</li>
 </ol>
 <p>It offers the page&#39;s own list first, not a calendar, a filter or a menu above it. A page that draws its list late is looked at again for about nine seconds.</p>
-<h3 id="when-it-took-the-wrong-list">When it took the wrong list <a class="anchor" href="#when-it-took-the-wrong-list" aria-label="Link to this part">#</a></h3>
+<h3 id="when-it-took-the-wrong-list">When it took the wrong list</h3>
 <p>Open <strong>Wrong list?</strong> above the table:</p>
 <ul>
 <li><strong>Another table</strong> goes to the next list on the page.</li>
 <li><strong>Pick manually</strong> lets you click one of the rows on the page. Hold Shift and click anything else to add it as a column: a price inside each row, or a heading that applies to all of them. Press Enter when done, or Esc to cancel.</li>
 <li><strong>None of these? Tell us which site</strong> opens a form on this website with the page&#39;s address in it. Nothing is sent until you press Send.</li>
 </ul>
-<h3 id="when-it-finds-nothing">When it finds nothing <a class="anchor" href="#when-it-finds-nothing" aria-label="Link to this part">#</a></h3>
+<h3 id="when-it-finds-nothing">When it finds nothing</h3>
 <p>The status line offers <strong>Pick it myself</strong>. Other messages you may see:</p>
 <table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>The site refused this page</td><td>The site turned the request down, and there is nothing to answer. Try later, or sign in if the page needs it. <strong>Email support about this site</strong> writes an email with the address and the site&#39;s words, for you to read and send. Whether such a site can be read is something we can only tell after looking.</td></tr><tr><td>The site is showing a check</td><td>Answer the check in the tab yourself, then open Magic Scraper again</td></tr><tr><td>This is the site&#39;s sign-in page</td><td>Sign in, then open the page with the list</td></tr><tr><td>The table is shown from another site in a frame</td><td>Press <strong>Open it on its own</strong></td></tr><tr><td>The table is drawn as a picture (a canvas)</td><td>No scraper can read text from it. Use the site&#39;s own export</td></tr><tr><td>This page is a file on your computer</td><td>Allow access to file URLs in the browser&#39;s extension settings; the button takes you there</td></tr></tbody></table>
 <p>More help: <a href="/scraper-not-working-on-this-site">when a scraper finds nothing</a>.</p>
-<h3 id="pdfs">PDFs <a class="anchor" href="#pdfs" aria-label="Link to this part">#</a></h3>
+<h3 id="pdfs">PDFs</h3>
 <p>Open a PDF in a tab and click the icon: the tables in it are read like a page&#39;s. Scanned pages have no text to read.</p>
-<h2 id="tidying-the-table">Tidying the table <a class="anchor" href="#tidying-the-table" aria-label="Link to this part">#</a></h2>
+<h2 id="tidying-the-table">Tidying the table</h2>
 <ul>
 <li><strong>Click a column&#39;s name</strong> to leave it out, and again to bring it back. With the keyboard: Tab to it, then Enter or Space.</li>
 <li><strong>Double-click a column&#39;s name</strong> to rename it.</li>
@@ -121,39 +121,39 @@
 </ul>
 <p>Exports contain what you see: the columns you kept and the rows that match the filter. A note points out columns that came back mostly empty and rows that repeat.</p>
 <p>These choices are remembered for each site (the 200 most recent), so next week&#39;s list needs no setting up. <strong>Gear, Clear everything for this site</strong> forgets them.</p>
-<h2 id="getting-every-page">Getting every page <a class="anchor" href="#getting-every-page" aria-label="Link to this part">#</a></h2>
+<h2 id="getting-every-page">Getting every page</h2>
 <p>Press <strong>Start crawling</strong> on the status line, or on the Crawl tab. There is no limit on pages, and it is free. Magic Scraper finds the way on by itself: a Next button in more than a hundred languages, an arrow, page numbers, or a Load more button.</p>
 <figure class="narrow-shot"><img src="/docs/img/ext-crawl.webp" alt="The Crawl tab with its four steps" width="460" height="600" loading="lazy" /></figure>
-<h3 id="step-1-next-pages">Step 1: Next pages <a class="anchor" href="#step-1-next-pages" aria-label="Link to this part">#</a></h3>
+<h3 id="step-1-next-pages">Step 1: Next pages</h3>
 <ul>
 <li><strong>Auto-detect &quot;Next&quot;</strong> looks for the button again and flashes it on the page.</li>
 <li><strong>Pick &quot;Next&quot; manually</strong> lets you click it yourself, on a site with an unusual one.</li>
 <li><strong>Infinite scroll instead</strong> is for pages that load more as you scroll. When a page looks like one, the status line offers it.</li>
 <li><strong>Category tree</strong> is for directories laid out as categories, subcategories and then listings. See <a href="#category-trees">below</a>.</li>
 </ul>
-<h3 id="step-2-speed">Step 2: Speed <a class="anchor" href="#step-2-speed" aria-label="Link to this part">#</a></h3>
+<h3 id="step-2-speed">Step 2: Speed</h3>
 <table class="many"><thead><tr><th>Speed</th><th>Between pages</th><th>Between rows&#39; own pages</th></tr></thead><tbody><tr><td>Gentle</td><td>3 to 8 seconds</td><td>2 to 6 seconds</td></tr><tr><td>Normal</td><td>1 to 5 seconds</td><td>1 to 4 seconds</td></tr><tr><td>Fast</td><td>up to 1 second</td><td>up to 1 second</td></tr></tbody></table>
 <p>Each wait is a random time in that range. <strong>Set the delays myself</strong> gives you the four numbers. <strong>Max pages</strong> stops a run early; 0 means all of them.</p>
 <p>When a site answers that it gets too many requests, the run waits as long as the site asks and tries again, a few times over. When a site asks you to prove you are human, the run stops and gives you the tab. Magic Scraper never tries to get past such a check. See <a href="/web-scraper-blocked-captcha">collecting politely</a>.</p>
-<h3 id="why-it-stopped">Why it stopped <a class="anchor" href="#why-it-stopped" aria-label="Link to this part">#</a></h3>
+<h3 id="why-it-stopped">Why it stopped</h3>
 <p>Every run ends with the reason: no further Next button, the pages only repeated rows it already had, the page limit, you stopped it, or the site stopped answering. Rows that repeat are kept once.</p>
 <p>Some sites draw their next pages with a script. Those pages have to be opened in a tab for a moment each, one at a time. Magic Scraper asks once for access to that site: <strong>Open and read them</strong>.</p>
-<h3 id="if-the-browser-closes">If the browser closes <a class="anchor" href="#if-the-browser-closes" aria-label="Link to this part">#</a></h3>
+<h3 id="if-the-browser-closes">If the browser closes</h3>
 <p>Rows are written down as they arrive. If the tab dies or the power goes out, open Magic Scraper on that site again: it offers to <strong>Recover</strong> the rows. Free.</p>
-<h3 id="category-trees">Category trees <a class="anchor" href="#category-trees" aria-label="Link to this part">#</a></h3>
+<h3 id="category-trees">Category trees</h3>
 <p>For a directory such as <em>22 categories, 705 subcategories, then the businesses</em>:</p>
 <ol>
 <li>Open the page with the top categories.</li>
 <li>Press <strong>Go down every category</strong> if the status line offers it. Otherwise tick <strong>Category tree</strong> in step 1 and press <strong>Start crawling</strong>.</li>
 </ol>
 <p>It opens every category, goes down to the listings and reads every page of them. Each listing comes out once, with columns for its category and subcategory, and <em>Listed under</em> when it is in several. A big directory takes hours; stop it when you like, and <strong>Resume the category tree</strong> carries on from there. Try it on the <a href="/demo/categories">practice directory</a>: 50 businesses, some of them listed more than once.</p>
-<h2 id="details-from-each-rows-own-page">Details from each row&#39;s own page <a class="anchor" href="#details-from-each-rows-own-page" aria-label="Link to this part">#</a></h2>
+<h2 id="details-from-each-rows-own-page">Details from each row&#39;s own page</h2>
 <p>The list has a name and a price. The phone number, the SKU and the opening hours are on each row&#39;s own page. Magic Scraper opens those pages for you and adds what is there as columns. This is called <strong>drill-down</strong>.</p>
 <p><strong>The quick way.</strong> When rows link to pages of their own, a line above the table says so. Press <strong>Get the details</strong>. Or press <strong>Crawl with details</strong> on the status line to get every page of the list and every row&#39;s details in one run.</p>
 <figure class="narrow-shot"><img src="/docs/img/ext-details.webp" alt="A directory after Get the details: the phone, address and other fields added as columns" width="460" height="560" loading="lazy" /></figure>
 <p>Free adds the first 3 rows of a run, so you can see what comes back. Pro does every row; details you already have are kept, and <strong>Get the rest</strong> adds the others.</p>
 <p>The first time, the browser asks for access to open pages in tabs. Decline, and everything else keeps working.</p>
-<h3 id="choosing-what-to-take">Choosing what to take <a class="anchor" href="#choosing-what-to-take" aria-label="Link to this part">#</a></h3>
+<h3 id="choosing-what-to-take">Choosing what to take</h3>
 <p><strong>Choose what to take</strong> opens step 3 of the Crawl tab:</p>
 <ol>
 <li><strong>Link column</strong>: which link to follow. Magic Scraper picks the likely one and says how many rows have it.</li>
@@ -162,13 +162,13 @@
 <li><strong>Use this for all rows</strong>.</li>
 </ol>
 <p>New columns start with <code>detail:</code>, so you can see where they came from.</p>
-<h3 id="one-row-for-each-line-of-a-table">One row for each line of a table <a class="anchor" href="#one-row-for-each-line-of-a-table" aria-label="Link to this part">#</a></h3>
+<h3 id="one-row-for-each-line-of-a-table">One row for each line of a table</h3>
 <p>If a row&#39;s page has a table (price breaks, branches, sizes), tick <strong>Every row of its table, one row each</strong>. The list&#39;s own columns are repeated on each.</p>
-<h3 id="going-deeper">Going deeper <a class="anchor" href="#going-deeper" aria-label="Link to this part">#</a></h3>
+<h3 id="going-deeper">Going deeper</h3>
 <p>In the preview, choose a link under <strong>Then follow</strong> and press <strong>Add another level</strong>: a product, then its maker, then where they buy their wood. There is no limit on levels. <strong>Every link like it</strong> opens all links of that kind on the page, for example every review, with at most 200 pages for one row. Columns of deeper levels start with <code>detail2:</code>, <code>detail3:</code> and so on.</p>
-<h3 id="when-pages-fail">When pages fail <a class="anchor" href="#when-pages-fail" aria-label="Link to this part">#</a></h3>
+<h3 id="when-pages-fail">When pages fail</h3>
 <p>Pages that could not be read are listed with the reason, and the other rows go on. <strong>Resume</strong> carries on a run that was stopped. The <a href="/drill-down">drill-down guide</a> goes through a whole example.</p>
-<h2 id="one-setup-over-a-list-of-pages">One setup over a list of pages <a class="anchor" href="#one-setup-over-a-list-of-pages" aria-label="Link to this part">#</a></h2>
+<h2 id="one-setup-over-a-list-of-pages">One setup over a list of pages</h2>
 <p>Step 4 on the Crawl tab reads many addresses with the same setup: every category, every town, every search.</p>
 <ol>
 <li>Set up the page you are on.</li>
@@ -176,12 +176,12 @@
 <li>Press <strong>Start crawl across … pages</strong>.</li>
 </ol>
 <p>The addresses are read one after another, each in a tab of its own. The rows come back as one table with a <strong>List</strong> column that says where each came from. Free reads the first 2 addresses; Pro reads all of them. More: <a href="/scrape-list-of-urls">scrape a list of URLs</a>.</p>
-<h2 id="exporting">Exporting <a class="anchor" href="#exporting" aria-label="Link to this part">#</a></h2>
+<h2 id="exporting">Exporting</h2>
 <p><strong>Export CSV</strong> saves the file. The arrow beside it has the rest:</p>
 <table><thead><tr><th>Choice</th><th>What you get</th></tr></thead><tbody><tr><td>Excel (.xlsx)</td><td>A real workbook. Prices and numbers are numbers; codes with leading zeros or more than 15 digits stay text. Up to 1,048,575 rows</td></tr><tr><td>JSON</td><td>A list with one object for each row</td></tr><tr><td>Markdown (.md)</td><td>A table for notes or an AI chat, with the page&#39;s title and address</td></tr><tr><td>Copy to clipboard</td><td>Paste straight into Excel, Google Sheets or an email</td></tr><tr><td>Copy as Markdown</td><td>Only the table</td></tr><tr><td>Paste into a new Google Sheet</td><td>Copies the rows and opens an empty sheet: press Ctrl+V</td></tr><tr><td>Send to Google Sheets (Pro)</td><td>Writes the rows into a sheet in your own Google account. Chrome and Edge</td></tr><tr><td>Send to webhook (Pro)</td><td>Posts the rows to an address you set</td></tr></tbody></table>
 <p>Files are named after the site, the number of rows and the date. To choose the folder each time, open <strong>Gear, Saving and exporting</strong> and tick <strong>Ask where to save each export</strong>. In a CSV, a cell that a spreadsheet would run as a formula gets an apostrophe in front, so a web page cannot put a formula in your file.</p>
 <p>Images and videos are collected as their web addresses, not as files.</p>
-<h3 id="webhooks">Webhooks <a class="anchor" href="#webhooks" aria-label="Link to this part">#</a></h3>
+<h3 id="webhooks">Webhooks</h3>
 <p><strong>Gear, Saving and exporting, Send rows to another app (webhook).</strong> Paste the address from Zapier, Make, n8n or your own server, and press <strong>Save and test</strong>. It must start with <code>https://</code>; <code>http://</code> works only for localhost.</p>
 <p>Rows are sent as JSON in batches of up to 1,000:</p>
 <div class="code"><pre tabindex="0" data-lang="json"><code>{
@@ -202,7 +202,7 @@
 <li><strong>Save and test</strong> sends the same shape with <code>&quot;event&quot;: &quot;test&quot;</code>.</li>
 </ul>
 <p>Ready-made receivers for <a href="/scraped-data-webhook-node-php">Node.js and PHP</a>, and more on <a href="/scrape-website-to-google-sheets">Google Sheets</a>.</p>
-<h2 id="what-changed">What changed <a class="anchor" href="#what-changed" aria-label="Link to this part">#</a></h2>
+<h2 id="what-changed">What changed</h2>
 <p>The <strong>Changes</strong> tab compares this run with the last one of the same list and shows each row that is <strong>new</strong>, <strong>changed</strong> (old value beside the new) or <strong>gone</strong>. Pro.</p>
 <ul>
 <li><strong>Match rows on</strong> is the column that identifies a row, such as a SKU or a link. Magic Scraper chooses one; change it if needed.</li>
@@ -210,9 +210,9 @@
 <li><strong>Export the changes</strong> saves only the differences.</li>
 </ul>
 <p>The last five runs of each list are kept.</p>
-<h2 id="saved-setups">Saved setups <a class="anchor" href="#saved-setups" aria-label="Link to this part">#</a></h2>
+<h2 id="saved-setups">Saved setups</h2>
 <p>A setup is everything you chose for a site: pages, speed, columns, names, the link to follow. <strong>Gear, Saved setups</strong> keeps it under a name (Pro). Apply it to the next site like it, or <strong>Export all</strong> to a file and send it to a colleague, who can <strong>Import</strong> it. A setup never contains rows.</p>
-<h2 id="schedules">Schedules <a class="anchor" href="#schedules" aria-label="Link to this part">#</a></h2>
+<h2 id="schedules">Schedules</h2>
 <p>A saved setup can run by itself (Pro). In <strong>Saved setups</strong>, press <strong>Schedule</strong> beside it and choose:</p>
 <ul>
 <li>every few minutes, from 1 to 720</li>
@@ -222,7 +222,7 @@
 <p>Each run opens the page in a background tab, reads it, saves a CSV in your Downloads folder, and closes the tab. It can also add the rows to a Google Sheet or send them to your webhook. The footer shows when it last ran and how it went.</p>
 <p><strong>The browser has to be running.</strong> A run that was due while it was closed happens shortly after you open it. For schedules that run without a browser open, use the <a href="/docs/desktop#monitors">desktop app</a>.</p>
 <p>If your browser asks where to save every download, a scheduled run cannot finish by itself: turn that off in the browser&#39;s download settings. Magic Scraper tells you when it notices.</p>
-<h2 id="ai-assistants">AI assistants <a class="anchor" href="#ai-assistants" aria-label="Link to this part">#</a></h2>
+<h2 id="ai-assistants">AI assistants</h2>
 <p>Ask Claude, ChatGPT or an automation tool for a list in your own words, and Magic Scraper reads it in your browser, with your sign-ins (Pro). It only reads pages; it does not fill in forms or press buttons on websites, apart from the ones that lead to the next page.</p>
 <p>Open <strong>Gear, AI assistants</strong> and choose what you use:</p>
 <table><thead><tr><th>You use</th><th>What to do</th></tr></thead><tbody><tr><td>Claude (web, desktop or phone)</td><td><strong>Connect Claude</strong>. Claude opens with everything filled in: press Add, then Allow in the window Magic Scraper opens</td></tr><tr><td>ChatGPT (needs a paid plan)</td><td><strong>Connect ChatGPT</strong>. The address is copied and ChatGPT opens: add a custom MCP server, paste it, choose OAuth, then Allow</td></tr><tr><td>n8n, Zapier, OpenAI, a script</td><td><strong>Make an access key</strong>, name it, Allow, and paste the key and the address into the other app</td></tr><tr><td>An app on this computer: Claude Desktop, Claude Code, Cursor, VS Code, Codex</td><td>Switch it on, choose the app, and follow its one step</td></tr></tbody></table>
@@ -237,17 +237,17 @@
 <p><strong>What it asks you.</strong> Before each new website, a window asks you to allow it. <strong>Allow a website ahead of time</strong> is for when nobody will be at the computer. <strong>Let assistants read any website</strong> stops the questions; it includes sites you are signed in to, such as your email, so it is off until you choose it. Schedules, and pages on your own network, are always asked about.</p>
 <p><strong>Where the rows go.</strong> Apps on your computer talk to the browser directly. Chat websites and automation tools reach it through the Magic Scraper relay, which passes requests and rows on and does not keep them.</p>
 <p>The browser has to be open. The details for every app are on <a href="/ai-assistants">Use Magic Scraper from your AI assistant</a>.</p>
-<h2 id="free-and-pro">Free and Pro <a class="anchor" href="#free-and-pro" aria-label="Link to this part">#</a></h2>
+<h2 id="free-and-pro">Free and Pro</h2>
 <table class="many"><thead><tr><td></td><th>Free</th><th>Pro</th></tr></thead><tbody><tr><td>Finding lists, picking by hand, renaming, filtering</td><td>Yes</td><td>Yes</td></tr><tr><td>Pages in a run</td><td>No limit</td><td>No limit</td></tr><tr><td>Export to CSV, Excel, JSON, Markdown, clipboard</td><td>Yes</td><td>Yes</td></tr><tr><td>Recovering a run</td><td>Yes</td><td>Yes</td></tr><tr><td>Details from each row&#39;s own page</td><td>First 3 rows of a run</td><td>Every row, any number of levels</td></tr><tr><td>A list of pages</td><td>First 2 addresses</td><td>All</td></tr><tr><td>Saved setups and schedules</td><td>No</td><td>Yes</td></tr><tr><td>What changed, and Compare with a file</td><td>No</td><td>Yes</td></tr><tr><td>Send to Google Sheets and to a webhook</td><td>No</td><td>Yes</td></tr><tr><td>AI assistants</td><td>No</td><td>Yes</td></tr></tbody></table>
 <p>Pro is one payment, with no subscription: see <a href="/#price">the price</a>.</p>
 <p><strong>To activate it,</strong> press <strong>Upgrade to Pro</strong> in the footer, paste the key from your Gumroad receipt and press <strong>Activate</strong>. Bought on AppSumo? Paste your AppSumo code in the same place. The key works on every browser and computer you use. There is nothing to deactivate when you change machine.</p>
-<h2 id="permissions">Permissions <a class="anchor" href="#permissions" aria-label="Link to this part">#</a></h2>
+<h2 id="permissions">Permissions</h2>
 <p>At install the browser shows no warning about reading your data on all websites, because Magic Scraper does not ask for that. It can read the tab you click it on. Everything else is asked for when you first use the feature that needs it:</p>
 <table class="many"><thead><tr><th>When you use</th><th>The browser asks for</th><th>Because</th></tr></thead><tbody><tr><td>Details, lists of pages, schedules, category trees, AI assistants</td><td>Tabs and access to websites</td><td>It opens those pages in tabs</td></tr><tr><td>A run that has to be kept</td><td>Storage</td><td>Rows survive the popup closing</td></tr><tr><td>Schedules</td><td>Alarms</td><td>The timer</td></tr><tr><td>Pro</td><td>api.gumroad.com</td><td>To check the key, once</td></tr><tr><td>Send to Google Sheets</td><td>Your Google account, for files this extension makes</td><td>To write the rows</td></tr><tr><td>A webhook</td><td>That one address</td><td>To send the rows</td></tr></tbody></table>
 <p>Say no, and the rest keeps working. You can take a permission back in the browser&#39;s extension settings at any time.</p>
-<h2 id="privacy">Privacy <a class="anchor" href="#privacy" aria-label="Link to this part">#</a></h2>
+<h2 id="privacy">Privacy</h2>
 <p>There is no account and no analytics. Rows stay in your browser and go only where you send them. Everything the extension keeps is deleted when you remove it. The <a href="/privacy">privacy policy</a> lists each thing it stores and each request it makes. For a private network, see <a href="/web-scraper-extension-privacy">is a scraper extension safe?</a></p>
-<h2 id="what-it-cannot-do">What it cannot do <a class="anchor" href="#what-it-cannot-do" aria-label="Link to this part">#</a></h2>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
 <ul>
 <li><strong>Get past a &quot;prove you are human&quot; check, or into a site you have no access to.</strong> You answer the check yourself in the tab.</li>
 <li><strong>Read text that is not there</strong>: a table drawn as a picture, a scanned PDF, or parts of a page that are closed to extensions.</li>
@@ -256,7 +256,7 @@
 <li><strong>Promise a particular site.</strong> Sites change, and some refuse every automated visitor. Try yours with the free version first.</li>
 </ul>
 <p>Whether you may collect from a site depends on its terms and on the law where you are, especially for data about people. <a href="/is-it-legal-to-scrape-a-business-directory">Is it legal?</a> explains it for directories.</p>
-<h2 id="when-something-goes-wrong">When something goes wrong <a class="anchor" href="#when-something-goes-wrong" aria-label="Link to this part">#</a></h2>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
 <table><thead><tr><th>What you see</th><th>Where to look</th></tr></thead><tbody><tr><td>Nothing is found</td><td><a href="/scraper-not-working-on-this-site">It finds nothing</a></td></tr><tr><td>Only the first page</td><td><a href="/scraper-only-scrapes-first-page">Only the first page</a></td></tr><tr><td>It stops after a few pages</td><td><a href="/scraper-stops-after-a-few-pages">Stops after a few pages</a></td></tr><tr><td>Rows or columns are missing, or phone numbers lost their zeros</td><td><a href="/scraper-missing-data">Missing data</a></td></tr><tr><td>The same rows again and again</td><td><a href="/scraper-duplicate-rows">Duplicate rows</a></td></tr><tr><td>Strange column names</td><td><a href="/scraper-column-names-object-object">Odd column names</a></td></tr><tr><td>The popup closes</td><td><a href="/scraper-popup-keeps-closing">The popup keeps closing</a></td></tr><tr><td>Blocked, or a captcha</td><td><a href="/web-scraper-blocked-captcha">Blocked or a captcha</a></td></tr><tr><td>The key does not activate</td><td>Email <a href="/support">support</a> the key and the exact words of the message you saw</td></tr></tbody></table>
 <p>Still stuck? Email <a href="mailto:support@magicscraper.app">support@magicscraper.app</a> with the address of the page. <strong>Gear, Copy a diagnostic report</strong> copies what happened, without rows, page addresses or your key, for you to paste into the email.</p>
 

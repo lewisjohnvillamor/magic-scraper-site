@@ -67,17 +67,17 @@
 <blockquote>
 <p><strong>The app is not on sale yet.</strong> This page describes version 0.3.0 for Windows, so that you can see exactly what it does. <a href="/desktop">Ask to be told when it is ready</a>. The Linux edition follows it: <a href="#linux">what differs there</a>.</p>
 </blockquote>
-<h2 id="extension-or-app">Extension or app? <a class="anchor" href="#extension-or-app" aria-label="Link to this part">#</a></h2>
+<h2 id="extension-or-app">Extension or app?</h2>
 <p>Both find lists with the same engine. The extension reads the page you are looking at. The app is given an address and reads the page itself, so it can work while you do something else.</p>
 <table class="many"><thead><tr><td></td><th>Extension</th><th>App</th></tr></thead><tbody><tr><td>Reads the page in front of you, with your sign-ins</td><td>Yes</td><td>You sign in once, in the app</td></tr><tr><td>Runs on a schedule</td><td>While the browser is open</td><td>Also with the app closed</td></tr><tr><td>Opens rows&#39; own pages</td><td>One at a time</td><td>One at a time, or up to 5 at once</td></tr><tr><td>Follows several links from one page</td><td>One link per level</td><td>A tree of links</td></tr><tr><td>Screenshots, videos and image files</td><td>No</td><td>Yes</td></tr><tr><td>Local API</td><td>No</td><td>Yes</td></tr><tr><td>Sorting rows into labels with offline AI</td><td>No</td><td>Yes</td></tr><tr><td>Proxies</td><td>No</td><td>Yes</td></tr></tbody></table>
 <p>They are separate products, each with its own licence.</p>
-<h2 id="install">Install <a class="anchor" href="#install" aria-label="Link to this part">#</a></h2>
-<h3 id="windows">Windows <a class="anchor" href="#windows" aria-label="Link to this part">#</a></h3>
+<h2 id="install">Install</h2>
+<h3 id="windows">Windows</h3>
 <table><thead><tr><th>Download</th><th>Use</th></tr></thead><tbody><tr><td><code>MagicScraper-Setup-….exe</code></td><td>The installer: a Start menu entry and an uninstaller. Your data is kept in <code>%APPDATA%\MagicScraper</code></td></tr><tr><td><code>MagicScraper-Portable-….zip</code></td><td>Unzip it anywhere, also on a USB stick, and run <code>magicscraper.exe</code>. Settings and the licence are kept in the <code>data</code> folder beside it</td></tr></tbody></table>
 <p>You need Windows 10 or 11 (64-bit) and Microsoft Edge, which comes with Windows. All the numbers are under <a href="#system-requirements">system requirements</a>.</p>
-<h3 id="linux">Linux <a class="anchor" href="#linux" aria-label="Link to this part">#</a></h3>
+<h3 id="linux">Linux</h3>
 <p>See <a href="#linux">Linux</a> below.</p>
-<h2 id="your-first-list">Your first list <a class="anchor" href="#your-first-list" aria-label="Link to this part">#</a></h2>
+<h2 id="your-first-list">Your first list</h2>
 <ol>
 <li>Start the app and paste a web address. No page in mind? Press <strong>Try a sample site</strong>.</li>
 <li>Press <strong>Find data</strong>. The app opens the page out of sight and shows the rows it found.</li>
@@ -85,23 +85,23 @@
 <li>Press <strong>Export</strong>.</li>
 </ol>
 <figure><img src="/docs/img/desk-start.webp" alt="The start screen: one box for a web address" width="1200" height="760" loading="lazy" /></figure>
-<h2 id="the-scrape-page">The Scrape page <a class="anchor" href="#the-scrape-page" aria-label="Link to this part">#</a></h2>
+<h2 id="the-scrape-page">The Scrape page</h2>
 <figure><img src="/docs/img/desk-pages.webp" alt="The Scrape page with the options at the left and the rows at the right" width="1200" height="760" loading="lazy" /></figure>
 <table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody><tr><td><strong>Scrape</strong> and <strong>Monitors</strong>, at the top</td><td>The two pages of the app</td></tr><tr><td><strong>Connect AI</strong></td><td>Claude, ChatGPT and other assistants</td></tr><tr><td><strong>Settings</strong></td><td>Appearance, logins, integrations, network, licence</td></tr><tr><td>The address</td><td>One page, or many: press <strong>+</strong></td></tr><tr><td><strong>Find data</strong></td><td>Shows what is on the page, without collecting</td></tr><tr><td><strong>Run scrape</strong></td><td>Collects. It becomes Stop during a run</td></tr><tr><td><strong>Save</strong></td><td>As a job, a setup or a monitor</td></tr><tr><td><strong>Configuration</strong></td><td>How to collect. Each line says how it is set</td></tr><tr><td><strong>Results</strong> and <strong>Activity</strong></td><td>The rows, and a log of what the run did</td></tr></tbody></table>
 <p>The button beside <em>Configuration</em> hides it, for more room for the table.</p>
-<h2 id="what-to-collect">What to collect <a class="anchor" href="#what-to-collect" aria-label="Link to this part">#</a></h2>
+<h2 id="what-to-collect">What to collect</h2>
 <table><thead><tr><th>Choice</th><th>Rows are</th></tr></thead><tbody><tr><td><strong>Auto-detect</strong></td><td>The best list on the page. The menu also shows the other lists found</td></tr><tr><td><strong>Point at it on the page</strong></td><td>The list you click, in a window that opens. It is found again on every run</td></tr><tr><td><strong>Links on the page</strong></td><td>The page&#39;s links, in groups, for a page without a table</td></tr><tr><td><strong>Every listing in a category tree</strong></td><td>See <a href="#category-trees">category trees</a></td></tr><tr><td><strong>Each start page as a row</strong></td><td>The addresses you pasted, one row each</td></tr><tr><td><strong>Write the selectors yourself</strong></td><td>See <a href="#your-own-selectors">your own selectors</a></td></tr></tbody></table>
 <p>A link to a <strong>PDF</strong> is read like a page: its tables are the lists.</p>
-<h3 id="many-start-pages">Many start pages <a class="anchor" href="#many-start-pages" aria-label="Link to this part">#</a></h3>
+<h3 id="many-start-pages">Many start pages</h3>
 <p>Press <strong>+</strong> beside the address and paste addresses, one on each line, or choose <strong>Import links from a file</strong>. Text and CSV files work, with the addresses anywhere in them; repeats are dropped.</p>
 <p>Every page is read with the same settings into one table. A <strong>Source page</strong> column says where each row came from. A page that fails is skipped and listed in Activity; after 5 failures in a row the run stops.</p>
-<h2 id="pages-and-speed">Pages and speed <a class="anchor" href="#pages-and-speed" aria-label="Link to this part">#</a></h2>
+<h2 id="pages-and-speed">Pages and speed</h2>
 <p><strong>Getting to the next page:</strong> automatic, the Next button, scrolling and Load more, or only this page. If the app picks the wrong Next button, point at the right one, or name it by its text or a CSS selector.</p>
 <p><strong>Max pages</strong> is 10 to begin with. 0 reads until the end.</p>
 <table class="many"><thead><tr><th>Speed</th><th>Between pages</th><th>Between rows&#39; own pages</th></tr></thead><tbody><tr><td>Gentle</td><td>3 to 8 seconds</td><td>2 to 6 seconds</td></tr><tr><td>Normal</td><td>1 to 5 seconds</td><td>1 to 4 seconds</td></tr><tr><td>Quick</td><td>1 to 2 seconds</td><td>1 to 2 seconds</td></tr><tr><td>Fast</td><td>half a second to 1 second</td><td>half a second to 1 second</td></tr></tbody></table>
 <p>You can also set your own waits.</p>
 <p>A run that stopped, failed or reached its page limit can <strong>Continue</strong> from where it was, and keeps its rows.</p>
-<h2 id="follow-links">Follow links <a class="anchor" href="#follow-links" aria-label="Link to this part">#</a></h2>
+<h2 id="follow-links">Follow links</h2>
 <p>Turn on <strong>Follow links</strong> to open each row&#39;s own page and add what is there as columns. After a run, <strong>Get the details</strong> does the same for the rows you already have.</p>
 <figure><img src="/docs/img/desk-follow.webp" alt="Follow links: the path at the left, one example page at the right with its fields and links" width="1200" height="760" loading="lazy" /></figure>
 <p>The app shows one example page:</p>
@@ -121,13 +121,13 @@
 <li><strong>Rows&#39; pages at once</strong> loads up to 5 of them at the same time. It is off to begin with, and goes back to one when a site objects.</li>
 <li><strong>Retry failed</strong> opens the pages that failed again and puts their rows back in place.</li>
 </ul>
-<h2 id="category-trees">Category trees <a class="anchor" href="#category-trees" aria-label="Link to this part">#</a></h2>
+<h2 id="category-trees">Category trees</h2>
 <p>For a directory laid out as categories, subcategories and then listings. Start on the page with the categories and turn on <strong>Category tree</strong>. Every category, subcategory and page of listings is read. Each listing comes out once, with <em>Category</em> and <em>Subcategory</em> columns, and <em>Listed under</em> when it is in several.</p>
 <ul>
 <li><strong>Only list the categories, with counts</strong> maps the tree first, so you know its size.</li>
 <li><strong>Most pages to open</strong>: 0 means up to 5,000. <strong>Continue</strong> reads the rest.</li>
 </ul>
-<h2 id="working-with-the-results">Working with the results <a class="anchor" href="#working-with-the-results" aria-label="Link to this part">#</a></h2>
+<h2 id="working-with-the-results">Working with the results</h2>
 <ul>
 <li><strong>Filter rows</strong> keeps the rows with those words.</li>
 <li><strong>Columns</strong> chooses which columns to keep, and renames them.</li>
@@ -136,9 +136,9 @@
 <li><strong>Since the last run</strong> says what is new, gone or changed since the last run of the same list.</li>
 </ul>
 <p>Rows are saved to disk as they arrive. After a crash or a power cut, the next start offers them back.</p>
-<h2 id="exporting">Exporting <a class="anchor" href="#exporting" aria-label="Link to this part">#</a></h2>
+<h2 id="exporting">Exporting</h2>
 <table><thead><tr><th>Choice</th><th>What you get</th></tr></thead><tbody><tr><td>Excel workbook (.xlsx)</td><td>Also with Ctrl+E</td></tr><tr><td>CSV</td><td>With the separator your Excel expects. Change it in <strong>Settings, General</strong></td></tr><tr><td>JSON, Markdown (.md)</td><td>Under <strong>More formats</strong></td></tr><tr><td>Copy, Copy as Markdown</td><td>For pasting</td></tr><tr><td>Open in Google Sheets</td><td>Copies the rows and opens an empty sheet: click A1 and press Ctrl+V</td></tr><tr><td>Send to a webhook</td><td>The rows on the page, now</td></tr><tr><td>Compare with</td><td>The last run, or an earlier CSV, Excel or JSON file: what is new, gone and changed</td></tr></tbody></table>
-<h3 id="every-run-into-a-google-sheet">Every run into a Google Sheet <a class="anchor" href="#every-run-into-a-google-sheet" aria-label="Link to this part">#</a></h3>
+<h3 id="every-run-into-a-google-sheet">Every run into a Google Sheet</h3>
 <p>A small script in your sheet receives the app&#39;s <a href="/docs/api#webhooks">webhooks</a> and adds the rows.</p>
 <ol>
 <li>In the sheet, open <strong>Extensions, Apps Script</strong>. Replace the code with the script below and save it.</li>
@@ -166,15 +166,15 @@ function doPost(e) {
   sheet.getRange(sheet.getLastRow() + 1, 1, values.length, header.length).setValues(values);
   return ContentService.createTextOutput(&quot;added &quot; + values.length);
 }</code></pre></div>
-<h2 id="screenshots-videos-and-images">Screenshots, videos and images <a class="anchor" href="#screenshots-videos-and-images" aria-label="Link to this part">#</a></h2>
+<h2 id="screenshots-videos-and-images">Screenshots, videos and images</h2>
 <p>Under <strong>More options</strong>, the app can save a picture of each list page, of each row&#39;s own page, or both:</p>
 <table><thead><tr><th>Choice</th><th>What is saved</th></tr></thead><tbody><tr><td>Whole page (PNG)</td><td>The page from top to bottom, with late images loaded. Very long pages are saved in parts</td></tr><tr><td>Visible area (PNG)</td><td>What fits on the screen</td></tr><tr><td>Scrolling video</td><td>At most 2 minutes; a long page scrolls faster</td></tr><tr><td>Images on the page</td><td>Each image in its best size</td></tr></tbody></table>
 <p>For a row&#39;s page you can add its next pages, and pages inside it such as a <em>Specifications</em> tab. A link to a PDF is drawn page by page.</p>
 <p>Files go to <code>Pictures\MagicScraper</code>, in a folder for each run, named after the row. An <code>_index.csv</code> lists them, and rows get a <em>Screenshot</em> column. Videos are <code>.avi</code>, or <code>.mp4</code> when ffmpeg is on the computer.</p>
-<h2 id="saving-your-work">Saving your work <a class="anchor" href="#saving-your-work" aria-label="Link to this part">#</a></h2>
+<h2 id="saving-your-work">Saving your work</h2>
 <table class="many"><thead><tr><td></td><th>What it keeps</th><th>Good for</th></tr></thead><tbody><tr><td><strong>Job</strong> (Ctrl+S, open with Ctrl+O)</td><td>The addresses and every setting, in a file</td><td>The same scrape again</td></tr><tr><td><strong>Setup</strong></td><td>How a site is read, under a name</td><td>The next site like it. Export and import them as a file</td></tr><tr><td><strong>Monitor</strong></td><td>A job with a schedule and a history</td><td>Watching a page</td></tr></tbody></table>
 <p>The settings you last used on a site are offered when you enter its address again. <strong>Settings, General, Remembered sites</strong> forgets them.</p>
-<h2 id="monitors">Monitors <a class="anchor" href="#monitors" aria-label="Link to this part">#</a></h2>
+<h2 id="monitors">Monitors</h2>
 <p>A monitor runs a job by itself and tells you what changed.</p>
 <figure><img src="/docs/img/desk-monitors.webp" alt="A monitor, showing updated, added and removed rows with the old and new values" width="1200" height="760" loading="lazy" /></figure>
 <ol>
@@ -192,21 +192,21 @@ function doPost(e) {
 </ul>
 <p>Monitors run with the app closed, as long as you are signed in to the computer. A time that was missed runs as soon as possible.</p>
 <p>Watching a page every minute means opening it every minute. Choose the longest time that does the job.</p>
-<h2 id="sites-you-sign-in-to">Sites you sign in to <a class="anchor" href="#sites-you-sign-in-to" aria-label="Link to this part">#</a></h2>
+<h2 id="sites-you-sign-in-to">Sites you sign in to</h2>
 <p><strong>Settings, Saved logins, Add login.</strong> Give it a name and the address of the sign-in page. A browser window opens: sign in as you always do, then press Done. Choose that login under <strong>More options</strong> for a scrape or a monitor. When it expires, press <strong>Sign in again</strong>.</p>
 <p>The app keeps the session, not your password. Session files are stored in your own data folder without encryption, so treat that folder as private.</p>
-<h2 id="when-a-site-objects">When a site objects <a class="anchor" href="#when-a-site-objects" aria-label="Link to this part">#</a></h2>
+<h2 id="when-a-site-objects">When a site objects</h2>
 <p><strong>&quot;Prove you are human&quot; checks.</strong> Many clear by themselves within ten seconds. When one does not, the app opens the page in an ordinary browser window: complete the check, and the run goes on. No solving service is used. A check passed once usually stays passed, because the browser keeps its profile.</p>
 <p><strong>Other pages that are not the page.</strong> A refusal, a sign-in page, an error and a missing page each get their own message, instead of &quot;no list found&quot;. After a refusal, scheduled runs leave that site alone for 15 minutes.</p>
 <p><strong>Cookie banners</strong> are closed with <em>Reject</em> or <em>Close</em>, never <em>Accept</em>, when they stand in the way.</p>
 <p><strong>Page loading</strong>, under More options, is for pages that take their time: how long the page has to be still, an element to wait for, the longest wait, and an extra pause.</p>
 <p><strong>Show the browser</strong> runs in a window you can watch.</p>
 <p>No app gets into every site, and some refuse all automated visitors. Test yours with the trial.</p>
-<h3 id="proxies">Proxies <a class="anchor" href="#proxies" aria-label="Link to this part">#</a></h3>
+<h3 id="proxies">Proxies</h3>
 <p><strong>Settings, Advanced, Network Proxy.</strong> One on each line: <code>host:port</code>, <code>host:port:user:password</code>, or <code>http://user:password@host:port</code>. <strong>Check proxies</strong> shows the address websites will see. The browser takes on the time zone and language of the place the proxy is in. A job can opt out, for example for a site on your own network. Proxy passwords are kept in <code>settings.json</code> in your data folder.</p>
-<h2 id="your-own-selectors">Your own selectors <a class="anchor" href="#your-own-selectors" aria-label="Link to this part">#</a></h2>
+<h2 id="your-own-selectors">Your own selectors</h2>
 <p><strong>What to collect, Write the selectors yourself</strong> is a fast engine for large sites whose pages are complete without scripts. Name each column and give it a CSS or XPath selector, the element that repeats, and the links to follow. It respects <code>robots.txt</code> unless you untick that, stays on the sites you started from, and can make several requests at once.</p>
-<h2 id="magic-ai">Magic AI <a class="anchor" href="#magic-ai" aria-label="Link to this part">#</a></h2>
+<h2 id="magic-ai">Magic AI</h2>
 <p>An AI model that runs on your own computer and sorts rows into labels you choose. Nothing is sent anywhere, and there is no price per row. Download it once in <strong>Settings, Advanced</strong> (1.33 GB), or import the file on a computer without internet.</p>
 <p>A <strong>tag</strong> is a new column. Under <strong>Magic AI tags</strong>, give it a name, such as <em>Category</em>; a question if you like; and two or more labels, each with a hint: <em>Kitchen: cookware, mugs</em>. Press <strong>Try on preview</strong> before a run.</p>
 <p>What helps:</p>
@@ -216,15 +216,15 @@ function doPost(e) {
 <li>Fewer than about ten labels.</li>
 </ul>
 <p>It works well for clear categories. It is weaker on mixed reviews, and on names that say one thing and mean another. The confidence column puts the doubtful rows in order; it is not a percentage to rely on.</p>
-<h2 id="connect-ai">Connect AI <a class="anchor" href="#connect-ai" aria-label="Link to this part">#</a></h2>
+<h2 id="connect-ai">Connect AI</h2>
 <figure><img src="/docs/img/desk-ai.webp" alt="Integrations: ChatGPT, Claude, AI apps on this PC, webhooks and the local API" width="1200" height="760" loading="lazy" /></figure>
 <table><thead><tr><th>You use</th><th>What to do</th></tr></thead><tbody><tr><td>Claude or ChatGPT, on the web or your phone</td><td><strong>Connect</strong>, then <strong>Allow</strong> in the app. ChatGPT needs a paid plan. On a phone or another computer, choose <strong>Use pairing code</strong></td></tr><tr><td>Claude Code, Cursor, Copilot, Windsurf, Codex, Gemini CLI</td><td><strong>AI apps on this PC</strong> finds the ones you have and connects each in one click. It needs the local API on</td></tr><tr><td>Another app</td><td>The same card has the settings to copy</td></tr></tbody></table>
 <p>The app asks before a chat reads a new website. Chats reach it through a relay that passes requests and rows on and does not keep them. Runs started by an assistant never use your saved logins. The computer has to be on with the app running; the tray is enough.</p>
-<h2 id="webhooks-and-the-local-api">Webhooks and the local API <a class="anchor" href="#webhooks-and-the-local-api" aria-label="Link to this part">#</a></h2>
+<h2 id="webhooks-and-the-local-api">Webhooks and the local API</h2>
 <p><strong>Webhooks</strong> send rows to Zapier, Make, n8n, Slack or your own server when a run finishes, or when a monitor runs, finds changes or fails. Each has a signing secret, and failed deliveries are tried again.</p>
 <p><strong>The local API</strong> lets other programs start a scrape or a monitor and fetch the rows. It listens on this computer only.</p>
 <p>Both are described in full in the <a href="/docs/api">API reference</a>.</p>
-<h2 id="running-in-the-background">Running in the background <a class="anchor" href="#running-in-the-background" aria-label="Link to this part">#</a></h2>
+<h2 id="running-in-the-background">Running in the background</h2>
 <p>In <strong>Settings, General</strong>:</p>
 <ul>
 <li><strong>Start with Windows</strong></li>
@@ -232,17 +232,17 @@ function doPost(e) {
 <li><strong>Desktop status widget</strong>: a small window with the current run, monitors, new changes and failures.</li>
 <li><strong>Appearance</strong>: light, dark, or the same as Windows.</li>
 </ul>
-<h2 id="keyboard">Keyboard <a class="anchor" href="#keyboard" aria-label="Link to this part">#</a></h2>
+<h2 id="keyboard">Keyboard</h2>
 <table><thead><tr><th>Keys</th><th>On the Scrape page</th></tr></thead><tbody><tr><td>Ctrl+Enter or F5</td><td>Run</td></tr><tr><td>Esc</td><td>Stop</td></tr><tr><td>Ctrl+O</td><td>Open a job</td></tr><tr><td>Ctrl+S</td><td>Save the job</td></tr><tr><td>Ctrl+E</td><td>Export to Excel</td></tr></tbody></table>
-<h2 id="trial-and-licence">Trial and licence <a class="anchor" href="#trial-and-licence" aria-label="Link to this part">#</a></h2>
+<h2 id="trial-and-licence">Trial and licence</h2>
 <p><strong>The trial</strong> has every feature, never ends, and collects up to 100 rows in a run. It has one monitor, which runs once a day.</p>
 <p><strong>A licence</strong> is for one computer, with one year of updates. Every version released in that year is yours to keep. To activate it, press <strong>Enter license</strong> and paste the key. Installing again on the same computer does not count a second time.</p>
 <p>The key is checked online when the app starts. Without a connection the app goes on working for up to 30 days.</p>
 <p><strong>Updates</strong> are not installed by themselves. The app tells you when there is a new version; download it and install it over the old one. Your data stays. You can turn the check off in <strong>Settings, License &amp; about</strong>.</p>
-<h2 id="system-requirements">System requirements <a class="anchor" href="#system-requirements" aria-label="Link to this part">#</a></h2>
+<h2 id="system-requirements">System requirements</h2>
 <table class="many"><thead><tr><td></td><th>Minimum</th><th>Recommended</th></tr></thead><tbody><tr><td>Windows</td><td>10, 64-bit</td><td>11, 64-bit</td></tr><tr><td>Processor</td><td>2 cores</td><td>4 cores or more</td></tr><tr><td>Memory</td><td>4 GB</td><td>8 GB</td></tr><tr><td>Disk</td><td>1 GB free</td><td>2 GB free, SSD</td></tr><tr><td>Browser</td><td>Microsoft Edge and WebView2. Both come with Windows 11; the installer adds WebView2 on Windows 10</td><td></td></tr><tr><td>Magic AI (optional)</td><td>4 cores, 8 GB of memory, 3 GB of disk</td><td>8 cores with AVX2</td></tr></tbody></table>
 <p>No graphics card is needed. <strong>Settings, Advanced, Check this PC</strong> compares yours with this table.</p>
-<h2 id="linux-2">Linux <a class="anchor" href="#linux-2" aria-label="Link to this part">#</a></h2>
+<h2 id="linux-2">Linux</h2>
 <p>The Linux edition is at version 0.2.1. It has its own look, made for GNOME, and does not have these parts of 0.3.0 yet: category trees, paths with several links (it follows one chain of links), Claude and ChatGPT chats, and rows&#39; pages at once.</p>
 <table><thead><tr><th>Download</th><th>Use</th></tr></thead><tbody><tr><td><code>.deb</code></td><td>Debian, Ubuntu, Mint and Pop!_OS: <code>sudo apt install ./magicscraper_…_amd64.deb</code></td></tr><tr><td>AppImage</td><td>Any distribution: make it executable and run it. Needs WebKitGTK 4.1 and FUSE 2</td></tr><tr><td>Portable <code>.tar.gz</code></td><td>Unpack it anywhere and run <code>MagicScraper/magicscraper</code>. Needs WebKitGTK 4.1</td></tr></tbody></table>
 <ul>
@@ -251,10 +251,10 @@ function doPost(e) {
 <li><strong>Monitors</strong> are systemd user timers. They run while you are signed in; <code>loginctl enable-linger $USER</code> keeps them running after you sign out.</li>
 <li><strong>The tray icon</strong> needs the <em>AppIndicator</em> extension on plain GNOME. KDE, Xfce, Cinnamon, MATE and Ubuntu show it without.</li>
 </ul>
-<h2 id="privacy">Privacy <a class="anchor" href="#privacy" aria-label="Link to this part">#</a></h2>
+<h2 id="privacy">Privacy</h2>
 <p>Runs, rows, logins and settings stay on your computer. There are no analytics. Besides the sites you scrape and the webhooks you set up, the app contacts Gumroad to check the licence, this website to look for a new version (you can turn that off), and the relay if you connect a chat. The <a href="/privacy#desktop">privacy policy</a> lists every request.</p>
 <p>You are responsible for using it lawfully: a site&#39;s terms, its <code>robots.txt</code>, and data-protection law when rows are about people.</p>
-<h2 id="help">Help <a class="anchor" href="#help" aria-label="Link to this part">#</a></h2>
+<h2 id="help">Help</h2>
 <p>Email <a href="mailto:support@magicscraper.app">support@magicscraper.app</a> with the address of the page and what the status line said. In <strong>Activity</strong>, you can copy a report of the run to paste into the email. A person reads that inbox.</p>
 
   </main>

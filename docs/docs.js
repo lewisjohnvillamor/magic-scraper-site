@@ -42,6 +42,15 @@
   window.addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(where); } }, { passive: true });
   where();
 
+  // A link to each part, shown when pointed at. Added here, so the page's
+  // Markdown version and its headings stay plain.
+  [].forEach.call(document.querySelectorAll('.doc h2[id], .doc h3[id], .doc h4[id]'), function (h) {
+    var a = document.createElement('a');
+    a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#';
+    a.setAttribute('aria-label', 'Link to this part');
+    h.append(' ', a);
+  });
+
   [].forEach.call(document.querySelectorAll('.code'), function (box) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = 'Copy';

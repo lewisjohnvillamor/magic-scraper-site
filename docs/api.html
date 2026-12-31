@@ -70,15 +70,15 @@ Set both up under <strong>Settings → Integrations</strong>.</p>
 turn on <strong>Settings → General → Keep running in tray</strong>: MagicScraper then keeps running in the tray, and can
 start with Windows. Webhooks are sent by every run, including scheduled monitor runs, which happen
 in the background even when MagicScraper is not running.</p>
-<h2 id="webhooks">Webhooks <a class="anchor" href="#webhooks" aria-label="Link to this part">#</a></h2>
+<h2 id="webhooks">Webhooks</h2>
 <p>When an event happens, MagicScraper sends an HTTP <code>POST</code> with a JSON body to each webhook that wants it.</p>
 <table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><code>run.finished</code></td><td>A run from the Scrape page, or one started through the API, finished</td></tr><tr><td><code>monitor.changed</code></td><td>A monitor run found added, removed or changed rows (not sent for the first run, which sets the baseline)</td></tr><tr><td><code>monitor.failed</code></td><td>A monitor run failed, for example because a login expired</td></tr><tr><td><code>monitor.run</code></td><td>Every monitor run, changes or not</td></tr></tbody></table>
-<h3 id="headers">Headers <a class="anchor" href="#headers" aria-label="Link to this part">#</a></h3>
+<h3 id="headers">Headers</h3>
 <table><thead><tr><th>Header</th><th>Value</th></tr></thead><tbody><tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr><tr><td><code>X-MagicScraper-Event</code></td><td>the event name</td></tr><tr><td><code>X-MagicScraper-Delivery</code></td><td>the event id (<code>evt_…</code>), the same on every retry</td></tr><tr><td><code>X-MagicScraper-Signature</code></td><td><code>t=&lt;unix time&gt;,v1=&lt;signature&gt;</code> (see below)</td></tr></tbody></table>
 <p>A delivery succeeds when the receiver answers with a 2xx status. Failures are retried after 5 and 30
 seconds. 4xx answers other than 408 and 429 are not retried. The last 200 deliveries are listed
 under Settings → Integrations → Webhooks.</p>
-<h3 id="run-finished"><code>run.finished</code> <a class="anchor" href="#run-finished" aria-label="Link to this part">#</a></h3>
+<h3 id="run-finished"><code>run.finished</code></h3>
 <div class="code"><pre tabindex="0" data-lang="json"><code>{
   &quot;id&quot;: &quot;evt_3f9c1a0b7e2d4c6a8b1e0f2d&quot;,
   &quot;event&quot;: &quot;run.finished&quot;,
@@ -98,12 +98,12 @@ under Settings → Integrations → Webhooks.</p>
 }</code></pre></div>
 <p><code>source</code> is <code>app</code> (the Scrape page), <code>api</code> or <code>test</code> (the <strong>Send a test</strong> button). At most 10,000
 rows are sent. If a run has more, <code>rows_truncated</code> is <code>true</code>; use the API or an export to get the rest.</p>
-<h3 id="only-the-rows">Only the rows <a class="anchor" href="#only-the-rows" aria-label="Link to this part">#</a></h3>
+<h3 id="only-the-rows">Only the rows</h3>
 <p>With <strong>Send only the rows, as a list</strong> on, the body is just the rows, <code>[{ &quot;Name&quot;: &quot;…&quot;, &quot;Price&quot;: &quot;…&quot; }, …]</code>,
 which Zapier, Make and n8n take as one item per row. Up to 1,000 rows go in each request; more rows
 come in more requests. The headers and the signature are the same. <strong>Export → Send to <webhook></strong>
 sends the rows on the Scrape page at any time.</p>
-<h3 id="monitor-changed-monitor-failed-monitor-run"><code>monitor.changed</code>, <code>monitor.failed</code>, <code>monitor.run</code> <a class="anchor" href="#monitor-changed-monitor-failed-monitor-run" aria-label="Link to this part">#</a></h3>
+<h3 id="monitor-changed-monitor-failed-monitor-run"><code>monitor.changed</code>, <code>monitor.failed</code>, <code>monitor.run</code></h3>
 <div class="code"><pre tabindex="0" data-lang="json"><code>{
   &quot;id&quot;: &quot;evt_…&quot;,
   &quot;event&quot;: &quot;monitor.changed&quot;,
@@ -122,7 +122,7 @@ sends the rows on the Scrape page at any time.</p>
   }
 }</code></pre></div>
 <p>Tick <strong>Include every row in monitor events</strong> to also receive <code>columns</code>, <code>rows</code> and <code>rows_truncated</code>.</p>
-<h3 id="checking-the-signature">Checking the signature <a class="anchor" href="#checking-the-signature" aria-label="Link to this part">#</a></h3>
+<h3 id="checking-the-signature">Checking the signature</h3>
 <p>Each webhook has a signing secret (<code>whsec_…</code>). The signature is the hex HMAC-SHA256 of
 <code>&lt;t&gt;.&lt;raw request body&gt;</code> with that secret. Compare it with <code>v1</code>, and reject old timestamps to stop
 replays.</p>
@@ -142,7 +142,7 @@ function verify(secret, header, rawBody, tolerance = 300) {
   const expected = crypto.createHmac(&quot;sha256&quot;, secret).update(`${parts.t}.`).update(rawBody).digest(&quot;hex&quot;);
   return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));
 }</code></pre></div>
-<h2 id="local-api">Local API <a class="anchor" href="#local-api" aria-label="Link to this part">#</a></h2>
+<h2 id="local-api">Local API</h2>
 <ul>
 <li>Base address: <code>http://127.0.0.1:8787</code>. The port is set under Settings → Integrations. The API only
 listens on this PC.</li>
@@ -151,9 +151,9 @@ or <code>X-API-Key: &lt;key&gt;</code>. Without a valid key the API answers <cod
 <li>Answers are JSON. Errors look like <code>{&quot;error&quot;: &quot;…&quot;}</code>.</li>
 <li>Unlicensed copies stop each run at the trial row limit, as in the app.</li>
 </ul>
-<h3 id="get-v1-status"><code>GET /v1/status</code> <a class="anchor" href="#get-v1-status" aria-label="Link to this part">#</a></h3>
+<h3 id="get-v1-status"><code>GET /v1/status</code></h3>
 <div class="code"><pre tabindex="0" data-lang="json"><code>{ &quot;version&quot;: &quot;0.3.0&quot;, &quot;licensed&quot;: true, &quot;row_limit&quot;: null, &quot;scrape_enabled&quot;: true, &quot;running_scrapes&quot;: 0 }</code></pre></div>
-<h3 id="post-v1-scrape"><code>POST /v1/scrape</code> <a class="anchor" href="#post-v1-scrape" aria-label="Link to this part">#</a></h3>
+<h3 id="post-v1-scrape"><code>POST /v1/scrape</code></h3>
 <p>Scrapes one or more pages and answers with the rows.</p>
 <div class="code"><pre tabindex="0" data-lang="bash"><code>curl -X POST http://127.0.0.1:8787/v1/scrape \
   -H &quot;Authorization: Bearer msk_…&quot; -H &quot;Content-Type: application/json&quot; \
@@ -166,20 +166,20 @@ logins. Answer:</p>
   &quot;error&quot;: &quot;&quot;, &quot;row_count&quot;: 54, &quot;columns&quot;: [&quot;Name&quot;, &quot;Link&quot;, &quot;Price&quot;], &quot;rows&quot;: [ … ] }</code></pre></div>
 <p><code>status</code> is <code>running</code>, <code>done</code> or <code>failed</code>. Two scrapes can run at once; a third gets <code>429</code>. The
 <strong>Allow scraping any web address</strong> switch turns this endpoint off (<code>403</code>).</p>
-<h3 id="get-v1-runs-id"><code>GET /v1/runs/{id}</code> <a class="anchor" href="#get-v1-runs-id" aria-label="Link to this part">#</a></h3>
+<h3 id="get-v1-runs-id"><code>GET /v1/runs/{id}</code></h3>
 <p>The status and rows of a run started with <code>POST /v1/scrape</code> (<code>?format=csv</code> or <code>?format=markdown</code> for those). Answers <code>202</code>
 while it is running. The last 20 runs are kept until the app closes.</p>
-<h3 id="get-v1-monitors"><code>GET /v1/monitors</code> <a class="anchor" href="#get-v1-monitors" aria-label="Link to this part">#</a></h3>
+<h3 id="get-v1-monitors"><code>GET /v1/monitors</code></h3>
 <p>The saved monitors with their latest run.</p>
-<h3 id="post-v1-monitors-id-run"><code>POST /v1/monitors/{id}/run</code> <a class="anchor" href="#post-v1-monitors-id-run" aria-label="Link to this part">#</a></h3>
+<h3 id="post-v1-monitors-id-run"><code>POST /v1/monitors/{id}/run</code></h3>
 <p>Runs a monitor now, with its own settings (including its saved login). It waits for the run (pass
 <code>?wait=false</code> to not wait, <code>?timeout=</code> in seconds) and answers like <code>/runs/latest</code> below. The run
 also sends the monitor webhooks.</p>
-<h3 id="get-v1-monitors-id-runs-latest"><code>GET /v1/monitors/{id}/runs/latest</code> <a class="anchor" href="#get-v1-monitors-id-runs-latest" aria-label="Link to this part">#</a></h3>
+<h3 id="get-v1-monitors-id-runs-latest"><code>GET /v1/monitors/{id}/runs/latest</code></h3>
 <div class="code"><pre tabindex="0" data-lang="json"><code>{ &quot;run&quot;: { …summary… }, &quot;changes&quot;: { &quot;added&quot;: [], &quot;removed&quot;: [], &quot;changed&quot;: [], &quot;unchanged&quot;: 54 },
   &quot;columns&quot;: [ … ], &quot;rows&quot;: [ … ] }</code></pre></div>
 <p><code>?rows=false</code> leaves out <code>rows</code>. <code>?format=csv</code> answers with the rows as CSV.</p>
-<h2 id="claude-and-chatgpt-chats">Claude and ChatGPT chats <a class="anchor" href="#claude-and-chatgpt-chats" aria-label="Link to this part">#</a></h2>
+<h2 id="claude-and-chatgpt-chats">Claude and ChatGPT chats</h2>
 <p><strong>Settings → Integrations → ChatGPT</strong> and <strong>Claude</strong> let a chat website use this app. Press <strong>Connect</strong>: the chat&#39;s own page for adding a connector opens (Claude&#39;s
 is filled in, for ChatGPT the address is copied), and its sign-in page opens this app when you choose Allow.
 From a phone or another computer, add <code>https://desktop.magicscraper.app/mcp</code> yourself, type the code the app shows under <strong>Use pairing code</strong>,
@@ -193,7 +193,7 @@ detail pages on other sites than the one allowed are not opened.</li>
 <li>&quot;The page I have open&quot; means the table on the Scrape page: the app has no browser tab of its own.</li>
 <li>The PC has to be on with MagicScraper running (the tray is enough). A closed app can&#39;t be opened by a chat.</li>
 </ul>
-<h2 id="ai-assistants-mcp">AI assistants (MCP) <a class="anchor" href="#ai-assistants-mcp" aria-label="Link to this part">#</a></h2>
+<h2 id="ai-assistants-mcp">AI assistants (MCP)</h2>
 <p>With the local API on, assistants that can connect to an MCP server at an address with a key use
 MagicScraper at <code>http://127.0.0.1:8787/mcp</code>, with the header <code>Authorization: Bearer &lt;key&gt;</code>.
 <strong>Settings → Integrations → AI apps on this PC</strong> finds Claude Code, Cursor, Copilot, Devin (Windsurf),
@@ -203,7 +203,7 @@ and keeps the file as it was beside it (<code>….before-magicscraper</code>). F
 <table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><code>scrape_url</code></td><td>Reads a list from a page or PDF; <code>pages</code> follows it on, <code>read_each</code> opens each row&#39;s page</td></tr><tr><td><code>list_lists</code></td><td>Shows the lists on a page, to choose one</td></tr><tr><td><code>current_results</code></td><td>The rows on the Scrape page</td></tr><tr><td><code>scrape_category_tree</code></td><td>Reads a small category tree and answers with the listings</td></tr><tr><td><code>start_category_tree</code>, <code>category_tree_status</code>, <code>category_tree_results</code>, <code>stop_category_tree</code></td><td>The same for a big one, in the background; it can be carried on</td></tr><tr><td><code>create_schedule</code>, <code>list_schedules</code>, <code>schedule_results</code>, <code>delete_schedule</code></td><td>Monitors set up by an assistant. Monitors you made can&#39;t be deleted from here</td></tr><tr><td><code>magic_scraper_status</code></td><td>Version, license and whether reading pages is allowed</td></tr></tbody></table>
 <p>Runs started this way never use saved logins. The claude.ai and ChatGPT websites connect only to
 servers with a sign-in page, which this one doesn&#39;t have.</p>
-<h2 id="from-the-internet-linux-0-2-1-only">From the internet: Linux 0.2.1 only <a class="anchor" href="#from-the-internet-linux-0-2-1-only" aria-label="Link to this part">#</a></h2>
+<h2 id="from-the-internet-linux-0-2-1-only">From the internet: Linux 0.2.1 only</h2>
 <p>The Linux edition 0.2.1 can also publish its API through a Cloudflare Tunnel (<strong>Integrations, Remote access</strong>): a quick tunnel, whose address changes every time, or your own tunnel with its token and hostname. Anyone who has the public address and the API key can run scrapes on that computer. Version 0.3.0 has no tunnel; Claude and ChatGPT chats connect through <a href="#claude-and-chatgpt-chats">the relay</a> instead.</p>
 
   </main>

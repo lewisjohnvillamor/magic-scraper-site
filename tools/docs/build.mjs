@@ -40,7 +40,7 @@ for (const [name, label] of PAGES) {
     const html = this.parser.parseInline(tokens);
     let id = slug(html); seen[id] = (seen[id] || 0) + 1; if (seen[id] > 1) id += '-' + seen[id];
     if (depth <= 3) toc.push({ depth, id, html: html.replace(/<\/?a[^>]*>/g, '') });
-    return `<h${depth} id="${id}">${html} <a class="anchor" href="#${id}" aria-label="Link to this part">#</a></h${depth}>\n`;
+    return `<h${depth} id="${id}">${html}</h${depth}>\n`;
   };
   r.link = function ({ href, tokens }) {
     const out = /^https?:/.test(href) && !href.startsWith('https://magicscraper.app');
