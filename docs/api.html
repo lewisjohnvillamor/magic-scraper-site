@@ -4,24 +4,28 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Magic Scraper Desktop API and webhooks</title>
-<meta name="description" content="Reference for Magic Scraper Desktop\'s webhooks, local API and remote access: events, signatures, endpoints and examples." />
+<meta name="description" content="Reference for Magic Scraper Desktop's webhooks and local API: events, signatures, endpoints, examples, and AI assistants over MCP." />
 <link rel="canonical" href="https://magicscraper.app/docs/api" />
 <link rel="icon" href="/assets/icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-var.woff2" crossorigin />
 <link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/docs/docs.css" />
 <script>document.documentElement.classList.add('js');</script>
-<meta property="og:type" content="website" />
+<meta property="og:type" content="article" />
 <meta property="og:url" content="https://magicscraper.app/docs/api" />
 <meta property="og:title" content="Magic Scraper Desktop API and webhooks" />
-<meta property="og:description" content="Webhooks, local API and remote access for Magic Scraper Desktop." />
+<meta property="og:description" content="Reference for Magic Scraper Desktop's webhooks and local API: events, signatures, endpoints, examples, and AI assistants over MCP." />
 <meta property="og:image" content="https://magicscraper.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Magic Scraper Desktop API and webhooks","description":"Reference for Magic Scraper Desktop's webhooks and local API: events, signatures, endpoints, examples, and AI assistants over MCP.","url":"https://magicscraper.app/docs/api","isPartOf":{"@type":"WebSite","name":"Magic Scraper","url":"https://magicscraper.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Magic Scraper","item":"https://magicscraper.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://magicscraper.app/docs/"},{"@type":"ListItem","position":3,"name":"API and webhooks","item":"https://magicscraper.app/docs/api"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- Made by tools/docs/build.mjs from tools/docs/api.md: edit that. -->
 <header class="wrap">
   <div class="masthead">
     <a class="logo" href="/">
@@ -37,6 +41,7 @@
             aria-expanded="false" aria-controls="site-nav"><span class="bars"></span></button>
     <nav id="site-nav">
       <a href="/guides">Guides</a>
+      <a href="/docs/">Docs</a>
       <a href="/desktop">Desktop</a>
       <a href="/#price">Pricing</a>
       <a href="/demo/">Sandbox</a>
@@ -46,23 +51,39 @@
   </div>
 </header>
 
-<main id="main" class="wrap narrow doc">
-  <h1>Magic Scraper Desktop: API and webhooks</h1>
-  <p class="sub">For <a href="/desktop">Magic Scraper Desktop</a> on Windows and Linux &middot; set it up on the app's Integrations page</p>
-  <p>MagicScraper can send results to other apps (<b>webhooks</b>) and let other apps run it (<b>local API</b>). The local API can also be reached from the internet through a <b>Cloudflare Tunnel</b>. Set all three up on the <b>Integrations</b> page.</p>
-  <p>The API and the tunnel work while MagicScraper is running. To keep them up with the window closed, turn on <b>Settings → Run in the background</b>: MagicScraper then keeps running in the tray, and can start with Windows. Webhooks are sent by every run, including scheduled monitor runs, which happen in the background even when MagicScraper is not running.</p>
-  <h2 id="webhooks">Webhooks</h2>
-  <p>When an event happens, MagicScraper sends an HTTP <code>POST</code> with a JSON body to each webhook that wants it.</p>
-  <table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><code>run.finished</code></td><td>A run from the Scrape page, or one started through the API, finished</td></tr><tr><td><code>monitor.changed</code></td><td>A monitor run found added, removed or changed rows (not sent for the first run, which sets the baseline)</td></tr><tr><td><code>monitor.failed</code></td><td>A monitor run failed, for example because a login expired</td></tr><tr><td><code>monitor.run</code></td><td>Every monitor run, changes or not</td></tr></tbody></table>
-  <h3 id="headers">Headers</h3>
-  <table><thead><tr><th>Header</th><th>Value</th></tr></thead><tbody><tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr><tr><td><code>X-MagicScraper-Event</code></td><td>the event name</td></tr><tr><td><code>X-MagicScraper-Delivery</code></td><td>the event id (<code>evt_…</code>), the same on every retry</td></tr><tr><td><code>X-MagicScraper-Signature</code></td><td><code>t=&lt;unix time&gt;,v1=&lt;signature&gt;</code> (see below)</td></tr></tbody></table>
-  <p>A delivery succeeds when the receiver answers with a 2xx status. Failures are retried after 5 and 30 seconds. 4xx answers other than 408 and 429 are not retried. The last 200 deliveries are listed on the Integrations page.</p>
-  <h3 id="run-finished"><code>run.finished</code></h3>
-  <pre tabindex="0"><code>{
+<div class="wrap docs">
+  <aside>
+    <nav class="docs-pages" aria-label="Documentation"><a href="/docs/">Overview</a><a href="/docs/extension">Browser extension</a><a href="/docs/desktop">Desktop app</a><b aria-current="page">Desktop API</b></nav>
+    <details class="toc" open>
+      <summary>On this page</summary>
+      <input type="search" class="toc-find" placeholder="Find a topic" aria-label="Find a topic on this page" hidden />
+      <nav aria-label="On this page"><ul><li><a href="#webhooks">Webhooks</a><ul><li><a href="#headers">Headers</a></li><li><a href="#run-finished"><code>run.finished</code></a></li><li><a href="#only-the-rows">Only the rows</a></li><li><a href="#monitor-changed-monitor-failed-monitor-run"><code>monitor.changed</code>, <code>monitor.failed</code>, <code>monitor.run</code></a></li><li><a href="#checking-the-signature">Checking the signature</a></li></ul></li><li><a href="#local-api">Local API</a><ul><li><a href="#get-v1-status"><code>GET /v1/status</code></a></li><li><a href="#post-v1-scrape"><code>POST /v1/scrape</code></a></li><li><a href="#get-v1-runs-id"><code>GET /v1/runs/{id}</code></a></li><li><a href="#get-v1-monitors"><code>GET /v1/monitors</code></a></li><li><a href="#post-v1-monitors-id-run"><code>POST /v1/monitors/{id}/run</code></a></li><li><a href="#get-v1-monitors-id-runs-latest"><code>GET /v1/monitors/{id}/runs/latest</code></a></li></ul></li><li><a href="#claude-and-chatgpt-chats">Claude and ChatGPT chats</a></li><li><a href="#ai-assistants-mcp">AI assistants (MCP)</a></li><li><a href="#from-the-internet-linux-0-2-1-only">From the internet: Linux 0.2.1 only</a></li></ul></nav>
+      <p class="toc-none" hidden>Nothing with those words.</p>
+    </details>
+  </aside>
+  <main id="main" class="doc">
+<h1>API and webhooks</h1>
+<p class="sub">For <a href="/docs/desktop">Magic Scraper Desktop</a> 0.3.0. Set it up in the app under Settings, Integrations. The browser extension has <a href="/docs/extension#webhooks">webhooks of its own</a>.</p>
+<p>MagicScraper can send results to other apps (<strong>webhooks</strong>) and let other apps run it (<strong>local API</strong>).
+Set both up under <strong>Settings → Integrations</strong>.</p>
+<p>The API works while MagicScraper is running. To keep it up with the window closed,
+turn on <strong>Settings → General → Keep running in tray</strong>: MagicScraper then keeps running in the tray, and can
+start with Windows. Webhooks are sent by every run, including scheduled monitor runs, which happen
+in the background even when MagicScraper is not running.</p>
+<h2 id="webhooks">Webhooks <a class="anchor" href="#webhooks" aria-label="Link to this part">#</a></h2>
+<p>When an event happens, MagicScraper sends an HTTP <code>POST</code> with a JSON body to each webhook that wants it.</p>
+<table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><code>run.finished</code></td><td>A run from the Scrape page, or one started through the API, finished</td></tr><tr><td><code>monitor.changed</code></td><td>A monitor run found added, removed or changed rows (not sent for the first run, which sets the baseline)</td></tr><tr><td><code>monitor.failed</code></td><td>A monitor run failed, for example because a login expired</td></tr><tr><td><code>monitor.run</code></td><td>Every monitor run, changes or not</td></tr></tbody></table>
+<h3 id="headers">Headers <a class="anchor" href="#headers" aria-label="Link to this part">#</a></h3>
+<table><thead><tr><th>Header</th><th>Value</th></tr></thead><tbody><tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr><tr><td><code>X-MagicScraper-Event</code></td><td>the event name</td></tr><tr><td><code>X-MagicScraper-Delivery</code></td><td>the event id (<code>evt_…</code>), the same on every retry</td></tr><tr><td><code>X-MagicScraper-Signature</code></td><td><code>t=&lt;unix time&gt;,v1=&lt;signature&gt;</code> (see below)</td></tr></tbody></table>
+<p>A delivery succeeds when the receiver answers with a 2xx status. Failures are retried after 5 and 30
+seconds. 4xx answers other than 408 and 429 are not retried. The last 200 deliveries are listed
+under Settings → Integrations → Webhooks.</p>
+<h3 id="run-finished"><code>run.finished</code> <a class="anchor" href="#run-finished" aria-label="Link to this part">#</a></h3>
+<div class="code"><pre tabindex="0" data-lang="json"><code>{
   &quot;id&quot;: &quot;evt_3f9c1a0b7e2d4c6a8b1e0f2d&quot;,
   &quot;event&quot;: &quot;run.finished&quot;,
   &quot;created_at&quot;: &quot;2026-10-11T08:30:00.123+00:00&quot;,
-  &quot;app&quot;: { &quot;name&quot;: &quot;MagicScraper&quot;, &quot;version&quot;: &quot;0.1.0&quot; },
+  &quot;app&quot;: { &quot;name&quot;: &quot;MagicScraper&quot;, &quot;version&quot;: &quot;0.3.0&quot; },
   &quot;run&quot;: {
     &quot;id&quot;: &quot;run_1a2b3c4d5e6f7a8b&quot;,
     &quot;source&quot;: &quot;app&quot;,
@@ -74,14 +95,20 @@
   &quot;columns&quot;: [&quot;Name&quot;, &quot;Link&quot;, &quot;Price&quot;],
   &quot;rows&quot;: [{ &quot;Name&quot;: &quot;Cast Iron Mug Set&quot;, &quot;Link&quot;: &quot;https://…/item1.html&quot;, &quot;Price&quot;: &quot;$239.00&quot; }],
   &quot;rows_truncated&quot;: false
-}</code></pre>
-  <p><code>source</code> is <code>app</code> (the Scrape page), <code>api</code> or <code>test</code> (the <b>Send a test</b> button). At most 10,000 rows are sent. If a run has more, <code>rows_truncated</code> is <code>true</code>; use the API or an export to get the rest.</p>
-  <h3 id="monitor-changed-monitor-failed-monitor-run"><code>monitor.changed</code>, <code>monitor.failed</code>, <code>monitor.run</code></h3>
-  <pre tabindex="0"><code>{
+}</code></pre></div>
+<p><code>source</code> is <code>app</code> (the Scrape page), <code>api</code> or <code>test</code> (the <strong>Send a test</strong> button). At most 10,000
+rows are sent. If a run has more, <code>rows_truncated</code> is <code>true</code>; use the API or an export to get the rest.</p>
+<h3 id="only-the-rows">Only the rows <a class="anchor" href="#only-the-rows" aria-label="Link to this part">#</a></h3>
+<p>With <strong>Send only the rows, as a list</strong> on, the body is just the rows, <code>[{ &quot;Name&quot;: &quot;…&quot;, &quot;Price&quot;: &quot;…&quot; }, …]</code>,
+which Zapier, Make and n8n take as one item per row. Up to 1,000 rows go in each request; more rows
+come in more requests. The headers and the signature are the same. <strong>Export → Send to <webhook></strong>
+sends the rows on the Scrape page at any time.</p>
+<h3 id="monitor-changed-monitor-failed-monitor-run"><code>monitor.changed</code>, <code>monitor.failed</code>, <code>monitor.run</code> <a class="anchor" href="#monitor-changed-monitor-failed-monitor-run" aria-label="Link to this part">#</a></h3>
+<div class="code"><pre tabindex="0" data-lang="json"><code>{
   &quot;id&quot;: &quot;evt_…&quot;,
   &quot;event&quot;: &quot;monitor.changed&quot;,
   &quot;created_at&quot;: &quot;…&quot;,
-  &quot;app&quot;: { &quot;name&quot;: &quot;MagicScraper&quot;, &quot;version&quot;: &quot;0.1.0&quot; },
+  &quot;app&quot;: { &quot;name&quot;: &quot;MagicScraper&quot;, &quot;version&quot;: &quot;0.3.0&quot; },
   &quot;monitor&quot;: { &quot;id&quot;: &quot;m1760171400000&quot;, &quot;name&quot;: &quot;Competitor prices&quot;, &quot;start_urls&quot;: [&quot;https://…&quot;] },
   &quot;run&quot;: { &quot;id&quot;: &quot;…&quot;, &quot;started_at&quot;: 1760171400, &quot;finished_at&quot;: 1760171431, &quot;ok&quot;: true, &quot;message&quot;: &quot;&quot;,
            &quot;rows&quot;: 54, &quot;added&quot;: 1, &quot;removed&quot;: 0, &quot;changed&quot;: 2, &quot;baseline&quot;: false },
@@ -93,61 +120,100 @@
                   &quot;fields&quot;: [&quot;Price&quot;] }],
     &quot;unchanged&quot;: 51
   }
-}</code></pre>
-  <p>Tick <b>Include every row in monitor events</b> to also receive <code>columns</code>, <code>rows</code> and <code>rows_truncated</code>.</p>
-  <h3 id="checking-the-signature">Checking the signature</h3>
-  <p>Each webhook has a signing secret (<code>whsec_…</code>). The signature is the hex HMAC-SHA256 of <code>&lt;t&gt;.&lt;raw request body&gt;</code> with that secret. Compare it with <code>v1</code>, and reject old timestamps to stop replays.</p>
-  <pre tabindex="0"><code>import hashlib, hmac, time
+}</code></pre></div>
+<p>Tick <strong>Include every row in monitor events</strong> to also receive <code>columns</code>, <code>rows</code> and <code>rows_truncated</code>.</p>
+<h3 id="checking-the-signature">Checking the signature <a class="anchor" href="#checking-the-signature" aria-label="Link to this part">#</a></h3>
+<p>Each webhook has a signing secret (<code>whsec_…</code>). The signature is the hex HMAC-SHA256 of
+<code>&lt;t&gt;.&lt;raw request body&gt;</code> with that secret. Compare it with <code>v1</code>, and reject old timestamps to stop
+replays.</p>
+<div class="code"><pre tabindex="0" data-lang="python"><code>import hashlib, hmac, time
 
 def verify(secret: str, header: str, body: bytes, tolerance=300) -&gt; bool:
     parts = dict(p.split(&quot;=&quot;, 1) for p in header.split(&quot;,&quot;))
     if abs(time.time() - int(parts[&quot;t&quot;])) &gt; tolerance:
         return False
-    expected = hmac.new(secret.encode(), f&quot;{parts[&#x27;t&#x27;]}.&quot;.encode() + body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, parts[&quot;v1&quot;])</code></pre>
-  <pre tabindex="0"><code>import crypto from &quot;node:crypto&quot;;
+    expected = hmac.new(secret.encode(), f&quot;{parts['t']}.&quot;.encode() + body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, parts[&quot;v1&quot;])</code></pre></div>
+<div class="code"><pre tabindex="0" data-lang="js"><code>import crypto from &quot;node:crypto&quot;;
 
 function verify(secret, header, rawBody, tolerance = 300) {
   const parts = Object.fromEntries(header.split(&quot;,&quot;).map((p) =&gt; p.split(&quot;=&quot;)));
   if (Math.abs(Date.now() / 1000 - Number(parts.t)) &gt; tolerance) return false;
   const expected = crypto.createHmac(&quot;sha256&quot;, secret).update(`${parts.t}.`).update(rawBody).digest(&quot;hex&quot;);
   return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));
-}</code></pre>
-  <h2 id="local-api">Local API</h2>
-  <ul><li>Base address: <code>http://127.0.0.1:8787</code>. The port is set on the Integrations page. The API only listens on this PC; use the tunnel to reach it from elsewhere.</li><li>Authentication: send the API key (<code>msk_…</code>) with every request, as <code>Authorization: Bearer &lt;key&gt;</code> or <code>X-API-Key: &lt;key&gt;</code>. Without a valid key the API answers <code>401</code>.</li><li>Answers are JSON. Errors look like <code>{"error": "…"}</code>.</li><li>Unlicensed copies stop each run at the trial row limit, as in the app.</li></ul>
-  <h3 id="get-v1-status"><code>GET /v1/status</code></h3>
-  <pre tabindex="0"><code>{ &quot;version&quot;: &quot;0.1.0&quot;, &quot;licensed&quot;: true, &quot;row_limit&quot;: null, &quot;scrape_enabled&quot;: true, &quot;running_scrapes&quot;: 0 }</code></pre>
-  <h3 id="post-v1-scrape"><code>POST /v1/scrape</code></h3>
-  <p>Scrapes one or more pages and answers with the rows.</p>
-  <pre tabindex="0"><code>curl -X POST http://127.0.0.1:8787/v1/scrape \
+}</code></pre></div>
+<h2 id="local-api">Local API <a class="anchor" href="#local-api" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>Base address: <code>http://127.0.0.1:8787</code>. The port is set under Settings → Integrations. The API only
+listens on this PC.</li>
+<li>Authentication: send the API key (<code>msk_…</code>) with every request, as <code>Authorization: Bearer &lt;key&gt;</code>
+or <code>X-API-Key: &lt;key&gt;</code>. Without a valid key the API answers <code>401</code>.</li>
+<li>Answers are JSON. Errors look like <code>{&quot;error&quot;: &quot;…&quot;}</code>.</li>
+<li>Unlicensed copies stop each run at the trial row limit, as in the app.</li>
+</ul>
+<h3 id="get-v1-status"><code>GET /v1/status</code> <a class="anchor" href="#get-v1-status" aria-label="Link to this part">#</a></h3>
+<div class="code"><pre tabindex="0" data-lang="json"><code>{ &quot;version&quot;: &quot;0.3.0&quot;, &quot;licensed&quot;: true, &quot;row_limit&quot;: null, &quot;scrape_enabled&quot;: true, &quot;running_scrapes&quot;: 0 }</code></pre></div>
+<h3 id="post-v1-scrape"><code>POST /v1/scrape</code> <a class="anchor" href="#post-v1-scrape" aria-label="Link to this part">#</a></h3>
+<p>Scrapes one or more pages and answers with the rows.</p>
+<div class="code"><pre tabindex="0" data-lang="bash"><code>curl -X POST http://127.0.0.1:8787/v1/scrape \
   -H &quot;Authorization: Bearer msk_…&quot; -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;url&quot;: &quot;https://magicscraper.app/demo/catalogue.html&quot;, &quot;max_items&quot;: 100}&#x27;</code></pre>
-  <p>Body fields:</p>
-  <table><thead><tr><th>Field</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td><code>url</code> or <code>urls</code></td><td>required</td><td>The start page(s)</td></tr><tr><td><code>mode</code></td><td><code>"auto"</code></td><td><code>"auto"</code> finds the data by itself, as in the app's Automatic mode. <code>"selectors"</code> uses <code>fields</code>, <code>item_selector</code> and <code>follow_selector</code>, as in Custom selectors mode</td></tr><tr><td><code>auto</code></td><td></td><td>Automatic-mode options: <code>paging</code> (<code>"auto"</code>, <code>"next"</code>, <code>"scroll"</code> or <code>"none"</code>), <code>candidate</code>, <code>keep</code>, <code>rename</code>, <code>drill</code> (<code>{"enabled": true, "max_rows": 20}</code>), <code>min_delay</code>, <code>max_delay</code></td></tr><tr><td><code>max_pages</code>, <code>max_items</code></td><td>10, no limit</td><td></td></tr><tr><td><code>use_proxy</code></td><td><code>true</code></td><td>Use the proxies from Settings (when they're turned on)</td></tr><tr><td><code>magic</code></td><td></td><td>Magic Tags, if Magic AI is installed: <code>{"tags": [{"name": "Category", "question": "What kind of product is this?", "labels": [{"name": "Kitchen", "hint": "cookware, mugs"}, {"name": "Furniture", "hint": "tables, chairs"}], "show_confidence": true, "columns": ["Name"]}], "min_confidence": 0}</code> adds a <code>Category</code> column (and <code>Category (confidence)</code>, 0-100) to every row. <code>columns</code> (optional) limits what the AI reads for that tag, which makes it more accurate. See MAGIC_AI.md</td></tr><tr><td><code>wait</code></td><td><code>true</code></td><td><code>false</code> answers <code>202</code> at once with the run id; get the result from <code>GET /v1/runs/{id}</code></td></tr><tr><td><code>timeout</code></td><td>300</td><td>Seconds to wait (up to 1800). If the run takes longer, the answer is <code>202</code> with <code>"status": "running"</code></td></tr><tr><td><code>format</code></td><td><code>"json"</code></td><td><code>"csv"</code> answers with a CSV file</td></tr></tbody></table>
-  <p>Any other job setting from a job file saved in the app can be given too. API runs never use saved logins. Answer:</p>
-  <pre tabindex="0"><code>{ &quot;id&quot;: &quot;run_…&quot;, &quot;status&quot;: &quot;done&quot;, &quot;start_urls&quot;: [&quot;…&quot;], &quot;started_at&quot;: 1760171400, &quot;finished_at&quot;: 1760171409,
-  &quot;error&quot;: &quot;&quot;, &quot;row_count&quot;: 54, &quot;columns&quot;: [&quot;Name&quot;, &quot;Link&quot;, &quot;Price&quot;], &quot;rows&quot;: [ … ] }</code></pre>
-  <p><code>status</code> is <code>running</code>, <code>done</code> or <code>failed</code>. Two scrapes can run at once; a third gets <code>429</code>. The <b>Allow scraping any web address</b> switch turns this endpoint off (<code>403</code>).</p>
-  <h3 id="get-v1-runs-id"><code>GET /v1/runs/{id}</code></h3>
-  <p>The status and rows of a run started with <code>POST /v1/scrape</code> (<code>?format=csv</code> for CSV). Answers <code>202</code> while it is running. The last 20 runs are kept until the app closes.</p>
-  <h3 id="get-v1-monitors"><code>GET /v1/monitors</code></h3>
-  <p>The saved monitors with their latest run.</p>
-  <h3 id="post-v1-monitors-id-run"><code>POST /v1/monitors/{id}/run</code></h3>
-  <p>Runs a monitor now, with its own settings (including its saved login). It waits for the run (pass <code>?wait=false</code> to not wait, <code>?timeout=</code> in seconds) and answers like <code>/runs/latest</code> below. The run also sends the monitor webhooks.</p>
-  <h3 id="get-v1-monitors-id-runs-latest"><code>GET /v1/monitors/{id}/runs/latest</code></h3>
-  <pre tabindex="0"><code>{ &quot;run&quot;: { …summary… }, &quot;changes&quot;: { &quot;added&quot;: [], &quot;removed&quot;: [], &quot;changed&quot;: [], &quot;unchanged&quot;: 54 },
-  &quot;columns&quot;: [ … ], &quot;rows&quot;: [ … ] }</code></pre>
-  <p><code>?rows=false</code> leaves out <code>rows</code>. <code>?format=csv</code> answers with the rows as CSV.</p>
-  <h2 id="remote-access-cloudflare-tunnel">Remote access (Cloudflare Tunnel)</h2>
-  <p>The tunnel connects the local API to Cloudflare's network, so it can be reached at a public https address without opening ports on the router. The app runs Cloudflare's <code>cloudflared</code>, which is shipped in the <code>tools</code> folder.</p>
-  <ul><li><b>Quick tunnel</b>: no account needed. The address (<code>https://&lt;words&gt;.trycloudflare.com</code>) changes every time the tunnel starts. Cloudflare provides quick tunnels for testing, with no uptime guarantee.</li><li><b>My Cloudflare tunnel</b>: a permanent address on your own domain.</li><li>In the Cloudflare dashboard, go to Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared.</li><li>Copy the token.</li><li>Add a public hostname (e.g. <code>scraper.example.com</code>) with service <code>http://localhost:8787</code>.</li><li>Paste the token and hostname into MagicScraper.</li></ul>
-  <p>You can add Cloudflare Access in front for extra sign-in protection.</p>
-  <p>Anyone who has the public address <b>and</b> the API key can run scrapes on the PC. Keep the key secret and make a new one if it leaks.</p>
+  -d '{&quot;url&quot;: &quot;https://magicscraper.app/demo/catalogue.html&quot;, &quot;max_items&quot;: 100}'</code></pre></div>
+<p>Body fields:</p>
+<table class="many"><thead><tr><th>Field</th><th>Default</th><td></td></tr></thead><tbody><tr><td><code>url</code> or <code>urls</code></td><td>required</td><td>The start page(s)</td></tr><tr><td><code>mode</code></td><td><code>&quot;auto&quot;</code></td><td><code>&quot;auto&quot;</code> finds the data by itself, as in the app&#39;s Automatic mode. <code>&quot;selectors&quot;</code> uses <code>fields</code>, <code>item_selector</code> and <code>follow_selector</code>, as in Custom selectors mode</td></tr><tr><td><code>auto</code></td><td></td><td>Automatic-mode options: <code>paging</code> (<code>&quot;auto&quot;</code>, <code>&quot;next&quot;</code>, <code>&quot;scroll&quot;</code> or <code>&quot;none&quot;</code>), <code>candidate</code> (which list on the page, from 0; left out: the best one), <code>keep</code>, <code>rename</code>, <code>min_delay</code>, <code>max_delay</code>, and the ones below</td></tr><tr><td><code>auto.source</code></td><td><code>&quot;list&quot;</code></td><td>Where rows come from: <code>&quot;list&quot;</code> (the list found on the page), <code>&quot;links&quot;</code> (the page&#39;s links, grouped; <code>candidate</code> picks the group) or <code>&quot;pasted&quot;</code> (each start page is a row), or <code>&quot;tree&quot;</code> (every listing under a page of categories)</td></tr><tr><td><code>auto.tree</code></td><td></td><td>With <code>&quot;source&quot;: &quot;tree&quot;</code>: <code>{&quot;map_only&quot;: false, &quot;max_pages&quot;: 0}</code>. <code>map_only</code> lists the categories instead of the listings; <code>max_pages</code> is the most pages to open (0 = 5,000)</td></tr><tr><td><code>auto.next_override</code></td><td></td><td>The Next button, set by hand: <code>&quot;css:a.next&quot;</code> or <code>&quot;text:Next page&quot;</code></td></tr><tr><td><code>auto.drill</code></td><td></td><td>Open each row&#39;s own page and add what it shows: <code>{&quot;enabled&quot;: true, &quot;max_rows&quot;: 20, &quot;start_at&quot;: 1, &quot;fan&quot;: false, &quot;area_sel&quot;: &quot;&quot;, &quot;levels&quot;: []}</code>. <code>fan</code> reads every row a row&#39;s page lists (one row each); <code>area_sel</code> limits reading to one part of the page; each of <code>levels</code> (<code>{&quot;text&quot;: &quot;About the maker&quot;}</code> or <code>{&quot;sel&quot;: &quot;a.more&quot;}</code>) opens one more page from the one before. Instead of those three, <code>path</code> follows several links per page: <code>{&quot;links&quot;: [{&quot;name&quot;: &quot;Seller&quot;, &quot;sel&quot;: &quot;a.seller&quot;}, {&quot;name&quot;: &quot;Reviews&quot;, &quot;text&quot;: &quot;Reviews&quot;, &quot;list&quot;: true, &quot;links&quot;: [{&quot;name&quot;: &quot;Reviewer&quot;, &quot;column&quot;: &quot;Profile Link&quot;}]}]}</code>; <code>&quot;keep_parents&quot;: false</code> leaves the row&#39;s own columns out of the rows a list gives; <code>&quot;at_once&quot;: 3</code> loads up to that many rows&#39; pages at the same time (at most 5; left out = one after another), and goes back to one when the site shows a check or asks for fewer</td></tr><tr><td><code>auto.settle</code></td><td></td><td>When a page counts as loaded: <code>{&quot;quiet_s&quot;: 0.5, &quot;timeout_s&quot;: 15, &quot;extra_s&quot;: 0, &quot;wait_for&quot;: &quot;&quot;}</code> (<code>wait_for</code> is a CSS selector that must be on the page first)</td></tr><tr><td><code>auto.capture</code></td><td></td><td>Screenshots: <code>{&quot;list_pages&quot;: false, &quot;items&quot;: true, &quot;mode&quot;: &quot;full&quot;}</code>. <code>mode</code> is <code>&quot;full&quot;</code>, <code>&quot;visible&quot;</code>, <code>&quot;video&quot;</code> or <code>&quot;images&quot;</code>. Files go to <code>Pictures/MagicScraper/&lt;site&gt; &lt;date time&gt;</code> and each row gets a <code>Screenshot</code> column</td></tr><tr><td><code>max_pages</code>, <code>max_items</code></td><td>10, no limit</td><td></td></tr><tr><td><code>use_proxy</code></td><td><code>true</code></td><td>Use the proxies from Settings (when they&#39;re turned on)</td></tr><tr><td><code>magic</code></td><td></td><td>Magic Tags, if Magic AI is installed: <code>{&quot;tags&quot;: [{&quot;name&quot;: &quot;Category&quot;, &quot;question&quot;: &quot;What kind of product is this?&quot;, &quot;labels&quot;: [{&quot;name&quot;: &quot;Kitchen&quot;, &quot;hint&quot;: &quot;cookware, mugs&quot;}, {&quot;name&quot;: &quot;Furniture&quot;, &quot;hint&quot;: &quot;tables, chairs&quot;}], &quot;show_confidence&quot;: true, &quot;columns&quot;: [&quot;Name&quot;]}], &quot;min_confidence&quot;: 0}</code> adds a <code>Category</code> column (and <code>Category (confidence)</code>, 0-100) to every row. <code>columns</code> (optional) limits what the AI reads for that tag, which makes it more accurate. See <a href="/docs/desktop#magic-ai">Magic AI</a></td></tr><tr><td><code>wait</code></td><td><code>true</code></td><td><code>false</code> answers <code>202</code> at once with the run id; get the result from <code>GET /v1/runs/{id}</code></td></tr><tr><td><code>timeout</code></td><td>300</td><td>Seconds to wait (up to 1800). If the run takes longer, the answer is <code>202</code> with <code>&quot;status&quot;: &quot;running&quot;</code></td></tr><tr><td><code>format</code></td><td><code>&quot;json&quot;</code></td><td><code>&quot;csv&quot;</code> answers with a CSV file, <code>&quot;markdown&quot;</code> with a Markdown table</td></tr></tbody></table>
+<p>Any other job setting from a job file saved in the app can be given too. API runs never use saved
+logins. Answer:</p>
+<div class="code"><pre tabindex="0" data-lang="json"><code>{ &quot;id&quot;: &quot;run_…&quot;, &quot;status&quot;: &quot;done&quot;, &quot;start_urls&quot;: [&quot;…&quot;], &quot;started_at&quot;: 1760171400, &quot;finished_at&quot;: 1760171409,
+  &quot;error&quot;: &quot;&quot;, &quot;row_count&quot;: 54, &quot;columns&quot;: [&quot;Name&quot;, &quot;Link&quot;, &quot;Price&quot;], &quot;rows&quot;: [ … ] }</code></pre></div>
+<p><code>status</code> is <code>running</code>, <code>done</code> or <code>failed</code>. Two scrapes can run at once; a third gets <code>429</code>. The
+<strong>Allow scraping any web address</strong> switch turns this endpoint off (<code>403</code>).</p>
+<h3 id="get-v1-runs-id"><code>GET /v1/runs/{id}</code> <a class="anchor" href="#get-v1-runs-id" aria-label="Link to this part">#</a></h3>
+<p>The status and rows of a run started with <code>POST /v1/scrape</code> (<code>?format=csv</code> or <code>?format=markdown</code> for those). Answers <code>202</code>
+while it is running. The last 20 runs are kept until the app closes.</p>
+<h3 id="get-v1-monitors"><code>GET /v1/monitors</code> <a class="anchor" href="#get-v1-monitors" aria-label="Link to this part">#</a></h3>
+<p>The saved monitors with their latest run.</p>
+<h3 id="post-v1-monitors-id-run"><code>POST /v1/monitors/{id}/run</code> <a class="anchor" href="#post-v1-monitors-id-run" aria-label="Link to this part">#</a></h3>
+<p>Runs a monitor now, with its own settings (including its saved login). It waits for the run (pass
+<code>?wait=false</code> to not wait, <code>?timeout=</code> in seconds) and answers like <code>/runs/latest</code> below. The run
+also sends the monitor webhooks.</p>
+<h3 id="get-v1-monitors-id-runs-latest"><code>GET /v1/monitors/{id}/runs/latest</code> <a class="anchor" href="#get-v1-monitors-id-runs-latest" aria-label="Link to this part">#</a></h3>
+<div class="code"><pre tabindex="0" data-lang="json"><code>{ &quot;run&quot;: { …summary… }, &quot;changes&quot;: { &quot;added&quot;: [], &quot;removed&quot;: [], &quot;changed&quot;: [], &quot;unchanged&quot;: 54 },
+  &quot;columns&quot;: [ … ], &quot;rows&quot;: [ … ] }</code></pre></div>
+<p><code>?rows=false</code> leaves out <code>rows</code>. <code>?format=csv</code> answers with the rows as CSV.</p>
+<h2 id="claude-and-chatgpt-chats">Claude and ChatGPT chats <a class="anchor" href="#claude-and-chatgpt-chats" aria-label="Link to this part">#</a></h2>
+<p><strong>Settings → Integrations → ChatGPT</strong> and <strong>Claude</strong> let a chat website use this app. Press <strong>Connect</strong>: the chat&#39;s own page for adding a connector opens (Claude&#39;s
+is filled in, for ChatGPT the address is copied), and its sign-in page opens this app when you choose Allow.
+From a phone or another computer, add <code>https://desktop.magicscraper.app/mcp</code> yourself, type the code the app shows under <strong>Use pairing code</strong>,
+and choose Allow in the app. The local API doesn&#39;t have to be on.</p>
+<ul>
+<li>The app connects out to the relay; nothing on the PC listens for it. The relay passes requests and rows on and
+doesn&#39;t keep them. It is separate from the browser extension&#39;s relay. A chat can have both connected: the extension
+for the open tab and sites signed in to in the browser, this app for the rest.</li>
+<li>The app asks before a chat reads a new website, always for addresses on the PC or its own network, and
+detail pages on other sites than the one allowed are not opened.</li>
+<li>&quot;The page I have open&quot; means the table on the Scrape page: the app has no browser tab of its own.</li>
+<li>The PC has to be on with MagicScraper running (the tray is enough). A closed app can&#39;t be opened by a chat.</li>
+</ul>
+<h2 id="ai-assistants-mcp">AI assistants (MCP) <a class="anchor" href="#ai-assistants-mcp" aria-label="Link to this part">#</a></h2>
+<p>With the local API on, assistants that can connect to an MCP server at an address with a key use
+MagicScraper at <code>http://127.0.0.1:8787/mcp</code>, with the header <code>Authorization: Bearer &lt;key&gt;</code>.
+<strong>Settings → Integrations → AI apps on this PC</strong> finds Claude Code, Cursor, Copilot, Devin (Windsurf),
+Codex and Gemini CLI and connects each with one click: MagicScraper adds itself to the app&#39;s own settings file
+and keeps the file as it was beside it (<code>….before-magicscraper</code>). For any other app, the same card copies the setup, for example for Claude Code:</p>
+<div class="code"><pre tabindex="0" data-lang="bash"><code>claude mcp add --transport http magic-scraper http://127.0.0.1:8787/mcp --header &quot;Authorization: Bearer msk_…&quot;</code></pre></div>
+<table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><code>scrape_url</code></td><td>Reads a list from a page or PDF; <code>pages</code> follows it on, <code>read_each</code> opens each row&#39;s page</td></tr><tr><td><code>list_lists</code></td><td>Shows the lists on a page, to choose one</td></tr><tr><td><code>current_results</code></td><td>The rows on the Scrape page</td></tr><tr><td><code>scrape_category_tree</code></td><td>Reads a small category tree and answers with the listings</td></tr><tr><td><code>start_category_tree</code>, <code>category_tree_status</code>, <code>category_tree_results</code>, <code>stop_category_tree</code></td><td>The same for a big one, in the background; it can be carried on</td></tr><tr><td><code>create_schedule</code>, <code>list_schedules</code>, <code>schedule_results</code>, <code>delete_schedule</code></td><td>Monitors set up by an assistant. Monitors you made can&#39;t be deleted from here</td></tr><tr><td><code>magic_scraper_status</code></td><td>Version, license and whether reading pages is allowed</td></tr></tbody></table>
+<p>Runs started this way never use saved logins. The claude.ai and ChatGPT websites connect only to
+servers with a sign-in page, which this one doesn&#39;t have.</p>
+<h2 id="from-the-internet-linux-0-2-1-only">From the internet: Linux 0.2.1 only <a class="anchor" href="#from-the-internet-linux-0-2-1-only" aria-label="Link to this part">#</a></h2>
+<p>The Linux edition 0.2.1 can also publish its API through a Cloudflare Tunnel (<strong>Integrations, Remote access</strong>): a quick tunnel, whose address changes every time, or your own tunnel with its token and hostname. Anyone who has the public address and the API key can run scrapes on that computer. Version 0.3.0 has no tunnel; Claude and ChatGPT chats connect through <a href="#claude-and-chatgpt-chats">the relay</a> instead.</p>
 
-  <!-- site-links --><nav class="site-links" aria-label="More from Magic Scraper"><div><p class="sl-h">Get a list</p><ul><li><a href="/lead-generation">Lead lists</a></li><li><a href="/business-directory-scraper">Business directories</a></li><li><a href="/list-of-businesses-in-an-area">Businesses in an area</a></li><li><a href="/chamber-of-commerce-directory-scraper">Chamber of commerce members</a></li><li><a href="/association-member-directory-scraper">Association members</a></li><li><a href="/trade-show-exhibitor-list">Trade show exhibitors</a></li><li><a href="/track-website-price-changes">Track price changes</a></li><li><a href="/scrape-list-of-urls">A list of URLs</a></li><li><a href="/copy-table-from-website-to-excel">A table into Excel</a></li><li><a href="/scrape-website-to-google-sheets">Into Google Sheets</a></li><li><a href="/drill-down">The page behind each row</a></li><li><a href="/scraped-data-webhook-node-php">To your server by webhook</a></li></ul></div><div><p class="sl-h">Site guides</p><ul><li><a href="/site-guides">All site guides</a></li><li><a href="/yellow-pages-scraper">Yellow Pages</a></li><li><a href="/amazon-search-results-scraper">Amazon search</a></li><li><a href="/shopify-store-scraper">Shopify stores</a></li><li><a href="/capterra-scraper">Capterra</a></li><li><a href="/eventbrite-scraper">Eventbrite</a></li><li><a href="/we-work-remotely-scraper">We Work Remotely</a></li><li><a href="/yahoo-finance-scraper">Yahoo Finance</a></li><li><a href="/coinmarketcap-scraper">CoinMarketCap</a></li><li><a href="/wikipedia-table-scraper">Wikipedia tables</a></li><li><a href="/reddit-scraper">Reddit</a></li><li><a href="/hacker-news-scraper">Hacker News</a></li><li><a href="/stack-overflow-scraper">Stack Overflow</a></li><li><a href="/dev-to-scraper">DEV</a></li><li><a href="/hugging-face-scraper">Hugging Face</a></li><li><a href="/pubmed-scraper">PubMed</a></li><li><a href="/arxiv-scraper">arXiv</a></li><li><a href="/steam-scraper">Steam</a></li><li><a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a></li><li><a href="/supported-sites">Sites read by name</a></li></ul></div><div><p class="sl-h">Compare</p><ul><li><a href="/best-free-web-scraper-extensions">Best free scraper extensions</a></li><li><a href="/scraper-challenge">The scraper challenge</a></li><li><a href="/instant-data-scraper-alternative">vs Instant Data Scraper</a></li><li><a href="/data-miner-alternative">vs Data Miner</a></li><li><a href="/webscraper-io-alternative">vs Web Scraper (webscraper.io)</a></li><li><a href="/thunderbit-alternative">vs Thunderbit</a></li><li><a href="/ultimate-web-scraper-alternative">vs Ultimate Web Scraper</a></li><li><a href="/no-code-web-scraper-alternative">vs No Code Web Scraper</a></li><li><a href="/web-scraper-no-subscription">No subscription</a></li><li><a href="/web-scraper-extension-for-edge">For Microsoft Edge</a></li><li><a href="/web-scraper-extension-privacy">Is a scraper extension safe?</a></li></ul></div><div><p class="sl-h">Fix a problem</p><ul><li><a href="/scraper-not-working-on-this-site">It finds nothing</a></li><li><a href="/scraper-only-scrapes-first-page">Only the first page</a></li><li><a href="/scraper-stops-after-a-few-pages">Stops after a few pages</a></li><li><a href="/scraper-missing-data">Missing rows or columns</a></li><li><a href="/scraper-duplicate-rows">Duplicate rows</a></li><li><a href="/scraper-column-names-object-object">Odd column names</a></li><li><a href="/scraper-popup-keeps-closing">The popup keeps closing</a></li><li><a href="/web-scraper-blocked-captcha">Blocked or a captcha</a></li><li><a href="/is-it-legal-to-scrape-a-business-directory">Is it legal?</a></li><li><a href="/support">Support</a></li></ul></div><div><p class="sl-h">Learn</p><ul><li><a href="/how-to-use-magic-scraper">How to use it</a></li><li><a href="/guides">All guides</a></li><li><a href="/demo/">Practice sandbox</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/requests">Feature requests</a></li><li><a href="/scrape-websites-in-other-languages">Sites in other languages</a></li><li><a href="/web-scraper-deutsche-websites">Deutsch</a></li><li><a href="/web-scraper-sites-francais">Français</a></li><li><a href="/web-scraper-sitios-en-espanol">Español</a></li><li><a href="/scraper-japanese-websites">日本語</a></li><li><a href="/desktop">Desktop app</a></li><li><a href="/ai-assistants">Use it from Claude or ChatGPT</a></li><li><span aria-current="page">Desktop API</span></li><li><a href="/magic-snippers">Magic Snippers</a></li><li><a href="/services">Done for you</a></li></ul></div></nav><!-- /site-links -->
-  <footer><a href="/">Magic Scraper</a> <a href="/desktop">Desktop</a> <a href="/guides">Guides</a> <a href="/privacy">Privacy</a> <a href="/support">Support</a></footer>
-</main>
+  </main>
+</div>
 
+<div class="wrap">
+  <!-- site-links --><nav class="site-links" aria-label="More from Magic Scraper"><div><p class="sl-h">Get a list</p><ul><li><a href="/lead-generation">Lead lists</a></li><li><a href="/business-directory-scraper">Business directories</a></li><li><a href="/list-of-businesses-in-an-area">Businesses in an area</a></li><li><a href="/chamber-of-commerce-directory-scraper">Chamber of commerce members</a></li><li><a href="/association-member-directory-scraper">Association members</a></li><li><a href="/trade-show-exhibitor-list">Trade show exhibitors</a></li><li><a href="/track-website-price-changes">Track price changes</a></li><li><a href="/scrape-list-of-urls">A list of URLs</a></li><li><a href="/copy-table-from-website-to-excel">A table into Excel</a></li><li><a href="/scrape-website-to-google-sheets">Into Google Sheets</a></li><li><a href="/drill-down">The page behind each row</a></li><li><a href="/scraped-data-webhook-node-php">To your server by webhook</a></li></ul></div><div><p class="sl-h">Site guides</p><ul><li><a href="/site-guides">All site guides</a></li><li><a href="/yellow-pages-scraper">Yellow Pages</a></li><li><a href="/amazon-search-results-scraper">Amazon search</a></li><li><a href="/shopify-store-scraper">Shopify stores</a></li><li><a href="/capterra-scraper">Capterra</a></li><li><a href="/eventbrite-scraper">Eventbrite</a></li><li><a href="/we-work-remotely-scraper">We Work Remotely</a></li><li><a href="/yahoo-finance-scraper">Yahoo Finance</a></li><li><a href="/coinmarketcap-scraper">CoinMarketCap</a></li><li><a href="/wikipedia-table-scraper">Wikipedia tables</a></li><li><a href="/reddit-scraper">Reddit</a></li><li><a href="/hacker-news-scraper">Hacker News</a></li><li><a href="/stack-overflow-scraper">Stack Overflow</a></li><li><a href="/dev-to-scraper">DEV</a></li><li><a href="/hugging-face-scraper">Hugging Face</a></li><li><a href="/pubmed-scraper">PubMed</a></li><li><a href="/arxiv-scraper">arXiv</a></li><li><a href="/steam-scraper">Steam</a></li><li><a href="/rotten-tomatoes-scraper">Rotten Tomatoes</a></li><li><a href="/supported-sites">Sites read by name</a></li></ul></div><div><p class="sl-h">Compare</p><ul><li><a href="/best-free-web-scraper-extensions">Best free scraper extensions</a></li><li><a href="/scraper-challenge">The scraper challenge</a></li><li><a href="/instant-data-scraper-alternative">vs Instant Data Scraper</a></li><li><a href="/data-miner-alternative">vs Data Miner</a></li><li><a href="/webscraper-io-alternative">vs Web Scraper (webscraper.io)</a></li><li><a href="/thunderbit-alternative">vs Thunderbit</a></li><li><a href="/ultimate-web-scraper-alternative">vs Ultimate Web Scraper</a></li><li><a href="/no-code-web-scraper-alternative">vs No Code Web Scraper</a></li><li><a href="/web-scraper-no-subscription">No subscription</a></li><li><a href="/web-scraper-extension-for-edge">For Microsoft Edge</a></li><li><a href="/web-scraper-extension-privacy">Is a scraper extension safe?</a></li></ul></div><div><p class="sl-h">Fix a problem</p><ul><li><a href="/scraper-not-working-on-this-site">It finds nothing</a></li><li><a href="/scraper-only-scrapes-first-page">Only the first page</a></li><li><a href="/scraper-stops-after-a-few-pages">Stops after a few pages</a></li><li><a href="/scraper-missing-data">Missing rows or columns</a></li><li><a href="/scraper-duplicate-rows">Duplicate rows</a></li><li><a href="/scraper-column-names-object-object">Odd column names</a></li><li><a href="/scraper-popup-keeps-closing">The popup keeps closing</a></li><li><a href="/web-scraper-blocked-captcha">Blocked or a captcha</a></li><li><a href="/is-it-legal-to-scrape-a-business-directory">Is it legal?</a></li><li><a href="/support">Support</a></li></ul></div><div><p class="sl-h">Learn</p><ul><li><a href="/docs/">Documentation</a></li><li><a href="/how-to-use-magic-scraper">How to use it</a></li><li><a href="/guides">All guides</a></li><li><a href="/demo/">Practice sandbox</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/requests">Feature requests</a></li><li><a href="/scrape-websites-in-other-languages">Sites in other languages</a></li><li><a href="/web-scraper-deutsche-websites">Deutsch</a></li><li><a href="/web-scraper-sites-francais">Français</a></li><li><a href="/web-scraper-sitios-en-espanol">Español</a></li><li><a href="/scraper-japanese-websites">日本語</a></li><li><a href="/desktop">Desktop app</a></li><li><a href="/ai-assistants">Use it from Claude or ChatGPT</a></li><li><a href="/docs/extension">Extension manual</a></li><li><a href="/docs/desktop">Desktop manual</a></li><li><span aria-current="page">Desktop API</span></li><li><a href="/magic-snippers">Magic Snippers</a></li><li><a href="/services">Done for you</a></li></ul></div></nav><!-- /site-links -->
+  <footer><a href="/">Magic Scraper</a> <a href="/docs/">Documentation</a> <a href="/desktop">Desktop</a> <a href="/guides">Guides</a> <a href="/privacy">Privacy</a> <a href="/support">Support</a></footer>
+</div>
 <script src="/nav.js" defer></script>
+<script src="/docs/docs.js" defer></script>
 </body>
 </html>

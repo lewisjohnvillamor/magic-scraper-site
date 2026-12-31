@@ -85,6 +85,7 @@ GROUPS = [
         ('/support', 'Support'),
     ]),
     ('Learn', [
+        ('/docs/', 'Documentation'),
         ('/how-to-use-magic-scraper', 'How to use it'),
         ('/guides', 'All guides'),
         ('/demo/', 'Practice sandbox'),
@@ -97,6 +98,8 @@ GROUPS = [
         ('/scraper-japanese-websites', '日本語'),
         ('/desktop', 'Desktop app'),
         ('/ai-assistants', 'Use it from Claude or ChatGPT'),
+        ('/docs/extension', 'Extension manual'),
+        ('/docs/desktop', 'Desktop manual'),
         ('/docs/api', 'Desktop API'),
         ('/magic-snippers', 'Magic Snippers'),
         ('/services', 'Done for you'),
@@ -109,7 +112,7 @@ START, END = '<!-- site-links -->', '<!-- /site-links -->'
 def address(path):
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
     name = rel[:-5]
-    return '/' if name == 'index' else '/' + name
+    return '/' if name == 'index' else '/docs/' if name == 'docs/index' else '/' + name
 
 
 def block(here):

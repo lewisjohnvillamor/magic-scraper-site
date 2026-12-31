@@ -29,6 +29,8 @@ lines = [
     "/index.html / 301",
     "/demo /demo/ 301",
     "/demo/index.html /demo/ 301",
+    "/docs /docs/ 301",
+    "/docs/index.html /docs/ 301",
 ]
 for base, folder in (("/", "."), ("/demo/", "demo"), ("/docs/", "docs")):
     for name in pages(folder):

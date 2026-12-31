@@ -1,0 +1,57 @@
+/* The documentation: contents at the left, the manual beside it. */
+.wrap.docs { max-width: 1120px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.docs aside { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 60px 4px 30px 0; font-size: 14px; scrollbar-width: thin; }
+.docs-pages { display: grid; gap: 2px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.docs-pages a, .docs-pages b { padding: 5px 0; text-decoration: none; color: var(--ink-2); font-weight: 400; }
+.docs-pages b { color: var(--ink); font-variation-settings: 'wght' 650; }
+.docs-pages a:hover { color: var(--warm); }
+.toc summary { font-family: var(--mono); font-size: 12px; color: var(--ink-2); cursor: pointer; padding: 4px 0; }
+.toc-find { width: 100%; margin: 8px 0 4px; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 7px; }
+.toc ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.toc ul ul { margin: 0 0 4px; padding-left: 13px; border-left: 1px solid var(--rule); }
+.toc a { display: block; padding: 4px 0; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--warm); }
+.toc a.here { color: var(--ink); font-variation-settings: 'wght' 650; }
+.toc-none { color: var(--ink-2); }
+.docs .doc { padding: 60px 0 40px; min-width: 0; }
+.docs .doc h1 { max-width: none; }
+.docs .doc .sub { color: var(--ink-2); }
+.docs .doc h2 { font-size: 25px; margin: 58px 0 12px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 6px; }
+.docs .doc .sub + h2 { border-top: 0; margin-top: 24px; }
+.docs .doc h3 { font-size: 18px; margin: 34px 0 8px; scroll-margin-top: 18px; }
+.docs .doc p, .docs .doc ul, .docs .doc ol { max-width: 68ch; }
+.docs .doc table { max-width: none; font-size: 15.5px; }
+.docs .doc thead td { border-bottom: 1px solid var(--rule); }
+.docs .doc td:first-child { min-width: 132px; }
+.docs .doc td, .docs .doc th { vertical-align: top; padding-right: 20px; }
+.docs .doc blockquote { margin: 0 0 26px; padding: 14px 18px; border-left: 2px solid var(--warm); background: var(--card); }
+.docs .doc blockquote p:last-child { margin: 0; }
+.docs figure { margin: 24px 0 30px; }
+.docs figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; }
+.docs figure.narrow-shot img { max-width: min(100%, 400px); }
+.anchor { color: var(--rule); text-decoration: none; font-weight: 400; opacity: 0; }
+:is(h2, h3, h4):hover .anchor, .anchor:focus-visible { opacity: 1; color: var(--warm); }
+.code { position: relative; }
+.code pre { overflow-x: auto; }
+.code button { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.code button:hover { color: var(--ink); border-color: var(--ink); }
+body:has(.wrap.docs) > .wrap { max-width: 1120px; }
+.toc code { overflow-wrap: anywhere; font-size: 12.5px; }
+/* On a phone the site stacks a table's cells and drops its first row, which is
+   a heading on other pages and a real row here. Two columns stack, without
+   their heading; three or more stay a table that scrolls sideways. */
+@media (max-width: 720px) {
+  .docs .doc table:not(.compare):not(.symptoms) tbody tr:first-child { display: block; }
+  .docs .doc table:not(.many) thead { display: none; }
+  .docs .doc table.many { overflow-x: auto; }
+  .docs .doc table.many tbody { display: table-row-group; }
+  .docs .doc table.many thead { display: table-header-group; }
+  .docs .doc table.many:not(.compare):not(.symptoms) tr, .docs .doc table.many:not(.compare):not(.symptoms) tr:first-child { display: table-row; }
+  .docs .doc table.many td, .docs .doc table.many th { display: table-cell; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); min-width: 110px; }
+}
+@media (max-width: 860px) {
+  .wrap.docs { display: block; }
+  .docs aside { position: static; max-height: none; padding: 28px 0 0; }
+  .docs-pages { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .docs .doc { padding-top: 26px; }
+}

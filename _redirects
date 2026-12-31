@@ -2,6 +2,8 @@
 /index.html / 301
 /demo /demo/ 301
 /demo/index.html /demo/ 301
+/docs /docs/ 301
+/docs/index.html /docs/ 301
 /admin-requests.html /admin-requests 301
 /admin-requests/ /admin-requests 301
 /affiliates.html /affiliates 301
@@ -750,5 +752,9 @@
 /demo/wholesale-prices/ /demo/wholesale-prices 301
 /docs/api.html /docs/api 301
 /docs/api/ /docs/api 301
+/docs/desktop.html /docs/desktop 301
+/docs/desktop/ /docs/desktop 301
+/docs/extension.html /docs/extension 301
+/docs/extension/ /docs/extension 301
 /demo/synthetic_cataglog /demo/synthetic_catalog 301
 /demo/synthetic-catalog /demo/synthetic_catalog 301

@@ -229,8 +229,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://magicscraper.app/docs/</loc>
+    <lastmod>2027-01-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://magicscraper.app/docs/extension</loc>
+    <lastmod>2027-01-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://magicscraper.app/docs/desktop</loc>
+    <lastmod>2027-01-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://magicscraper.app/docs/api</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2027-01-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
